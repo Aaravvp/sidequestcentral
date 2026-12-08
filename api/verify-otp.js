@@ -8,6 +8,8 @@ if (!admin.apps.length) {
     });
 }
 
+const db = admin.firestore();
+
 function createSignature(email, otp, expiresAt, purpose) {
     const secret = process.env.OTP_SECRET;
     if (!secret) throw new Error('OTP_SECRET is not configured');
@@ -24,11 +26,12 @@ export default async function handler(req, res) {
         return res.status(405).json({ error: 'Method not allowed' });
     }
 
-    const { email, code, token, purpose = 'registration' } = req.body || {};
+    const { email, code, token, purpose = 'registration', handle = '' } = req.body || {};
 
     const cleanEmail = String(email || '').trim().toLowerCase();
     const cleanCode = String(code || '').trim();
     const cleanPurpose = String(purpose || 'registration').trim();
+    const cleanHandle = String(handle || '').trim().toLowerCase().replace(/^@/, '');
 
     if (!cleanEmail || !cleanCode || !token) {
         return res.status(400).json({ error: 'Email, OTP code and verification token are required' });
@@ -63,7 +66,39 @@ export default async function handler(req, res) {
             return res.status(400).json({ error: 'Invalid OTP code' });
         }
 
-        // Mint Firebase Custom Auth Token for this verified email
+        if (cleanPurpose === 'registration') {
+            if (!/^[a-z0-9_]{3,15}$/.test(cleanHandle)) {
+                return res.status(400).json({ error: 'Handle must be 3-15 characters (letters, numbers, underscores).' });
+            }
+
+            const existingHandleQuery = await db.collection('users').where('handle', '==', cleanHandle).limit(1).get();
+            if (!existingHandleQuery.empty && existingHandleQuery.docs[0].id !== cleanEmail) {
+                return res.status(409).json({ error: 'This username is already taken.' });
+            }
+
+            await db.runTransaction(async (tx) => {
+                const userRef = db.collection('users').doc(cleanEmail);
+                const handleRef = db.collection('handles').doc(cleanHandle);
+
+                const [userSnap, handleSnap] = await Promise.all([
+                    tx.get(userRef),
+                    tx.get(handleRef)
+                ]);
+
+                if (userSnap.exists) {
+                    throw new Error('EMAIL_EXISTS');
+                }
+                if (handleSnap.exists && handleSnap.data().email !== cleanEmail) {
+                    throw new Error('HANDLE_TAKEN');
+                }
+
+                tx.set(handleRef, {
+                    email: cleanEmail,
+                    updatedAt: admin.firestore.FieldValue.serverTimestamp()
+                });
+            });
+        }
+
         const customToken = await admin.auth().createCustomToken(cleanEmail, {
             christVerified: true
         });
@@ -75,6 +110,12 @@ export default async function handler(req, res) {
         });
 
     } catch (error) {
+        if (error.message === 'EMAIL_EXISTS') {
+            return res.status(409).json({ error: 'This email is already registered. Please log in instead.' });
+        }
+        if (error.message === 'HANDLE_TAKEN') {
+            return res.status(409).json({ error: 'This username is already taken. Please pick another.' });
+        }
         console.error('VERIFY OTP ERROR:', error);
         return res.status(500).json({ error: error.message || 'Failed to verify OTP' });
     }
