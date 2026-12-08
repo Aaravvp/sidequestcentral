@@ -19,6 +19,7 @@
 
     <!-- Firebase SDKs -->
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-messaging-compat.js"></script>
     
@@ -1518,9 +1519,7 @@
             <input type="text" id="dmUserSearchInput" placeholder="search @handle or name..." oninput="searchUsersToDM(this.value)">
         </div>
 
-        <div class="chat-list-scroll" id="navChatList">
-            <!-- Rendered dynamically -->
-        </div>
+        <div class="chat-list-scroll" id="navChatList"></div>
     </div>
 
     <!-- Dating View Container -->
@@ -1900,6 +1899,7 @@
 
     firebase.initializeApp(firebaseConfig);
     
+    const auth = firebase.auth();
     const db = firebase.firestore();
     const messaging = firebase.messaging();
     const VAPID_KEY = "BD2yokX1xAHT6XJ45cbZ6x8FeDwibtParcoGvygWb6jft5tjsYmY-A8YwyGF1xY_Z1bGzksv5lkuRpY2uf8NC4E";
@@ -1938,7 +1938,7 @@
 
     // FIREBASE CLOUD MESSAGING PERMISSION & TOKEN REGISTRATION
     async function initPushNotifications() {
-        if (!('Notification' in window)) return;
+        if (!('Notification' in window) || !auth.currentUser) return;
         try {
             const permission = await Notification.requestPermission();
             if (permission === 'granted' && VAPID_KEY) {
@@ -2111,9 +2111,28 @@
     }
 
     function isOnboarded() {
-        const email = localStorage.getItem('sq_user_email');
+        const email = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         const handle = localStorage.getItem('sq_user_handle');
-        return email && isValidChristEmail(email) && handle && isEmailAlreadyVerified(email);
+        const fbUser = auth.currentUser;
+        return Boolean(
+            email &&
+            isValidChristEmail(email) &&
+            handle &&
+            isEmailAlreadyVerified(email) &&
+            fbUser &&
+            fbUser.uid === email
+        );
+    }
+
+    async function clearLocalSession() {
+        localStorage.removeItem('sq_user_email');
+        localStorage.removeItem('sq_user_name');
+        localStorage.removeItem('sq_user_handle');
+        localStorage.removeItem('sq_user_campus');
+        localStorage.removeItem('sq_user_year');
+        try {
+            await auth.signOut();
+        } catch (_) {}
     }
 
     function updateHeaderAuthBtn() {
@@ -2122,13 +2141,9 @@
             const handle = localStorage.getItem('sq_user_handle') || 'user';
             const adminTag = isAdmin() ? ' [admin]' : '';
             btn.innerText = `👤 @${handle}${adminTag}`;
-            btn.onclick = () => {
+            btn.onclick = async () => {
                 if (confirm(`logged in as ${localStorage.getItem('sq_user_email')}. do you want to log out?`)) {
-                    localStorage.removeItem('sq_user_email');
-                    localStorage.removeItem('sq_user_name');
-                    localStorage.removeItem('sq_user_handle');
-                    localStorage.removeItem('sq_user_campus');
-                    localStorage.removeItem('sq_user_year');
+                    await clearLocalSession();
                     updateHeaderAuthBtn();
                     renderFeed();
                 }
@@ -2147,7 +2162,13 @@
             return true;
         }
         pendingActionAfterOnboarding = actionCallback || null;
-        backToStep1();
+        const staleEmail = localStorage.getItem('sq_user_email');
+        if (staleEmail && !auth.currentUser) {
+            showLoginSection();
+            document.getElementById('loginEmailInput').value = staleEmail;
+        } else {
+            backToStep1();
+        }
         document.getElementById('onboardingModal').style.display = 'flex';
         return false;
     }
@@ -2230,7 +2251,7 @@
 
     async function initDatingSection() {
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
-        if (!myEmail) return;
+        if (!myEmail || !auth.currentUser) return;
 
         await loadDatingMatches();
 
@@ -2288,7 +2309,7 @@
     }
 
     async function saveDatingProfile() {
-        if (checkUserBanned()) return;
+        if (checkUserBanned() || !auth.currentUser) return;
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         const myName = localStorage.getItem('sq_user_name') || 'student';
         const myHandle = localStorage.getItem('sq_user_handle') || 'user';
@@ -2357,7 +2378,6 @@
                 if (alreadySwiped.has(candidateEmail)) return;
                 if (!p.photoData || !p.liveCameraVerified) return;
 
-                // Filter by mutual gender preference
                 if (myDatingProfile.interestedIn !== 'all' && p.gender !== myDatingProfile.interestedIn) return;
                 if (p.interestedIn && p.interestedIn !== 'all' && p.interestedIn !== myDatingProfile.gender) return;
 
@@ -2407,7 +2427,7 @@
     }
 
     async function submitDatingVote(decision) {
-        if (!datingCandidates.length) return;
+        if (!datingCandidates.length || !auth.currentUser) return;
         const target = datingCandidates.shift();
         renderCurrentDatingCard();
 
@@ -2415,7 +2435,6 @@
         const swipeDocId = `${myEmail}__${target.email}`;
 
         try {
-            // Store vote privately (target cannot see this unless they also vote yay)
             await datingSwipesRef.doc(swipeDocId).set({
                 fromEmail: myEmail,
                 toEmail: target.email,
@@ -2424,7 +2443,6 @@
             });
 
             if (decision === 'yay') {
-                // Check if target has ALREADY voted yay for me
                 const reverseDocId = `${target.email}__${myEmail}`;
                 const reverseSnap = await datingSwipesRef.doc(reverseDocId).get();
 
@@ -2456,7 +2474,7 @@
 
     async function loadDatingMatches() {
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
-        if (!myEmail) return;
+        if (!myEmail || !auth.currentUser) return;
 
         try {
             const snap = await datingMatchesRef.where('participants', 'array-contains', myEmail).get();
@@ -2625,7 +2643,10 @@
     async function renderRecentDMs() {
         const container = document.getElementById('navChatList');
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
-        if (!myEmail) return;
+        if (!myEmail || !auth.currentUser) {
+            container.innerHTML = `<div style="font-size:0.9rem; font-weight:800; opacity:0.7; padding:20px; text-align:center;">please log in again to load direct messages.</div>`;
+            return;
+        }
 
         try {
             const snapshot = await dmConversationsRef.where('participants', 'array-contains', myEmail).get();
@@ -2642,7 +2663,7 @@
                 const otherHandle = data.userHandles ? data.userHandles[otherUser] : otherUser.split('@')[0];
 
                 container.innerHTML += `
-                    <div class="chat-list-item" onclick="openDMChat('${doc.id}', '${otherName}', '${otherHandle}')">
+                    <div class="chat-list-item" onclick="openDMChat('${doc.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}')">
                         <div>
                             <div class="chat-list-title">👤 ${escapeHtml(otherName)}</div>
                             <div class="chat-list-sub">@${escapeHtml(otherHandle)}</div>
@@ -2653,7 +2674,7 @@
             });
         } catch(err) {
             console.error("DM Fetch Error:", err);
-            container.innerHTML = `<div style="font-size:0.9rem; color:var(--red); padding:10px;">failed to load DMs.</div>`;
+            container.innerHTML = `<div style="font-size:0.9rem; color:var(--red); padding:10px;">failed to load DMs: ${escapeHtml(err.message)}</div>`;
         }
     }
 
@@ -2681,7 +2702,7 @@
                 if (u.email !== myEmail) {
                     matches++;
                     container.innerHTML += `
-                        <div class="chat-list-item" onclick="startOrOpenDM('${u.email}', '${u.name}', '${u.handle}')">
+                        <div class="chat-list-item" onclick="startOrOpenDM('${escapeHtml(u.email)}', '${escapeHtml(u.name)}', '${escapeHtml(u.handle)}')">
                             <div>
                                 <div class="chat-list-title">👤 ${escapeHtml(u.name)}</div>
                                 <div class="chat-list-sub">@${escapeHtml(u.handle)}</div>
@@ -2701,17 +2722,23 @@
     }
 
     async function startOrOpenDM(targetEmail, targetName, targetHandle) {
+        if (!auth.currentUser) {
+            alert('session expired — please log in once to send DMs.');
+            openLoginView();
+            return;
+        }
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         const myName = localStorage.getItem('sq_user_name') || 'user';
         const myHandle = localStorage.getItem('sq_user_handle') || 'user';
+        const cleanTargetEmail = targetEmail.toLowerCase();
         
-        const comboId = [myEmail, targetEmail].sort().join('_').replace(/[^a-zA-Z0-9]/g, '');
+        const comboId = [myEmail, cleanTargetEmail].sort().join('_').replace(/[^a-zA-Z0-9]/g, '');
 
         try {
             await dmConversationsRef.doc(comboId).set({
-                participants: [myEmail, targetEmail],
-                userNames: { [myEmail]: myName, [targetEmail]: targetName },
-                userHandles: { [myEmail]: myHandle, [targetEmail]: targetHandle },
+                participants: [myEmail, cleanTargetEmail],
+                userNames: { [myEmail]: myName, [cleanTargetEmail]: targetName },
+                userHandles: { [myEmail]: myHandle, [cleanTargetEmail]: targetHandle },
                 lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
             }, { merge: true });
 
@@ -2888,7 +2915,7 @@
                 const position = await geocodeLocation(q.loc);
                 if (!position) continue;
                 lat = position.lat; lng = position.lng;
-                if (q.id) questsRef.doc(q.id).update({ lat, lng }).catch(() => {});
+                if (q.id && auth.currentUser) questsRef.doc(q.id).update({ lat, lng }).catch(() => {});
             }
 
             const marker = L.marker([lat, lng]).addTo(leafletMap);
@@ -3011,12 +3038,16 @@
         if (otpExpiryTime && Date.now() > otpExpiryTime) return alert('otp expired! please request a new code.');
 
         try {
-            await backendRequest('/api/verify-otp', {
+            const data = await backendRequest('/api/verify-otp', {
                 email: email,
                 code: userInputOTP,
                 token: resetOtpToken,
                 purpose: 'password-reset'
             });
+
+            if (data.customToken) {
+                await auth.signInWithCustomToken(data.customToken);
+            }
 
             const hashedPassword = await hashPassword(newPassword);
 
@@ -3051,42 +3082,33 @@
         if (!password) return alert('please enter your password!');
         if (bannedEmails.includes(email)) return alert('this account is banned by administrators.');
 
-        const hashedEnteredPassword = await hashPassword(password);
-
         try {
-            const userDoc = await usersRef.doc(email).get();
+            const data = await backendRequest('/api/login', { email, password });
 
-            if (!userDoc.exists) {
-                alert('no registered account found for this email! please register & verify email.');
-                backToStep1();
-                document.getElementById('obEmail').value = email;
-                return;
+            if (!data.customToken) {
+                throw new Error('server did not return a Firebase auth token.');
             }
 
-            const userData = userDoc.data();
+            await auth.signInWithCustomToken(data.customToken);
 
-            if (userData.passwordHash === hashedEnteredPassword) {
-                localStorage.setItem('sq_user_email', email);
-                localStorage.setItem('sq_user_name', userData.name || email.split('@')[0]);
-                localStorage.setItem('sq_user_handle', userData.handle || email.split('@')[0]);
-                localStorage.setItem('sq_user_campus', userData.campus || '');
-                localStorage.setItem('sq_user_year', userData.year || '');
+            localStorage.setItem('sq_user_email', email);
+            localStorage.setItem('sq_user_name', data.user.name || email.split('@')[0]);
+            localStorage.setItem('sq_user_handle', data.user.handle || email.split('@')[0]);
+            localStorage.setItem('sq_user_campus', data.user.campus || '');
+            localStorage.setItem('sq_user_year', data.user.year || '');
 
-                addEmailToVerifiedList(email);
+            addEmailToVerifiedList(email);
 
-                alert(`welcome back! logged in as @${userData.handle}`);
-                document.getElementById('onboardingModal').style.display = 'none';
-                document.getElementById('loginPasswordInput').value = '';
-                updateHeaderAuthBtn();
-                renderFeed();
+            alert(`welcome back! logged in as @${data.user.handle}`);
+            document.getElementById('onboardingModal').style.display = 'none';
+            document.getElementById('loginPasswordInput').value = '';
+            updateHeaderAuthBtn();
+            renderFeed();
 
-                if (pendingActionAfterOnboarding) {
-                    const action = pendingActionAfterOnboarding;
-                    pendingActionAfterOnboarding = null;
-                    action();
-                }
-            } else {
-                alert('incorrect password! please try again.');
+            if (pendingActionAfterOnboarding) {
+                const action = pendingActionAfterOnboarding;
+                pendingActionAfterOnboarding = null;
+                action();
             }
         } catch (err) {
             alert(`login failed: ${err.message}`);
@@ -3158,12 +3180,16 @@
         const email = document.getElementById('obEmail').value.trim().toLowerCase();
 
         try {
-            await backendRequest('/api/verify-otp', {
+            const data = await backendRequest('/api/verify-otp', {
                 email: email,
                 code: userInputOTP,
                 token: registrationOtpToken,
                 purpose: 'registration'
             });
+
+            if (data.customToken) {
+                await auth.signInWithCustomToken(data.customToken);
+            }
 
             const name = cleanProfanity(document.getElementById('obName').value.trim());
             const handle = document.getElementById('obHandle').value.trim().toLowerCase();
@@ -3213,15 +3239,11 @@
         pendingActionAfterOnboarding = null;
     }
 
-    bannedUsersRef.onSnapshot((snapshot) => {
+    bannedUsersRef.onSnapshot(async (snapshot) => {
         bannedEmails = [];
         snapshot.forEach((doc) => { bannedEmails.push(doc.id.toLowerCase()); });
         if (checkUserBanned()) {
-            localStorage.removeItem('sq_user_email');
-            localStorage.removeItem('sq_user_name');
-            localStorage.removeItem('sq_user_handle');
-            localStorage.removeItem('sq_user_campus');
-            localStorage.removeItem('sq_user_year');
+            await clearLocalSession();
             updateHeaderAuthBtn();
             renderFeed();
         }
@@ -3251,11 +3273,13 @@
     }
 
     function cleanupExpiredQuests(snapshotDocs) {
+        if (!auth.currentUser) return;
         const nowMs = Date.now();
         const FIVE_HOURS_MS = 5 * 60 * 60 * 1000;
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         snapshotDocs.forEach((doc) => {
             const data = doc.data();
-            if (data.isoDateTime) {
+            if (data.isoDateTime && data.userEmail && data.userEmail.toLowerCase() === myEmail) {
                 const questTimeMs = new Date(data.isoDateTime).getTime();
                 if (!isNaN(questTimeMs) && (nowMs - questTimeMs >= FIVE_HOURS_MS)) {
                     questsRef.doc(doc.id).delete().catch(() => {});
@@ -3689,7 +3713,7 @@
                 await datingMatchesRef.doc(currentActiveDatingMatchId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications(cleanText);
             }
-        } catch(err) { alert('failed to send message.'); }
+        } catch(err) { alert(`failed to send message: ${err.message}`); }
     }
 
     async function sendChatMessage() {
@@ -3796,7 +3820,6 @@
                 }
                 await questRef.update(updateData);
 
-                // Notify quest host via email & push notification
                 const hostEmail = (q.userEmail || '').toLowerCase();
                 if (hostEmail && hostEmail !== myEmail) {
                     try {
@@ -3831,6 +3854,14 @@
             alert(`failed to delete quest: ${err.message}`);
         }
     }
+
+    auth.onAuthStateChanged(() => {
+        updateHeaderAuthBtn();
+        renderFeed();
+        if (document.getElementById('chatWrapper').style.display === 'flex') {
+            renderNavChatList();
+        }
+    });
 
     window.addEventListener('DOMContentLoaded', () => {
         updateHeaderAuthBtn();
