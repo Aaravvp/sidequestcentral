@@ -1,4 +1,12 @@
 import crypto from 'crypto';
+import admin from 'firebase-admin';
+
+if (!admin.apps.length) {
+    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_KEY);
+    admin.initializeApp({
+        credential: admin.credential.cert(serviceAccount)
+    });
+}
 
 function createSignature(email, otp, expiresAt, purpose) {
     const secret = process.env.OTP_SECRET;
@@ -55,7 +63,16 @@ export default async function handler(req, res) {
             return res.status(400).json({ error: 'Invalid OTP code' });
         }
 
-        return res.status(200).json({ success: true, message: 'OTP verified successfully!' });
+        // Mint Firebase Custom Auth Token for this verified email
+        const customToken = await admin.auth().createCustomToken(cleanEmail, {
+            christVerified: true
+        });
+
+        return res.status(200).json({
+            success: true,
+            customToken,
+            message: 'OTP verified successfully!'
+        });
 
     } catch (error) {
         console.error('VERIFY OTP ERROR:', error);
