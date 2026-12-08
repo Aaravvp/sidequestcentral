@@ -1580,7 +1580,15 @@
         try {
             const permission = await Notification.requestPermission();
             if (permission === 'granted' && VAPID_KEY) {
-                const currentToken = await messaging.getToken({ vapidKey: VAPID_KEY });
+                let swReg = null;
+                if ('serviceWorker' in navigator) {
+                    swReg = await navigator.serviceWorker.register('firebase-messaging-sw.js');
+                    await navigator.serviceWorker.ready;
+                }
+                const tokenOptions = swReg
+                    ? { vapidKey: VAPID_KEY, serviceWorkerRegistration: swReg }
+                    : { vapidKey: VAPID_KEY };
+                const currentToken = await messaging.getToken(tokenOptions);
                 if (currentToken) {
                     const email = (localStorage.getItem('sq_user_email') || '').toLowerCase();
                     if (email) {
@@ -2716,6 +2724,59 @@
         reader.readAsDataURL(file);
     }
 
+    async function triggerChatPushNotifications(previewText) {
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        const senderHandle = localStorage.getItem('sq_user_handle') || 'user';
+
+        try {
+            if (activeChatType === 'dm' && currentActiveDMId) {
+                const dmDoc = await dmConversationsRef.doc(currentActiveDMId).get();
+                if (!dmDoc.exists) return;
+                const participants = dmDoc.data().participants || [];
+                const otherEmail = participants.find(p => p.toLowerCase() !== myEmail);
+                if (!otherEmail) return;
+
+                const userDoc = await usersRef.doc(otherEmail.toLowerCase()).get();
+                const recipientFcmToken = userDoc.exists ? userDoc.data().fcmToken : null;
+                if (recipientFcmToken) {
+                    backendRequest('/api/notify-chat', {
+                        recipientFcmToken,
+                        senderHandle,
+                        messageText: previewText,
+                        chatId: currentActiveDMId
+                    }).catch(err => console.error('DM push error:', err));
+                }
+            } else if (activeChatType === 'quest' && currentOpenQuestId) {
+                const q = quests.find(item => item.id === currentOpenQuestId);
+                if (!q) return;
+
+                const emails = new Set();
+                if (Array.isArray(q.joinedEmails)) {
+                    q.joinedEmails.forEach(e => { if (e) emails.add(e.toLowerCase()); });
+                }
+                if (q.userEmail) {
+                    emails.add(q.userEmail.toLowerCase());
+                }
+                emails.delete(myEmail);
+
+                for (const email of emails) {
+                    const userDoc = await usersRef.doc(email).get();
+                    const recipientFcmToken = userDoc.exists ? userDoc.data().fcmToken : null;
+                    if (recipientFcmToken) {
+                        backendRequest('/api/notify-chat', {
+                            recipientFcmToken,
+                            senderHandle: `${senderHandle} (${q.title})`,
+                            messageText: previewText,
+                            chatId: currentOpenQuestId
+                        }).catch(err => console.error('Quest chat push error:', err));
+                    }
+                }
+            }
+        } catch (err) {
+            console.error('Failed to trigger chat push notifications:', err);
+        }
+    }
+
     async function sendSnapMessage(imageDataUrl) {
         const name = localStorage.getItem('sq_user_name') || 'user';
         const handle = localStorage.getItem('sq_user_handle') || 'user';
@@ -2728,12 +2789,14 @@
                     senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                triggerChatPushNotifications('📷 sent an instant photo');
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 await dmConversationsRef.doc(currentActiveDMId).collection('messages').add({
                     isSnap: true, photoData: imageDataUrl, viewedBy: [],
                     senderName: name, senderHandle: handle, senderId: myUserId,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                triggerChatPushNotifications('📷 sent an instant photo');
             }
         } catch (err) { alert('failed to send photo instant.'); }
     }
@@ -2811,12 +2874,14 @@
                     text: cleanText, senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                triggerChatPushNotifications(cleanText);
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 await dmConversationsRef.doc(currentActiveDMId).collection('messages').add({
                     text: cleanText, senderName: name, senderHandle: handle, senderId: myUserId,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 await dmConversationsRef.doc(currentActiveDMId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
+                triggerChatPushNotifications(cleanText);
             }
         } catch(err) { alert('failed to send message.'); }
     }
@@ -2879,16 +2944,19 @@
         document.getElementById('questDeets').value = '';
 
         const geoPos = await geocodeLocation(loc);
+        const creatorEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
 
         try {
             await questsRef.add({
                 title: title.toLowerCase(), loc: loc,
                 lat: geoPos ? geoPos.lat : null, lng: geoPos ? geoPos.lng : null,
                 time: displayTime, isoDateTime: targetDate.toISOString(),
-                deets: deets.toLowerCase(), cat: cat, joinedCount: 1, joinedUsers: [myUserId],
+                deets: deets.toLowerCase(), cat: cat, joinedCount: 1,
+                joinedUsers: [myUserId],
+                joinedEmails: creatorEmail ? [creatorEmail] : [],
                 host: localStorage.getItem('sq_user_name') || hostInput,
                 hostHandle: hostInput.toLowerCase(),
-                userEmail: localStorage.getItem('sq_user_email') || '',
+                userEmail: creatorEmail,
                 campus: localStorage.getItem('sq_user_campus') || '',
                 createdBy: myUserId, createdAt: firebase.firestore.FieldValue.serverTimestamp()
             });
@@ -2900,18 +2968,47 @@
         const q = quests.find(item => item.id === id);
         if (!q) return;
 
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         const questRef = questsRef.doc(id);
         try {
             if (q.joinedByMe) {
-                await questRef.update({
+                const updateData = {
                     joinedUsers: firebase.firestore.FieldValue.arrayRemove(myUserId),
                     joinedCount: firebase.firestore.FieldValue.increment(-1)
-                });
+                };
+                if (myEmail) {
+                    updateData.joinedEmails = firebase.firestore.FieldValue.arrayRemove(myEmail);
+                }
+                await questRef.update(updateData);
             } else {
-                await questRef.update({
+                const updateData = {
                     joinedUsers: firebase.firestore.FieldValue.arrayUnion(myUserId),
                     joinedCount: firebase.firestore.FieldValue.increment(1)
-                });
+                };
+                if (myEmail) {
+                    updateData.joinedEmails = firebase.firestore.FieldValue.arrayUnion(myEmail);
+                }
+                await questRef.update(updateData);
+
+                // Notify quest host via email & push notification
+                const hostEmail = (q.userEmail || '').toLowerCase();
+                if (hostEmail && hostEmail !== myEmail) {
+                    try {
+                        const hostDoc = await usersRef.doc(hostEmail).get();
+                        const targetFcmToken = hostDoc.exists ? hostDoc.data().fcmToken : null;
+                        backendRequest('/api/notify-join', {
+                            toEmail: hostEmail,
+                            toName: q.host,
+                            joinerHandle: localStorage.getItem('sq_user_handle') || 'someone',
+                            joinerCampus: localStorage.getItem('sq_user_campus') || '',
+                            joinerEmail: myEmail,
+                            questTitle: q.title,
+                            targetFcmToken: targetFcmToken
+                        }).catch(err => console.error('Notify join error:', err));
+                    } catch (notifyErr) {
+                        console.error('Failed to look up host for notification:', notifyErr);
+                    }
+                }
             }
         } catch (err) {
             alert(`failed to update RSVP: ${err.message}`);
