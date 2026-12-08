@@ -2775,6 +2775,8 @@
             localStorage.setItem('sq_user_campus', campus);
             localStorage.setItem('sq_user_year', year);
             if (mainPfp) localStorage.setItem('sq_user_pfp', mainPfp);
+            window.userPfpCache = window.userPfpCache || {};
+            if (mainPfp) window.userPfpCache[myEmail] = mainPfp;
 
             myDatingProfile = profileData;
             updateHeaderAuthBtn();
@@ -2812,7 +2814,131 @@
             console.error('Sparks init error:', err);
         }
     }
+window.userPfpCache = window.userPfpCache || {};
+let previewPhotos = [];
+let previewPhotoIdx = 0;
 
+async function ensureUserPfps(emails) {
+    const unique = [...new Set((emails || []).map(e => (e || '').toLowerCase()).filter(Boolean))];
+    const missing = unique.filter(e => !(e in window.userPfpCache));
+    if (!missing.length) return;
+
+    await Promise.all(missing.map(async (email) => {
+        try {
+            const doc = await usersRef.doc(email).get();
+            window.userPfpCache[email] = (doc.exists && doc.data().pfp) ? doc.data().pfp : '';
+        } catch (_) {
+            window.userPfpCache[email] = '';
+        }
+    }));
+}
+
+function renderChatUserBadge(email, displayName) {
+    const cleanEmail = (email || '').toLowerCase();
+    const safeName = (displayName || cleanEmail.split('@')[0] || 'student')
+        .replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const pfp = window.userPfpCache[cleanEmail];
+
+    const avatarHtml = pfp
+        ? `<img src="${pfp}" alt="" style="width:22px; height:22px; object-fit:cover; border:1.5px solid currentColor; flex-shrink:0;">`
+        : `<span style="width:22px; height:22px; border:1.5px solid currentColor; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:900; flex-shrink:0;">${safeName.charAt(0).toLowerCase()}</span>`;
+
+    return `
+        <span onclick="openUserSparksCard('${cleanEmail}', '${safeName.replace(/'/g, "\\'")}')"
+              style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:900; text-decoration:underline; text-underline-offset:2px;">
+            ${avatarHtml}
+            <span>${safeName}</span>
+        </span>
+    `;
+}
+
+async function openUserSparksCard(targetEmail, fallbackName) {
+    const email = (targetEmail || '').toLowerCase();
+    if (!email) return;
+
+    const modal = document.getElementById('sparksPreviewModal');
+    const content = document.getElementById('sparksPreviewContent');
+    modal.style.display = 'flex';
+    content.innerHTML = `<div style="text-align:center; font-weight:900; padding:35px 10px;">loading sparks card...</div>`;
+
+    try {
+        const doc = await datingProfilesRef.doc(email).get();
+        if (!doc.exists || doc.data().activeOnSparks === false) {
+            content.innerHTML = `
+                <div style="text-align:center; padding:28px 12px; border:2px dashed currentColor;">
+                    <div style="font-weight:900; font-size:16px; margin-bottom:6px;">${fallbackName || email.split('@')[0]}</div>
+                    <div style="font-size:13px; opacity:0.8;">hasn't set up a sparks card yet.</div>
+                </div>
+            `;
+            return;
+        }
+
+        const p = doc.data();
+        previewPhotos = Array.isArray(p.photos) && p.photos.length ? p.photos : (p.photoData ? [p.photoData] : []);
+        previewPhotoIdx = 0;
+
+        if (previewPhotos[0]) window.userPfpCache[email] = previewPhotos[0];
+
+        const zodiacIcon = (typeof getZodiacSvg === 'function' && p.zodiac) ? getZodiacSvg(p.zodiac) : '';
+        const tags = [
+            p.campus,
+            p.year,
+            p.lookingFor,
+            Array.isArray(p.languages) && p.languages.length ? p.languages.join(', ') : ''
+        ].filter(Boolean);
+
+        content.innerHTML = `
+            <div onclick="cycleSparksPreviewPhoto()" style="position:relative; width:100%; aspect-ratio:4/5; border:2px solid currentColor; overflow:hidden; cursor:pointer; margin-bottom:12px;">
+                ${previewPhotos.length > 1 ? `
+                    <div style="position:absolute; top:8px; left:8px; right:8px; display:flex; gap:4px; z-index:2;">
+                        ${previewPhotos.map((_, i) => `<div id="sparksPrevBar_${i}" style="flex:1; height:3px; background:${i === 0 ? '#F0E7D5' : 'rgba(240,231,213,0.35)'};"></div>`).join('')}
+                    </div>
+                ` : ''}
+                <img id="sparksPreviewImg" src="${previewPhotos[0] || ''}" style="width:100%; height:100%; object-fit:cover; display:block;">
+            </div>
+
+            <div style="display:flex; align-items:center; gap:6px; font-size:22px; font-weight:900; line-height:1.1;">
+                <span>${(p.name || fallbackName || '').toLowerCase()}</span>
+                ${zodiacIcon}
+            </div>
+            ${p.handle ? `<div style="font-size:12px; opacity:0.75; margin-bottom:10px;">@${p.handle.replace(/^@/, '')}</div>` : '<div style="margin-bottom:10px;"></div>'}
+
+            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                ${tags.map(t => `<span style="background:#212842; color:#F0E7D5; padding:4px 8px; font-size:11px; font-weight:800;">${String(t).toLowerCase()}</span>`).join('')}
+            </div>
+
+            ${p.prompt ? `
+                <div style="border:2px solid currentColor; padding:10px; font-weight:800; font-size:13px; line-height:1.35;">
+                    “${p.prompt}”
+                </div>
+            ` : ''}
+
+            ${previewPhotos.length > 1 ? `
+                <div style="margin-top:10px; font-size:11px; opacity:0.7; text-align:center; font-weight:800;">
+                    tap photo to cycle (${previewPhotos.length} pics)
+                </div>
+            ` : ''}
+        `;
+    } catch (err) {
+        console.error('Sparks preview error:', err);
+        content.innerHTML = `<div style="text-align:center; font-weight:900; padding:25px;">couldn't load sparks card.</div>`;
+    }
+}
+
+function cycleSparksPreviewPhoto() {
+    if (previewPhotos.length <= 1) return;
+    previewPhotoIdx = (previewPhotoIdx + 1) % previewPhotos.length;
+    const img = document.getElementById('sparksPreviewImg');
+    if (img) img.src = previewPhotos[previewPhotoIdx];
+    previewPhotos.forEach((_, i) => {
+        const bar = document.getElementById(`sparksPrevBar_${i}`);
+        if (bar) bar.style.background = i === previewPhotoIdx ? '#F0E7D5' : 'rgba(240,231,213,0.35)';
+    });
+}
+
+function closeSparksPreview() {
+    document.getElementById('sparksPreviewModal').style.display = 'none';
+}
     const ZODIAC_ELEMENTS = {
         aries: 'fire', leo: 'fire', sagittarius: 'fire',
         taurus: 'earth', virgo: 'earth', capricorn: 'earth',
@@ -3405,20 +3531,26 @@
 
         chatUnsubscribe = dmConversationsRef.doc(dmDocId).collection('messages')
             .orderBy('createdAt', 'asc')
-            .onSnapshot(snapshot => {
-                chatBox.innerHTML = '';
-                snapshot.forEach(doc => {
-                    const data = doc.data();
-                    chatBox.innerHTML += `
-                        <div class="chat-msg">
-                            <div class="chat-sender">@${escapeHtml(data.senderHandle || data.senderName)}</div>
-                            ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
-                            ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
-                        </div>
-                    `;
-                });
-                chatBox.scrollTop = chatBox.scrollHeight;
+           .onSnapshot(async snapshot => {
+            const senderEmails = [];
+            snapshot.forEach(doc => senderEmails.push(doc.data().senderEmail || doc.data().email));
+            await ensureUserPfps(senderEmails);
+
+            chatBox.innerHTML = '';
+            snapshot.forEach(doc => {
+                const data = doc.data();
+                const displayName = data.senderHandle ? `@${escapeHTML(data.senderHandle)}` : escapeHTML(data.senderName || 'student');
+                const senderEmail = data.senderEmail || data.email || '';
+                chatBox.innerHTML += `
+                    <div class="chat-msg">
+                        <div class="chat-sender">${senderEmail ? renderChatUserBadge(senderEmail, displayName) : displayName}</div>
+                        ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
+                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHTML(data.text)}</div>` : ''}
+                    </div>
+                `;
             });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        });
     }
 
     function initOrRefreshMap() {
@@ -4269,15 +4401,21 @@
         const chatBox = document.getElementById('chatBox');
         chatBox.innerHTML = '';
 
-        chatUnsubscribe = questsRef.doc(questId).collection('chats').orderBy('createdAt', 'asc').onSnapshot(snapshot => {
+       chatUnsubscribe = questsRef.doc(questId).collection('chats').orderBy('createdAt', 'asc').onSnapshot(async snapshot => {
+            const senderEmails = [];
+            snapshot.forEach(doc => senderEmails.push(doc.data().senderEmail || doc.data().email));
+            await ensureUserPfps(senderEmails);
+
             chatBox.innerHTML = '';
             snapshot.forEach(doc => {
                 const data = doc.data();
+                const displayName = data.senderHandle ? `@${escapeHTML(data.senderHandle)}` : escapeHTML(data.senderName || 'student');
+                const senderEmail = data.senderEmail || data.email || '';
                 chatBox.innerHTML += `
                     <div class="chat-msg">
-                        <div class="chat-sender">@${escapeHtml(data.senderHandle || data.senderName)}</div>
+                        <div class="chat-sender">${senderEmail ? renderChatUserBadge(senderEmail, displayName) : displayName}</div>
                         ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
-                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
+                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHTML(data.text)}</div>` : ''}
                     </div>
                 `;
             });
@@ -4468,6 +4606,16 @@
         updateHeaderAuthBtn();
         setDefaultFormDate();
     });
+    <!-- SPARKS PROFILE PREVIEW MODAL (FROM QUEST CHATS) -->
+<div id="sparksPreviewModal" class="modal-overlay" style="display:none; z-index:9999;" onclick="if(event.target===this) closeSparksPreview()">
+    <div class="brutal-card" style="width:92%; max-width:390px; padding:18px; position:relative; max-height:90vh; overflow-y:auto;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+            <span style="font-weight:900; font-size:13px; letter-spacing:0.5px; opacity:0.75;">sparks card</span>
+            <button onclick="closeSparksPreview()" style="background:none; border:2px solid currentColor; font-weight:900; padding:2px 8px; cursor:pointer; font-family:inherit;">✕</button>
+        </div>
+        <div id="sparksPreviewContent"></div>
+    </div>
+</div>
 </script>
 </body>
 </html>
