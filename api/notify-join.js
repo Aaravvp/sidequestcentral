@@ -31,11 +31,6 @@ module.exports = async function handler(req, res) {
     const emailUser = process.env.GMAIL_USER || process.env.EMAIL_USER;
     const emailPass = process.env.GMAIL_PASS || process.env.EMAIL_PASS;
 
-    if (!emailUser || !emailPass) {
-        console.error("NOTIFY JOIN ERROR: GMAIL_USER / GMAIL_PASS env vars are missing");
-        return json(res, 500, { error: "email server settings are missing" });
-    }
-
     try {
         const {
             toEmail,
@@ -49,24 +44,23 @@ module.exports = async function handler(req, res) {
 
         const recipient = String(toEmail || "").trim().toLowerCase();
 
-        if (!isChristEmail(recipient)) {
-            return json(res, 400, { error: "invalid recipient email" });
-        }
+        // 1. SEND GMAIL NOTIFICATION (Isolated so failure doesn't block push notifications)
+        let emailSent = false;
+        if (emailUser && emailPass && isChristEmail(recipient)) {
+            try {
+                const transporter = nodemailer.createTransport({
+                    service: "gmail",
+                    auth: {
+                        user: emailUser,
+                        pass: emailPass
+                    }
+                });
 
-        // 1. SEND GMAIL NOTIFICATION
-        const transporter = nodemailer.createTransport({
-            service: "gmail",
-            auth: {
-                user: emailUser,
-                pass: emailPass
-            }
-        });
-
-        await transporter.sendMail({
-            from: `"SideQuestCentral" <${emailUser}>`,
-            to: recipient,
-            subject: `Someone joined your quest — ${questTitle || "SideQuest"}`,
-            text:
+                await transporter.sendMail({
+                    from: `"SideQuestCentral" <${emailUser}>`,
+                    to: recipient,
+                    subject: `Someone joined your quest — ${questTitle || "SideQuest"}`,
+                    text:
 `Hey ${toName || "there"},
 
 @${joinerHandle || "someone"} joined your quest "${questTitle || "your quest"}"!
@@ -77,7 +71,14 @@ Email: ${joinerEmail || "N/A"}
 Open SideQuestCentral to see your quest and contact them.
 
 — SideQuestCentral`
-        });
+                });
+                emailSent = true;
+            } catch (emailError) {
+                console.error("Email Send Error (Continuing to push):", emailError);
+            }
+        } else {
+            console.warn("NOTIFY JOIN: Skipping email (missing credentials or invalid recipient)");
+        }
 
         // 2. SEND ANDROID PUSH NOTIFICATION (If host has an FCM token)
         let pushSent = false;
@@ -96,13 +97,13 @@ Open SideQuestCentral to see your quest and contact them.
                 });
                 pushSent = true;
             } catch (pushError) {
-                console.error("FCM Push Error (Email was still sent):", pushError);
+                console.error("FCM Push Error:", pushError);
             }
         }
 
         return json(res, 200, {
             ok: true,
-            emailSent: true,
+            emailSent: emailSent,
             pushSent: pushSent
         });
 
