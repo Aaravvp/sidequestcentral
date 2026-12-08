@@ -11,11 +11,14 @@ firebase.initializeApp({
 const messaging = firebase.messaging();
 
 messaging.onBackgroundMessage((payload) => {
-    const notificationTitle = payload.notification.title || "sidequest central";
-    const notificationOptions = {
-        body: payload.notification.body,
-        icon: "/favicon.ico"
-    };
+    // Only show manually if payload has no notification block (prevents duplicate popups)
+    if (!payload.notification) {
+        const notificationTitle = (payload.data && payload.data.title) || "sidequest central";
+        const notificationOptions = {
+            body: (payload.data && payload.data.body) || "",
+            icon: "/icon/icon192.jpeg"
+        };
 
-    self.registration.showNotification(notificationTitle, notificationOptions);
+        self.registration.showNotification(notificationTitle, notificationOptions);
+    }
 });
