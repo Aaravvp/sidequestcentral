@@ -106,10 +106,75 @@
         body {
             background-color: var(--bg-color);
             color: var(--accent-color);
-            padding: 25px 15px 90px 15px;
+            padding: 25px 15px 95px 15px;
             display: flex;
             justify-content: center;
             transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Brutalist Custom SVG Icon System */
+        .sq-icon {
+            width: 15px;
+            height: 15px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.3;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+            display: inline-block;
+            vertical-align: middle;
+            flex-shrink: 0;
+            filter: blur(0.25px);
+        }
+
+        .sq-icon-lg {
+            width: 22px;
+            height: 22px;
+            stroke-width: 2.2;
+            filter: blur(0.35px);
+        }
+
+        .zodiac-badge-svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.4;
+            stroke-linecap: square;
+            stroke-linejoin: miter;
+            display: inline-block;
+            vertical-align: -2px;
+            margin-left: 6px;
+            filter: blur(0.3px);
+        }
+
+        /* Vintage Blurred Brutalist Camera Button */
+        .btn-cam-brutalist {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            padding: 9px 12px;
+            border-radius: var(--radius-subtle);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 3px 3px 0px var(--black);
+            transition: transform 0.15s ease, background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .btn-cam-brutalist svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2.2;
+            filter: blur(0.55px);
+        }
+
+        .btn-cam-brutalist:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--black);
         }
 
         .app-container {
@@ -162,22 +227,35 @@
             cursor: pointer;
             box-shadow: 3px 3px 0px var(--black);
             transition: transform 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .btn-auth-header:hover {
             transform: translateY(-2px);
         }
 
+        .header-pfp-mini {
+            width: 18px;
+            height: 18px;
+            border-radius: 3px;
+            object-fit: cover;
+            border: 1px solid var(--text-color);
+        }
+
         .btn-settings {
             background: var(--card-bg);
             color: var(--text-color);
             border: none;
-            padding: 8px 12px;
-            font-size: 1.2rem;
+            padding: 8px 11px;
             border-radius: var(--radius-subtle);
             cursor: pointer;
             box-shadow: 3px 3px 0px var(--black);
             transition: transform 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
         }
 
         .btn-settings:hover {
@@ -360,9 +438,12 @@
             border: none;
             font-size: 0.7rem;
             font-weight: 900;
-            padding: 2px 6px;
+            padding: 3px 7px;
             cursor: pointer;
             border-radius: var(--radius-subtle);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .btn-ban-card {
@@ -371,18 +452,28 @@
             border: none;
             font-size: 0.7rem;
             font-weight: 900;
-            padding: 2px 6px;
+            padding: 3px 7px;
             cursor: pointer;
             border-radius: var(--radius-subtle);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .card-meta {
             font-size: 0.85rem;
-            opacity: 0.8;
+            opacity: 0.85;
             margin-bottom: 12px;
             display: flex;
             gap: 12px;
             flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .card-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .card-time-badge {
@@ -391,9 +482,9 @@
         }
 
         .status-ping-banner {
-            background: #ffe399;
-            border: 1px solid #e6b800;
-            color: #5c4300;
+            background: var(--cream-light);
+            border: 1.5px solid var(--text-color);
+            color: var(--text-color);
             padding: 6px 10px;
             border-radius: var(--radius-subtle);
             font-size: 0.8rem;
@@ -416,7 +507,9 @@
             font-size: 0.75rem;
             font-weight: 900;
             padding: 4px 8px;
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
             margin-top: 6px;
             border-radius: var(--radius-subtle);
         }
@@ -483,7 +576,7 @@
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
             white-space: nowrap;
             transition: all 0.2s ease;
         }
@@ -552,7 +645,6 @@
             color: var(--text-color);
             border: 2px solid var(--text-color);
             box-shadow: 0px 8px 20px rgba(0,0,0,0.45), 3px 3px 0px var(--black);
-            font-size: 1.35rem;
             font-weight: 900;
             cursor: pointer;
             display: flex;
@@ -565,7 +657,7 @@
             transform: scale(0.93);
         }
 
-        /* Dating View Wrapper */
+        /* Dating / Sparks View Wrapper */
         .dating-view-wrapper {
             display: none;
             flex-direction: column;
@@ -605,7 +697,8 @@
         .dating-swipe-hint {
             font-size: 0.72rem;
             font-weight: 800;
-            opacity: 0.8;
+            opacity: 0.85;
+            text-align: center;
         }
 
         .dating-profile-card {
@@ -617,6 +710,9 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            user-select: none;
+            -webkit-user-select: none;
+            position: relative;
         }
 
         .dating-photo-box {
@@ -625,6 +721,7 @@
             aspect-ratio: 4 / 5;
             background: #111;
             overflow: hidden;
+            cursor: pointer;
         }
 
         .dating-photo-box img {
@@ -632,113 +729,208 @@
             height: 100%;
             object-fit: cover;
             display: block;
+            pointer-events: none;
         }
 
-        .verified-cam-badge {
+        .photo-progress-bars {
             position: absolute;
-            top: 10px;
-            right: 10px;
-            background: rgba(0, 0, 0, 0.78);
-            color: #fff;
-            font-size: 0.7rem;
+            top: 8px;
+            left: 8px;
+            right: 8px;
+            display: flex;
+            gap: 4px;
+            z-index: 5;
+        }
+
+        .photo-bar-seg {
+            flex: 1;
+            height: 3.5px;
+            background: rgba(255, 255, 255, 0.35);
+            border-radius: 2px;
+            transition: background 0.2s ease;
+        }
+
+        .photo-bar-seg.active {
+            background: #ffffff;
+            box-shadow: 0 0 4px rgba(0,0,0,0.6);
+        }
+
+        .tap-gesture-flash {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.6rem;
             font-weight: 900;
-            padding: 4px 8px;
-            border-radius: var(--radius-subtle);
-            border: 1px solid rgba(255,255,255,0.25);
+            letter-spacing: -1px;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.18s ease;
+            z-index: 10;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        .tap-gesture-flash.yay {
+            background: rgba(138, 206, 0, 0.25);
+            color: #ffffff;
+            opacity: 1;
+        }
+
+        .tap-gesture-flash.nay {
+            background: rgba(255, 77, 77, 0.28);
+            color: #ffffff;
+            opacity: 1;
         }
 
         .dating-card-info {
             padding: 16px;
+            cursor: pointer;
         }
 
         .dating-card-name {
             font-size: 1.55rem;
             font-weight: 900;
             line-height: 1.1;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
         }
 
-        .dating-card-meta {
-            font-size: 0.82rem;
-            font-weight: 800;
-            opacity: 0.8;
+        .matters-tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
             margin-bottom: 10px;
+        }
+
+        .matter-pill {
+            background: var(--bg-color);
+            color: var(--accent-color);
+            font-size: 0.72rem;
+            font-weight: 900;
+            padding: 3px 8px;
+            border-radius: var(--radius-subtle);
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
         }
 
         .dating-card-prompt {
             background: var(--cream-light);
-            border: 1px solid var(--cream-dark);
+            border: 1.5px solid var(--cream-dark);
             padding: 10px 12px;
             border-radius: var(--radius-subtle);
             font-size: 0.9rem;
             font-weight: 700;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
+            line-height: 1.35;
         }
 
-        .dating-actions-row {
+        .gesture-legend-bar {
             display: flex;
-            gap: 12px;
-        }
-
-        .btn-nay {
-            flex: 1;
-            background: var(--cream-light);
-            color: var(--text-color);
-            border: 2px solid var(--text-color);
-            padding: 14px;
-            font-size: 1.05rem;
+            justify-content: space-between;
+            font-size: 0.72rem;
             font-weight: 900;
-            border-radius: var(--radius-subtle);
-            cursor: pointer;
-            box-shadow: 3px 3px 0px var(--black);
+            opacity: 0.75;
+            border-top: 1px solid var(--cream-dark);
+            padding-top: 8px;
         }
 
-        .btn-yay {
-            flex: 1;
-            background: var(--bg-color);
-            color: var(--accent-color);
-            border: 2px solid var(--black);
-            padding: 14px;
-            font-size: 1.05rem;
+        /* Profile Curation & Gallery Grid */
+        .curation-section-header {
+            font-size: 1.15rem;
             font-weight: 900;
-            border-radius: var(--radius-subtle);
-            cursor: pointer;
-            box-shadow: 3px 3px 0px var(--black);
+            letter-spacing: -0.5px;
+            margin: 16px 0 10px 0;
+            padding-bottom: 4px;
+            border-bottom: 2px solid var(--text-color);
+            filter: blur(0.25px);
         }
 
-        .btn-nay:active, .btn-yay:active {
-            transform: translate(2px, 2px);
-            box-shadow: 1px 1px 0px var(--black);
+        .gallery-slots-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 6px;
+            margin-bottom: 12px;
         }
 
-        .dating-setup-card {
-            background: var(--card-bg);
-            color: var(--text-color);
-            padding: 20px;
-            border-radius: var(--radius-subtle);
-            box-shadow: 6px 6px 0px var(--black);
-        }
-
-        .selfie-preview-box {
-            width: 100%;
-            aspect-ratio: 4 / 4;
-            max-height: 260px;
+        .gallery-slot-box {
+            aspect-ratio: 3 / 4;
             background: var(--cream-light);
             border: 2px dashed var(--text-color);
             border-radius: var(--radius-subtle);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            overflow: hidden;
-            margin-bottom: 10px;
-            cursor: pointer;
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-align: center;
+            padding: 2px;
         }
 
-        .selfie-preview-box img {
+        .gallery-slot-box img {
             width: 100%;
             height: 100%;
             object-fit: cover;
+        }
+
+        .slot-remove-btn {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            width: 16px;
+            height: 16px;
+            font-size: 0.65rem;
+            font-weight: 900;
+            border-radius: 3px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lang-pills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 4px;
+        }
+
+        .lang-pill {
+            background: var(--cream-light);
+            color: var(--text-color);
+            border: 1.5px solid var(--text-color);
+            padding: 4px 9px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            border-radius: var(--radius-subtle);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .lang-pill.selected {
+            background: var(--bg-color);
+            color: var(--accent-color);
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--cream-light);
+            border: 1.5px solid var(--text-color);
+            padding: 10px 12px;
+            border-radius: var(--radius-subtle);
+            margin-bottom: 12px;
         }
 
         /* Separate Dating Chats Drawer Overlay */
@@ -840,6 +1032,9 @@
         .chat-list-title {
             font-weight: 900;
             font-size: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 6px;
         }
 
         .chat-list-sub {
@@ -973,11 +1168,6 @@
             text-align: center;
         }
 
-        .leaflet-control-layers {
-            color: #000000;
-            font-weight: 700;
-        }
-
         .modal-overlay {
             display: none;
             position: fixed;
@@ -1018,7 +1208,7 @@
             align-items: center;
             justify-content: center;
             cursor: pointer;
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             box-shadow: 2px 2px 0px var(--black);
             z-index: 20;
         }
@@ -1049,7 +1239,9 @@
         }
 
         .maps-link {
-            display: inline-block;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
             margin-top: 6px;
             background: var(--bg-color);
             color: var(--accent-color);
@@ -1060,7 +1252,7 @@
             font-size: 0.85rem;
         }
 
-        .instant-box {
+        .ping-box {
             background: var(--cream-light);
             border: 2px solid var(--cream-dark);
             border-radius: var(--radius-subtle);
@@ -1079,79 +1271,18 @@
             background: var(--bg-color);
             color: var(--accent-color);
             border: none;
-            padding: 5px 8px;
+            padding: 6px 10px;
             font-size: 0.75rem;
             font-weight: 800;
             border-radius: var(--radius-subtle);
             cursor: pointer;
             transition: opacity 0.15s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         .btn-ping:hover { opacity: 0.9; }
-
-        .btn-snap {
-            background: #ff4757;
-            color: #ffffff;
-            border: none;
-            padding: 8px 12px;
-            font-weight: 900;
-            font-size: 0.8rem;
-            border-radius: var(--radius-subtle);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-            white-space: nowrap;
-        }
-
-        .btn-snap:hover { background: #e83849; }
-
-        .view-once-pill {
-            background: #ff4757;
-            color: #ffffff;
-            padding: 4px 8px;
-            border-radius: var(--radius-subtle);
-            font-size: 0.75rem;
-            font-weight: 900;
-            display: inline-flex;
-            align-items: center;
-            gap: 4px;
-            cursor: pointer;
-            margin-top: 4px;
-        }
-
-        .view-once-pill.opened {
-            background: #888;
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
-
-        .view-once-frame {
-            display: none;
-            position: fixed;
-            top: 0; left: 0; width: 100vw; height: 100vh;
-            background: #000;
-            z-index: 9999;
-            justify-content: center;
-            align-items: center;
-            flex-direction: column;
-        }
-
-        .view-once-img {
-            max-width: 90vw;
-            max-height: 80vh;
-            border-radius: var(--radius-subtle);
-            object-fit: contain;
-        }
-
-        .view-once-caption {
-            color: #fff;
-            margin-top: 15px;
-            font-weight: 800;
-            font-size: 1.1rem;
-            text-align: center;
-        }
 
         .chat-modal-overlay {
             display: none;
@@ -1170,6 +1301,7 @@
             margin-bottom: 15px;
             padding-bottom: 10px;
             border-bottom: 2px solid var(--accent-color);
+            gap: 8px;
         }
 
         .chat-title {
@@ -1211,6 +1343,15 @@
             color: var(--text-color);
         }
 
+        .chat-msg img.chat-photo-attach {
+            max-width: 100%;
+            max-height: 240px;
+            border-radius: var(--radius-subtle);
+            margin-top: 6px;
+            border: 1.5px solid var(--text-color);
+            display: block;
+        }
+
         .chat-sender {
             font-size: 0.75rem;
             color: var(--text-color);
@@ -1221,7 +1362,7 @@
 
         .chat-footer {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             align-items: center;
         }
 
@@ -1240,7 +1381,7 @@
             background: var(--card-bg);
             color: var(--text-color);
             border: none;
-            padding: 12px 20px;
+            padding: 12px 18px;
             font-weight: 900;
             border-radius: var(--radius-subtle);
             cursor: pointer;
@@ -1416,7 +1557,9 @@
         </div>
         <div class="header-actions">
             <button class="btn-auth-header" id="headerAuthBtn" onclick="openLoginView()">login</button>
-            <button class="btn-settings" onclick="openSettingsModal()">⚙️</button>
+            <button class="btn-settings" onclick="openSettingsModal()" aria-label="settings">
+                <svg class="sq-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
+            </button>
         </div>
     </header>
 
@@ -1522,101 +1665,188 @@
         <div class="chat-list-scroll" id="navChatList"></div>
     </div>
 
-    <!-- Dating View Container -->
+    <!-- Sparks / Dating View Container -->
     <div class="dating-view-wrapper" id="datingWrapper">
         <div class="dating-top-bar">
             <button type="button" class="dating-chat-link" onclick="openDatingChatsDrawer()">
-                💌 chats <span id="datingMatchCountBadge"></span>
+                <svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 21l-8-8.5V6l4-3 4 3 4-3 4 3v6.5z"/></svg>
+                sparks chats <span id="datingMatchCountBadge"></span>
             </button>
-            <div class="dating-swipe-hint">swipe right → chats</div>
-            <button type="button" class="btn-ping" onclick="openDatingProfileSetup()">edit card</button>
+            <div class="dating-swipe-hint">2x tap: yay • 3x tap: nay</div>
+            <button type="button" class="btn-ping" onclick="openProfileCurationModal()">edit card</button>
         </div>
 
-        <!-- Dating Profile Setup (Live Camera Only) -->
-        <div class="dating-setup-card" id="datingSetupCard" style="display: none;">
-            <div style="font-size: 1.45rem; font-weight: 900; margin-bottom: 6px;">verify your real face</div>
-            <div style="font-size: 0.82rem; font-weight: 800; opacity: 0.8; margin-bottom: 14px;">
-                verified christ uni users only • no gallery uploads, no AI pics • live selfie required.
-            </div>
-
-            <input type="file" id="datingSelfieInput" accept="image/*" capture="user" style="display: none;" onchange="handleDatingSelfieCapture(event)">
-            <div class="selfie-preview-box" id="selfiePreviewBox" onclick="document.getElementById('datingSelfieInput').click()">
-                <div style="font-size: 2rem; margin-bottom: 6px;">📸</div>
-                <div style="font-weight: 900; font-size: 0.9rem;">tap to take live selfie</div>
-                <div style="font-size: 0.75rem; opacity: 0.75;">camera only</div>
-            </div>
-
-            <div class="input-row">
-                <div class="input-group">
-                    <label>i am</label>
-                    <select id="datingMyGender">
-                        <option value="guy">guy</option>
-                        <option value="girl">girl</option>
-                        <option value="nonbinary">non-binary</option>
-                    </select>
-                </div>
-                <div class="input-group">
-                    <label>show me</label>
-                    <select id="datingPrefGender">
-                        <option value="all">everyone</option>
-                        <option value="girl">girls</option>
-                        <option value="guy">guys</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="input-group">
-                <label>ideal first sidequest / vibe</label>
-                <textarea id="datingPromptInput" rows="2" placeholder="e.g. cold coffee at forum + judging terrible movies"></textarea>
-            </div>
-
-            <button type="button" class="btn-main" style="background: var(--bg-color); color: var(--accent-color);" onclick="saveDatingProfile()">enter sparks</button>
-        </div>
-
-        <!-- Dating Deck -->
-        <div id="datingDeckArea" style="display: none;"></div>
+        <!-- Sparks Deck -->
+        <div id="datingDeckArea" style="display: block;"></div>
     </div>
 </div>
 
 <!-- Dynamic Island Bottom Navigation Bar -->
 <div class="dynamic-island-nav" id="mainDynamicIsland">
     <button class="nav-item active" id="navFeedBtn" onclick="switchView('feed')">
-        📋 feed
+        <svg class="sq-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
+        feed
     </button>
     <button class="nav-item" id="navMapBtn" onclick="switchView('map')">
-        🗺️ map
+        <svg class="sq-icon" viewBox="0 0 24 24"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg>
+        map
     </button>
     <button class="nav-item" id="navChatBtn" onclick="switchView('chat')">
-        💬 chats
+        <svg class="sq-icon" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/></svg>
+        chats
     </button>
     <button class="nav-item" id="navDatingBtn" onclick="switchView('dating')">
-        💘 sparks
+        <svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 20l-7.5-7.5V6.5L8 4l4 3.5L16 4l3.5 2.5v6z"/></svg>
+        sparks
     </button>
 </div>
 
-<!-- Bottom-Right Circular Drop-Up Island (Shown inside Dating Mode) -->
+<!-- Bottom-Right Circular Drop-Up Island (Shown inside Sparks Mode) -->
 <div class="dating-orb-wrapper" id="datingOrbWrapper">
     <div class="dating-dropup-menu" id="datingDropupMenu">
         <button type="button" class="orb-sqc-btn" onclick="returnToMainSQC()">
-            ⚡ main sqc
+            <svg class="sq-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            main sqc
         </button>
     </div>
-    <button type="button" class="dating-orb-circle" id="datingOrbCircle" onclick="toggleDatingOrbMenu()">
-        💘
+    <button type="button" class="dating-orb-circle" id="datingOrbCircle" onclick="toggleDatingOrbMenu()" aria-label="sparks menu">
+        <svg class="sq-icon sq-icon-lg" viewBox="0 0 24 24"><path d="M12 20l-7.5-7.5V6.5L8 4l4 3.5L16 4l3.5 2.5v6z"/></svg>
     </button>
 </div>
 
-<!-- Separate Dating Chats Drawer Overlay -->
+<!-- Separate Sparks Chats Drawer Overlay -->
 <div class="dating-chats-overlay" id="datingChatsOverlay">
     <div class="dating-chats-inner">
         <div class="nav-chat-header">
-            <div style="font-weight: 900; font-size: 1.4rem;">💌 sparks matches</div>
+            <div style="font-weight: 900; font-size: 1.4rem; display: flex; align-items: center; gap: 8px;">
+                <svg class="sq-icon sq-icon-lg" viewBox="0 0 24 24"><path d="M12 20l-7.5-7.5V6.5L8 4l4 3.5L16 4l3.5 2.5v6z"/></svg>
+                sparks matches
+            </div>
             <button type="button" class="btn-back" onclick="closeDatingChatsDrawer()">← back</button>
         </div>
         <div style="font-size: 0.78rem; font-weight: 800; opacity: 0.75; margin-bottom: 12px;">
             only mutual yays appear here. private & separate from main sqc chats.
         </div>
         <div class="chat-list-scroll" id="datingMatchList"></div>
+    </div>
+</div>
+
+<!-- Profile Curation & Account Settings Modal -->
+<div class="modal-overlay" id="profileCurationModal">
+    <div class="modal">
+        <button type="button" class="modal-close" onclick="closeProfileCurationModal()">✕</button>
+        <div class="modal-title">curate profile</div>
+
+        <div class="input-group">
+            <label>username (@handle)</label>
+            <div class="input-row">
+                <input type="text" id="editHandleInput" placeholder="e.g. rahul123" maxlength="15">
+                <button type="button" class="btn-ping" id="saveHandleBtn" onclick="updateUsernameHandle()">change</button>
+            </div>
+        </div>
+
+        <div class="toggle-row">
+            <div>
+                <div style="font-weight: 900; font-size: 0.85rem;">active on sparks</div>
+                <div style="font-size: 0.72rem; opacity: 0.8;">show my card in the swipe deck</div>
+            </div>
+            <input type="checkbox" id="sparksActiveToggle" checked style="width: 20px; height: 20px; accent-color: var(--bg-color); cursor: pointer;">
+        </div>
+
+        <div class="curation-section-header">photos (pfp + up to 4 pics)</div>
+        <div style="font-size: 0.72rem; font-weight: 800; opacity: 0.8; margin-bottom: 8px;">
+            slot 1 is your main pfp across the app & sparks. tap any slot to upload from gallery.
+        </div>
+        <input type="file" id="gallerySlotFileInput" accept="image/*" style="display: none;" onchange="handleGallerySlotUpload(event)">
+        <div class="gallery-slots-grid" id="gallerySlotsGrid"></div>
+
+        <div class="curation-section-header">shi that actually matters</div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <label>year</label>
+                <select id="curateYearSelect">
+                    <option value="">select year</option>
+                    <option value="1st year">1st year</option>
+                    <option value="2nd year">2nd year</option>
+                    <option value="3rd year">3rd year</option>
+                    <option value="4th year">4th year</option>
+                    <option value="postgrad / masters">postgrad / masters</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>campus</label>
+                <select id="curateCampusSelect">
+                    <option value="Central Campus">central campus</option>
+                    <option value="BGR Campus">bgr campus</option>
+                    <option value="Kengeri Campus">kengeri campus</option>
+                    <option value="Yeshwanthpur Campus">yeshwanthpur campus</option>
+                    <option value="Delhi NCR Campus">delhi ncr campus</option>
+                    <option value="Lavasa Campus">lavasa campus</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <label>i am</label>
+                <select id="datingMyGender">
+                    <option value="guy">guy</option>
+                    <option value="girl">girl</option>
+                    <option value="nonbinary">non-binary</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>show me</label>
+                <select id="datingPrefGender">
+                    <option value="all">everyone</option>
+                    <option value="girl">girls</option>
+                    <option value="guy">guys</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-row">
+            <div class="input-group">
+                <label>looking for</label>
+                <select id="curateLookingForSelect">
+                    <option value="friends / sidequests">friends / sidequests</option>
+                    <option value="study buddy">study buddy</option>
+                    <option value="dating / sparks">dating / sparks</option>
+                    <option value="down for whatever">down for whatever</option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>zodiac (optional)</label>
+                <select id="curateZodiacSelect">
+                    <option value="">none / skip</option>
+                    <option value="aries">aries</option>
+                    <option value="taurus">taurus</option>
+                    <option value="gemini">gemini</option>
+                    <option value="cancer">cancer</option>
+                    <option value="leo">leo</option>
+                    <option value="virgo">virgo</option>
+                    <option value="libra">libra</option>
+                    <option value="scorpio">scorpio</option>
+                    <option value="sagittarius">sagittarius</option>
+                    <option value="capricorn">capricorn</option>
+                    <option value="aquarius">aquarius</option>
+                    <option value="pisces">pisces</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="input-group">
+            <label>languages spoken (tap to select)</label>
+            <div class="lang-pills-grid" id="langPillsGrid"></div>
+        </div>
+
+        <div class="input-group" style="margin-top: 12px;">
+            <label>short bio paragraph</label>
+            <textarea id="datingPromptInput" rows="3" placeholder="write a quick bio about your vibe, music taste, or ideal sidequest..."></textarea>
+        </div>
+
+        <button type="button" class="btn-main" id="saveCurationBtn" style="background: var(--bg-color); color: var(--accent-color); margin-top: 6px;" onclick="saveProfileCuration()">save profile & card</button>
     </div>
 </div>
 
@@ -1677,8 +1907,16 @@
             </div>
         </div>
 
+        <div id="settingsAccountActions" style="margin-top: 18px; display: none; flex-direction: column; gap: 8px;">
+            <button type="button" class="btn-main" style="background: var(--bg-color); color: var(--accent-color); padding: 12px; font-size: 0.9rem;" onclick="closeSettingsModal(); openProfileCurationModal();">edit profile, pfp & username</button>
+            <button type="button" class="btn-main" style="background: transparent; color: var(--text-color); border: 2px solid var(--text-color); padding: 10px; font-size: 0.85rem;" onclick="logoutCurrentUser()">log out</button>
+        </div>
+
         <div id="adminPanelSection" class="admin-panel" style="display: none;">
-            <div class="modal-label" style="color: var(--red); font-weight: 900;">🛡️ admin controls</div>
+            <div class="modal-label" style="color: var(--red); font-weight: 900; display: flex; align-items: center; gap: 5px;">
+                <svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>
+                admin controls
+            </div>
             <div class="input-group" style="margin-top: 6px;">
                 <label>ban user by christ email:</label>
                 <div class="input-row">
@@ -1720,8 +1958,14 @@
                 </select>
             </div>
             <div class="input-group">
-                <label>year / course</label>
-                <input type="text" id="obYear" placeholder="e.g. 1st yr MCA or 2nd yr BBA">
+                <label>year</label>
+                <select id="obYear">
+                    <option value="1st year">1st year</option>
+                    <option value="2nd year">2nd year</option>
+                    <option value="3rd year">3rd year</option>
+                    <option value="4th year">4th year</option>
+                    <option value="postgrad / masters">postgrad / masters</option>
+                </select>
             </div>
             <div class="input-group">
                 <label>christ uni email (@...christuniversity.in)</label>
@@ -1816,7 +2060,8 @@
         <div class="modal-title" id="mTitle"></div>
         
         <div id="mStatusPingBox" style="display: none;" class="status-ping-banner">
-            ⚡ <span id="mStatusPingText"></span>
+            <svg class="sq-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            <span id="mStatusPingText"></span>
         </div>
 
         <div class="modal-section">
@@ -1830,20 +2075,23 @@
         <div class="modal-section">
             <div class="modal-label">location</div>
             <div class="modal-val" id="mLoc"></div>
-            <a href="#" target="_blank" class="maps-link" id="mMapsBtn">📍 open in google maps</a>
+            <a href="#" target="_blank" class="maps-link" id="mMapsBtn">
+                <svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
+                open in google maps
+            </a>
         </div>
 
-        <div id="instantUpdateSection" class="instant-box" style="display: none;">
-            <div class="modal-label" style="color: var(--text-color);">⚡ send instant update to group:</div>
+        <div id="liveUpdateSection" class="ping-box" style="display: none;">
+            <div class="modal-label" style="color: var(--text-color);">send live status update to group:</div>
             <div class="input-row" style="margin-top: 6px;">
-                <input type="text" id="instantInput" placeholder="e.g. standing near tree / food arrived!" style="flex: 1; padding: 8px; border-radius: var(--radius-subtle); border: 1px solid var(--cream-dark);">
+                <input type="text" id="livePingInput" placeholder="e.g. standing near tree / food arrived!" style="flex: 1; padding: 8px; border-radius: var(--radius-subtle); border: 1px solid var(--cream-dark);">
                 <button class="btn-ping" onclick="sendCustomPing()">send</button>
             </div>
             <div class="quick-pings">
-                <button class="btn-ping" onclick="sendQuickPing('📍 standing near the main entrance')">near entrance</button>
-                <button class="btn-ping" onclick="sendQuickPing('📍 sitting at center tables')">center tables</button>
-                <button class="btn-ping" onclick="sendQuickPing('🍕 food arrived! come fast')">food arrived!</button>
-                <button class="btn-ping" onclick="sendQuickPing('⏳ ordering food now')">ordering food</button>
+                <button class="btn-ping" onclick="sendQuickPing('standing near the main entrance')">near entrance</button>
+                <button class="btn-ping" onclick="sendQuickPing('sitting at center tables')">center tables</button>
+                <button class="btn-ping" onclick="sendQuickPing('food arrived! come fast')">food arrived!</button>
+                <button class="btn-ping" onclick="sendQuickPing('ordering food now')">ordering food</button>
             </div>
         </div>
 
@@ -1853,37 +2101,38 @@
         </div>
 
         <button class="btn-main" id="mJoinBtn" style="background: var(--bg-color); color: var(--accent-color); margin-top: 10px;">i'm down</button>
-        <button class="btn-main" id="mOpenChatBtn" style="background: var(--card-bg); color: var(--text-color); border: 2px solid var(--bg-color); margin-top: 8px; display: none;" onclick="openChatPage()">💬 open group chat room</button>
+        <button class="btn-main" id="mOpenChatBtn" style="background: var(--card-bg); color: var(--text-color); border: 2px solid var(--bg-color); margin-top: 8px; display: none;" onclick="openChatPage()">open group chat room</button>
         <button class="btn-main" id="mDeleteBtn" style="background: var(--red); color: #ffffff; margin-top: 8px; display: none;">delete quest</button>
-        <button class="btn-main" id="mBanHostBtn" style="background: #000; color: #ffffff; margin-top: 8px; display: none;">🛡️ ban host email</button>
+        <button class="btn-main" id="mBanHostBtn" style="background: #000; color: #ffffff; margin-top: 8px; display: none;">ban host email</button>
     </div>
 </div>
 
 <!-- Chat Page Modal -->
 <div class="chat-modal-overlay" id="chatPageModal">
     <div class="chat-header">
-        <div>
+        <div style="flex: 1; min-width: 0;">
             <div class="chat-title" id="chatPageTitle">quest chat</div>
             <div style="font-size: 0.8rem; color: var(--accent-color); opacity: 0.8;" id="chatPageSub">live updates</div>
         </div>
+        <button class="btn-back" id="unmatchSparksBtn" style="display: none; background: var(--red); color: #fff;" onclick="unmatchCurrentSpark()">unmatch</button>
         <button class="btn-back" onclick="closeChatPage()">← back</button>
     </div>
     
     <div class="chat-body" id="chatBox"></div>
 
     <div class="chat-footer">
-        <input type="file" id="snapFileInput" accept="image/*" capture="environment" style="display: none;" onchange="handleSnapUpload(event)">
-        <button class="btn-snap" onclick="document.getElementById('snapFileInput').click()">📷 instant</button>
+        <input type="file" id="chatPhotoFileInput" accept="image/*" style="display: none;" onchange="handleChatPhotoUpload(event)">
+        <button type="button" class="btn-cam-brutalist" onclick="document.getElementById('chatPhotoFileInput').click()" aria-label="attach photo" title="send photo">
+            <svg viewBox="0 0 24 24">
+                <rect x="2" y="6" width="20" height="14"/>
+                <path d="M7 6V4h4v2"/>
+                <circle cx="13" cy="13" r="4"/>
+                <rect x="17" y="8.5" width="2.5" height="1.5"/>
+            </svg>
+        </button>
         <input type="text" id="chatInput" placeholder="say something..." onkeydown="if(event.key==='Enter') sendChatMessage()">
         <button class="chat-send-btn" onclick="sendChatMessage()">send</button>
     </div>
-</div>
-
-<!-- View-Once Photo Viewer -->
-<div class="view-once-frame" id="viewOnceFrame">
-    <img id="viewOnceImg" class="view-once-img" src="" alt="instant snap">
-    <div class="view-once-caption" id="viewOnceCaption"></div>
-    <button class="btn-main" style="width: 200px; margin-top: 20px; background: #fff; color: #000;" onclick="closeViewOnceFrame()">close & burn photo 🔥</button>
 </div>
 
 <script>
@@ -1917,6 +2166,42 @@
         "arham.jain@bcah.christuniversity.in"
     ];
 
+    const AVAILABLE_LANGUAGES = [
+        "english", "hindi", "kannada", "malayalam", "tamil", "telugu", "french", "spanish", "other"
+    ];
+
+    // Custom Brutalist SVG Vector Library
+    const BRUTAL_ICONS = {
+        clock: `<svg class="sq-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18"/><polyline points="12 7 12 12 16 14"/></svg>`,
+        pin: `<svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>`,
+        user: `<svg class="sq-icon" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="8"/><path d="M4 21v-4l4-3h8l4 3v4"/></svg>`,
+        bolt: `<svg class="sq-icon" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>`,
+        lock: `<svg class="sq-icon" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>`,
+        trash: `<svg class="sq-icon" viewBox="0 0 24 24"><polyline points="3 6 21 6"/><path d="M6 6l1 15h10l1-15"/><path d="M9 6V3h6v3"/></svg>`,
+        shield: `<svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/></svg>`,
+        chat: `<svg class="sq-icon" viewBox="0 0 24 24"><path d="M4 5h16v11H8l-4 4V5z"/></svg>`,
+        heart: `<svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 20l-7.5-7.5V6.5L8 4l4 3.5L16 4l3.5 2.5v6z"/></svg>`,
+        star: `<svg class="sq-icon" viewBox="0 0 24 24"><polygon points="12 2 15 9 22 9 16 14 18 21 12 17 6 21 8 14 2 9 9 9"/></svg>`,
+        grad: `<svg class="sq-icon" viewBox="0 0 24 24"><polygon points="12 4 2 9 12 14 22 9 12 4"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>`,
+        globe: `<svg class="sq-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><line x1="3" y1="12" x2="21" y2="12"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/></svg>`
+    };
+
+    // Zodiac Vector Logos Only (no text labels)
+    const ZODIAC_SVGS = {
+        aries: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="aries"><path d="M12 21V9a5 5 0 0 0-9-3"/><path d="M12 9a5 5 0 0 1 9-3"/></svg>`,
+        taurus: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="taurus"><circle cx="12" cy="15" r="5"/><path d="M6 4c0 4 2.5 6 6 6s6-2 6-6"/></svg>`,
+        gemini: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="gemini"><path d="M5 4c4 2 10 2 14 0"/><path d="M5 20c4-2 10-2 14 0"/><line x1="9" y1="5" x2="9" y2="19"/><line x1="15" y1="5" x2="15" y2="19"/></svg>`,
+        cancer: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="cancer"><circle cx="7" cy="9" r="3"/><path d="M7 6h12"/><circle cx="17" cy="15" r="3"/><path d="M17 18H5"/></svg>`,
+        leo: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="leo"><circle cx="7" cy="15" r="3"/><path d="M9 13c0-5 3-8 6-8s4 3 2 8c-1 3 1 5 3 4"/></svg>`,
+        virgo: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="virgo"><path d="M5 5v12M5 9c2-3 4-3 4 0v8M9 9c2-3 4-3 4 0v9c0 2 2 3 4 1l3-4"/><path d="M13 13c3-2 6 0 4 4l-3 3"/></svg>`,
+        libra: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="libra"><line x1="4" y1="19" x2="20" y2="19"/><path d="M4 15h4a4 4 0 1 1 8 0h4"/></svg>`,
+        scorpio: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="scorpio"><path d="M4 5v12M4 9c2-3 4-3 4 0v8M8 9c2-3 4-3 4 0v9l3 2 3-3"/><polyline points="15 16 18 17 17 20"/></svg>`,
+        sagittarius: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="sagittarius"><line x1="5" y1="19" x2="19" y2="5"/><polyline points="11 5 19 5 19 13"/><line x1="6" y1="12" x2="12" y2="18"/></svg>`,
+        capricorn: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="capricorn"><path d="M4 6l4 10 4-10v11a3 3 0 1 0 3-3h-3"/></svg>`,
+        aquarius: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="aquarius"><polyline points="3 9 7 6 11 9 15 6 19 9 21 7"/><polyline points="3 16 7 13 11 16 15 13 19 16 21 14"/></svg>`,
+        pisces: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="pisces"><path d="M6 4c4 4 4 12 0 16"/><path d="M18 4c-4 4-4 12 0 16"/><line x1="4" y1="12" x2="20" y2="12"/></svg>`
+    };
+
     let myUserId = localStorage.getItem('sq_user_id');
     if (!myUserId) {
         myUserId = 'user_' + Math.random().toString(36).substr(2, 9);
@@ -1936,7 +2221,6 @@
         return ADMIN_EMAILS.map(e => e.toLowerCase()).includes(email);
     }
 
-    // FIREBASE CLOUD MESSAGING PERMISSION & TOKEN REGISTRATION
     async function initPushNotifications() {
         if (!('Notification' in window) || !auth.currentUser) return;
         try {
@@ -1965,12 +2249,13 @@
 
     messaging.onMessage((payload) => {
         if (payload.notification) {
-            alert(`🔔 ${payload.notification.title}\n${payload.notification.body}`);
+            alert(`${payload.notification.title}\n${payload.notification.body}`);
         }
     });
 
     function openSettingsModal() { 
         document.getElementById('adminPanelSection').style.display = isAdmin() ? 'block' : 'none';
+        document.getElementById('settingsAccountActions').style.display = isOnboarded() ? 'flex' : 'none';
         document.getElementById('settingsModal').style.display = 'flex'; 
     }
     function closeSettingsModal() { document.getElementById('settingsModal').style.display = 'none'; }
@@ -1988,16 +2273,22 @@
     let currentActiveDatingMatchId = null;
     let activeChatType = 'quest';
     let chatUnsubscribe = null;
-    let activeViewingSnapId = null;
     let activeNavChatTab = 'quests';
 
-    // DATING STATE
-    let capturedSelfieDataUrl = null;
+    // PROFILE CURATION & SPARKS STATE
+    let curationPhotos = [null, null, null, null, null]; // index 0 = PFP, 1..4 = extra pics
+    let activeUploadingSlotIndex = 0;
+    let selectedLanguages = [];
     let myDatingProfile = null;
     let datingCandidates = [];
+    let currentCardPhotoIndex = 0;
     let datingMatchesCache = [];
     let touchStartX = 0;
     let touchStartY = 0;
+
+    // Multi-tap gesture state (Single tap = next photo, Double tap = Yay, Triple tap = Nay)
+    let cardTapCount = 0;
+    let cardTapTimer = null;
 
     // MAP VARIABLES
     let leafletMap = null;
@@ -2130,24 +2421,30 @@
         localStorage.removeItem('sq_user_handle');
         localStorage.removeItem('sq_user_campus');
         localStorage.removeItem('sq_user_year');
+        localStorage.removeItem('sq_user_pfp');
+        myDatingProfile = null;
         try {
             await auth.signOut();
         } catch (_) {}
+    }
+
+    async function logoutCurrentUser() {
+        if (confirm(`logged in as ${localStorage.getItem('sq_user_email')}. do you want to log out?`)) {
+            closeSettingsModal();
+            await clearLocalSession();
+            updateHeaderAuthBtn();
+            renderFeed();
+        }
     }
 
     function updateHeaderAuthBtn() {
         const btn = document.getElementById('headerAuthBtn');
         if (isOnboarded()) {
             const handle = localStorage.getItem('sq_user_handle') || 'user';
+            const pfp = localStorage.getItem('sq_user_pfp') || '';
             const adminTag = isAdmin() ? ' [admin]' : '';
-            btn.innerText = `👤 @${handle}${adminTag}`;
-            btn.onclick = async () => {
-                if (confirm(`logged in as ${localStorage.getItem('sq_user_email')}. do you want to log out?`)) {
-                    await clearLocalSession();
-                    updateHeaderAuthBtn();
-                    renderFeed();
-                }
-            };
+            btn.innerHTML = `${pfp ? `<img src="${pfp}" class="header-pfp-mini" alt="pfp">` : BRUTAL_ICONS.user} @${escapeHtml(handle)}${adminTag}`;
+            btn.onclick = () => openProfileCurationModal();
             initPushNotifications();
         } else {
             btn.innerText = 'login';
@@ -2198,20 +2495,18 @@
                 chatWrapper.style.display = 'none';
                 datingWrapper.style.display = 'flex';
 
-                // Morph Dynamic Island to bottom-right circular orb
                 mainIsland.style.display = 'none';
                 datingOrb.style.display = 'flex';
                 dropupMenu.classList.remove('open');
 
                 document.getElementById('mainAppHeading').innerText = 'sidequest sparks';
-                document.getElementById('mainAppSubtitle').innerText = 'verified christ uni only // real faces';
+                document.getElementById('mainAppSubtitle').innerText = 'christ uni only // 2x yay • 3x nay';
 
                 initDatingSection();
             });
             return;
         }
 
-        // Restore Main SQC UI & Dynamic Island
         datingWrapper.style.display = 'none';
         datingOrb.style.display = 'none';
         dropupMenu.classList.remove('open');
@@ -2247,7 +2542,257 @@
         switchView('feed');
     }
 
-    // ==================== DATING SECTION LOGIC ====================
+    // ==================== PROFILE CURATION & USERNAME UPDATE ====================
+
+    function renderLanguagePills() {
+        const grid = document.getElementById('langPillsGrid');
+        grid.innerHTML = '';
+        AVAILABLE_LANGUAGES.forEach(lang => {
+            const isSelected = selectedLanguages.includes(lang);
+            grid.innerHTML += `
+                <button type="button" class="lang-pill ${isSelected ? 'selected' : ''}" onclick="toggleLanguagePill('${lang}')">
+                    ${lang}
+                </button>
+            `;
+        });
+    }
+
+    function toggleLanguagePill(lang) {
+        if (selectedLanguages.includes(lang)) {
+            selectedLanguages = selectedLanguages.filter(l => l !== lang);
+        } else {
+            selectedLanguages.push(lang);
+        }
+        renderLanguagePills();
+    }
+
+    function renderGallerySlots() {
+        const grid = document.getElementById('gallerySlotsGrid');
+        grid.innerHTML = '';
+        for (let i = 0; i < 5; i++) {
+            const imgData = curationPhotos[i];
+            const label = i === 0 ? 'pfp *' : `pic ${i + 1}`;
+            if (imgData) {
+                grid.innerHTML += `
+                    <div class="gallery-slot-box" onclick="triggerGallerySlotUpload(${i})">
+                        <img src="${imgData}" alt="${label}">
+                        <button type="button" class="slot-remove-btn" onclick="event.stopPropagation(); removeGallerySlot(${i})">✕</button>
+                    </div>
+                `;
+            } else {
+                grid.innerHTML += `
+                    <div class="gallery-slot-box" onclick="triggerGallerySlotUpload(${i})">
+                        <span style="font-size: 1.1rem; margin-bottom: 2px;">+</span>
+                        <span>${label}</span>
+                    </div>
+                `;
+            }
+        }
+    }
+
+    function triggerGallerySlotUpload(slotIdx) {
+        activeUploadingSlotIndex = slotIdx;
+        document.getElementById('gallerySlotFileInput').click();
+    }
+
+    function removeGallerySlot(slotIdx) {
+        curationPhotos[slotIdx] = null;
+        renderGallerySlots();
+    }
+
+    function handleGallerySlotUpload(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const maxDim = 640;
+                const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
+                canvas.width = Math.round(img.width * scale);
+                canvas.height = Math.round(img.height * scale);
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                // Compress to ~70-100KB so 5 photos fit safely inside Firestore's 1MB doc limit
+                curationPhotos[activeUploadingSlotIndex] = canvas.toDataURL('image/jpeg', 0.68);
+                renderGallerySlots();
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+        event.target.value = '';
+    }
+
+    async function openProfileCurationModal() {
+        if (!requireOnboarding()) return;
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        document.getElementById('editHandleInput').value = localStorage.getItem('sq_user_handle') || '';
+
+        try {
+            const [userDoc, sparksDoc] = await Promise.all([
+                usersRef.doc(myEmail).get(),
+                datingProfilesRef.doc(myEmail).get()
+            ]);
+
+            const uData = userDoc.exists ? userDoc.data() : {};
+            const sData = sparksDoc.exists ? sparksDoc.data() : {};
+            myDatingProfile = sData;
+
+            const existingPhotos = Array.isArray(sData.photos) ? sData.photos : [];
+            const mainPfp = uData.pfp || sData.photoData || existingPhotos[0] || null;
+            curationPhotos = [
+                mainPfp,
+                existingPhotos[1] || null,
+                existingPhotos[2] || null,
+                existingPhotos[3] || null,
+                existingPhotos[4] || null
+            ];
+
+            document.getElementById('sparksActiveToggle').checked = sData.activeOnSparks !== false;
+            document.getElementById('curateYearSelect').value = sData.year || uData.year || '';
+            document.getElementById('curateCampusSelect').value = sData.campus || uData.campus || 'Central Campus';
+            document.getElementById('datingMyGender').value = sData.gender || 'guy';
+            document.getElementById('datingPrefGender').value = sData.interestedIn || 'all';
+            document.getElementById('curateLookingForSelect').value = sData.lookingFor || 'friends / sidequests';
+            document.getElementById('curateZodiacSelect').value = sData.zodiac || '';
+            selectedLanguages = Array.isArray(sData.languages) ? [...sData.languages] : [];
+            document.getElementById('datingPromptInput').value = sData.prompt || '';
+
+            renderGallerySlots();
+            renderLanguagePills();
+            document.getElementById('profileCurationModal').style.display = 'flex';
+        } catch (err) {
+            console.error('Error loading profile curation:', err);
+            alert('failed to load profile details.');
+        }
+    }
+
+    function closeProfileCurationModal() {
+        document.getElementById('profileCurationModal').style.display = 'none';
+    }
+
+    async function updateUsernameHandle() {
+        const newHandle = document.getElementById('editHandleInput').value.trim().toLowerCase().replace('@', '');
+        const currentHandle = (localStorage.getItem('sq_user_handle') || '').toLowerCase();
+
+        if (!isValidHandle(newHandle)) {
+            return alert('handle must be 3-15 characters (letters, numbers, underscores only).');
+        }
+        if (newHandle === currentHandle) {
+            return alert('that is already your active handle!');
+        }
+
+        const btn = document.getElementById('saveHandleBtn');
+        btn.innerText = 'saving...';
+        btn.disabled = true;
+
+        try {
+            const idToken = await auth.currentUser.getIdToken();
+            const res = await fetch('/api/update-profile', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Bearer ${idToken}`
+                },
+                body: JSON.stringify({ handle: newHandle })
+            });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'failed to update handle');
+
+            localStorage.setItem('sq_user_handle', newHandle);
+            const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+            await datingProfilesRef.doc(myEmail).set({ handle: newHandle }, { merge: true }).catch(() => {});
+            updateHeaderAuthBtn();
+            alert(`username updated to @${newHandle}!`);
+        } catch (err) {
+            alert(err.message);
+        } finally {
+            btn.innerText = 'change';
+            btn.disabled = false;
+        }
+    }
+
+    async function saveProfileCuration() {
+        if (checkUserBanned() || !auth.currentUser) return;
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        const myName = localStorage.getItem('sq_user_name') || 'student';
+        const myHandle = localStorage.getItem('sq_user_handle') || 'user';
+
+        const validPhotos = curationPhotos.filter(Boolean);
+        const mainPfp = curationPhotos[0] || validPhotos[0] || '';
+        const activeOnSparks = document.getElementById('sparksActiveToggle').checked;
+
+        if (activeOnSparks && !mainPfp) {
+            return alert('please upload a pfp (slot 1) to appear on sparks!');
+        }
+
+        const year = document.getElementById('curateYearSelect').value;
+        const campus = document.getElementById('curateCampusSelect').value;
+        const gender = document.getElementById('datingMyGender').value;
+        const interestedIn = document.getElementById('datingPrefGender').value;
+        const lookingFor = document.getElementById('curateLookingForSelect').value;
+        const zodiac = document.getElementById('curateZodiacSelect').value;
+        const promptText = cleanProfanity(document.getElementById('datingPromptInput').value.trim());
+
+        if (activeOnSparks && !promptText) {
+            return alert('write a short bio paragraph so people know your vibe!');
+        }
+
+        const btn = document.getElementById('saveCurationBtn');
+        btn.innerText = 'saving...';
+        btn.disabled = true;
+
+        try {
+            const profileData = {
+                email: myEmail,
+                name: myName,
+                handle: myHandle,
+                campus: campus,
+                year: year,
+                gender: gender,
+                interestedIn: interestedIn,
+                lookingFor: lookingFor,
+                zodiac: zodiac,
+                languages: selectedLanguages,
+                prompt: promptText,
+                photoData: mainPfp,
+                photos: validPhotos,
+                activeOnSparks: activeOnSparks,
+                updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+            };
+
+            await Promise.all([
+                usersRef.doc(myEmail).set({
+                    pfp: mainPfp,
+                    campus: campus,
+                    year: year
+                }, { merge: true }),
+                datingProfilesRef.doc(myEmail).set(profileData, { merge: true })
+            ]);
+
+            localStorage.setItem('sq_user_campus', campus);
+            localStorage.setItem('sq_user_year', year);
+            if (mainPfp) localStorage.setItem('sq_user_pfp', mainPfp);
+
+            myDatingProfile = profileData;
+            updateHeaderAuthBtn();
+            closeProfileCurationModal();
+
+            if (document.getElementById('datingWrapper').style.display === 'flex') {
+                await loadDatingDeck();
+            }
+            alert('profile & sparks card saved!');
+        } catch (err) {
+            alert(`failed to save profile: ${err.message}`);
+        } finally {
+            btn.innerText = 'save profile & card';
+            btn.disabled = false;
+        }
+    }
+
+    // ==================== SPARKS SWIPE DECK & MULTI-TAP GESTURES ====================
 
     async function initDatingSection() {
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
@@ -2257,106 +2802,21 @@
 
         try {
             const doc = await datingProfilesRef.doc(myEmail).get();
-            if (!doc.exists || !doc.data().photoData) {
-                openDatingProfileSetup();
+            if (!doc.exists || (!doc.data().photoData && !(doc.data().photos && doc.data().photos.length))) {
+                openProfileCurationModal();
             } else {
                 myDatingProfile = doc.data();
-                document.getElementById('datingSetupCard').style.display = 'none';
-                document.getElementById('datingDeckArea').style.display = 'block';
                 await loadDatingDeck();
             }
         } catch (err) {
-            console.error('Dating init error:', err);
-        }
-    }
-
-    function openDatingProfileSetup() {
-        document.getElementById('datingDeckArea').style.display = 'none';
-        document.getElementById('datingSetupCard').style.display = 'block';
-
-        if (myDatingProfile) {
-            capturedSelfieDataUrl = myDatingProfile.photoData || null;
-            if (capturedSelfieDataUrl) {
-                document.getElementById('selfiePreviewBox').innerHTML = `<img src="${capturedSelfieDataUrl}" alt="live selfie">`;
-            }
-            if (myDatingProfile.gender) document.getElementById('datingMyGender').value = myDatingProfile.gender;
-            if (myDatingProfile.interestedIn) document.getElementById('datingPrefGender').value = myDatingProfile.interestedIn;
-            if (myDatingProfile.prompt) document.getElementById('datingPromptInput').value = myDatingProfile.prompt;
-        }
-    }
-
-    function handleDatingSelfieCapture(event) {
-        const file = event.target.files[0];
-        if (!file) return;
-
-        const reader = new FileReader();
-        reader.onload = function(e) {
-            const img = new Image();
-            img.onload = function() {
-                const canvas = document.createElement('canvas');
-                const targetWidth = 640;
-                const scale = targetWidth / img.width;
-                canvas.width = targetWidth;
-                canvas.height = img.height * scale;
-                const ctx = canvas.getContext('2d');
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                capturedSelfieDataUrl = canvas.toDataURL('image/jpeg', 0.72);
-                document.getElementById('selfiePreviewBox').innerHTML = `<img src="${capturedSelfieDataUrl}" alt="live selfie">`;
-            };
-            img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-    }
-
-    async function saveDatingProfile() {
-        if (checkUserBanned() || !auth.currentUser) return;
-        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
-        const myName = localStorage.getItem('sq_user_name') || 'student';
-        const myHandle = localStorage.getItem('sq_user_handle') || 'user';
-        const myCampus = localStorage.getItem('sq_user_campus') || 'Christ University';
-        const myYear = localStorage.getItem('sq_user_year') || '';
-
-        if (!capturedSelfieDataUrl) {
-            return alert('please take a live selfie using your camera first! no AI or gallery uploads.');
-        }
-
-        const promptText = cleanProfanity(document.getElementById('datingPromptInput').value.trim());
-        if (!promptText) {
-            return alert('add a short prompt about your ideal sidequest!');
-        }
-
-        const gender = document.getElementById('datingMyGender').value;
-        const interestedIn = document.getElementById('datingPrefGender').value;
-
-        const profileData = {
-            email: myEmail,
-            name: myName,
-            handle: myHandle,
-            campus: myCampus,
-            year: myYear,
-            gender: gender,
-            interestedIn: interestedIn,
-            prompt: promptText,
-            photoData: capturedSelfieDataUrl,
-            liveCameraVerified: true,
-            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-        };
-
-        try {
-            await datingProfilesRef.doc(myEmail).set(profileData, { merge: true });
-            myDatingProfile = profileData;
-            document.getElementById('datingSetupCard').style.display = 'none';
-            document.getElementById('datingDeckArea').style.display = 'block';
-            await loadDatingDeck();
-        } catch (err) {
-            alert(`failed to save profile: ${err.message}`);
+            console.error('Sparks init error:', err);
         }
     }
 
     async function loadDatingDeck() {
         const deckArea = document.getElementById('datingDeckArea');
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
-        deckArea.innerHTML = `<div style="text-align:center; font-weight:900; padding:40px 10px;">finding verified christites...</div>`;
+        deckArea.innerHTML = `<div style="text-align:center; font-weight:900; padding:40px 10px;">finding christites...</div>`;
 
         try {
             const [profilesSnap, mySwipesSnap] = await Promise.all([
@@ -2376,14 +2836,18 @@
                 if (candidateEmail === myEmail) return;
                 if (bannedEmails.includes(candidateEmail)) return;
                 if (alreadySwiped.has(candidateEmail)) return;
-                if (!p.photoData || !p.liveCameraVerified) return;
+                if (p.activeOnSparks === false) return;
 
-                if (myDatingProfile.interestedIn !== 'all' && p.gender !== myDatingProfile.interestedIn) return;
-                if (p.interestedIn && p.interestedIn !== 'all' && p.interestedIn !== myDatingProfile.gender) return;
+                const photos = Array.isArray(p.photos) && p.photos.length ? p.photos : (p.photoData ? [p.photoData] : []);
+                if (!photos.length) return;
 
-                datingCandidates.push({ ...p, email: candidateEmail });
+                if (myDatingProfile && myDatingProfile.interestedIn && myDatingProfile.interestedIn !== 'all' && p.gender !== myDatingProfile.interestedIn) return;
+                if (p.interestedIn && p.interestedIn !== 'all' && myDatingProfile && myDatingProfile.gender && p.interestedIn !== myDatingProfile.gender) return;
+
+                datingCandidates.push({ ...p, email: candidateEmail, photos });
             });
 
+            currentCardPhotoIndex = 0;
             renderCurrentDatingCard();
         } catch (err) {
             console.error('Deck load error:', err);
@@ -2395,11 +2859,11 @@
         const deckArea = document.getElementById('datingDeckArea');
         if (!datingCandidates.length) {
             deckArea.innerHTML = `
-                <div class="dating-setup-card" style="text-align: center; padding: 35px 20px;">
-                    <div style="font-size: 2rem; margin-bottom: 8px;">✨</div>
+                <div class="card" style="text-align: center; padding: 35px 20px; cursor: default;">
+                    <div style="margin-bottom: 10px;">${BRUTAL_ICONS.star}</div>
                     <div style="font-size: 1.25rem; font-weight: 900; margin-bottom: 6px;">you've seen everyone for now</div>
                     <div style="font-size: 0.85rem; font-weight: 700; opacity: 0.8;">
-                        check back later as more verified christites join sparks.
+                        check back later as more christites join sparks.
                     </div>
                 </div>
             `;
@@ -2407,28 +2871,94 @@
         }
 
         const person = datingCandidates[0];
+        const photos = person.photos;
+        if (currentCardPhotoIndex >= photos.length) currentCardPhotoIndex = 0;
+
+        const barsHtml = photos.length > 1
+            ? `<div class="photo-progress-bars">${photos.map((_, idx) => `<div class="photo-bar-seg ${idx === currentCardPhotoIndex ? 'active' : ''}"></div>`).join('')}</div>`
+            : '';
+
+        const zodiacLogo = (person.zodiac && ZODIAC_SVGS[person.zodiac]) ? ZODIAC_SVGS[person.zodiac] : '';
+
+        const matterPills = [];
+        if (person.campus) matterPills.push(`<span class="matter-pill">${BRUTAL_ICONS.pin} ${escapeHtml(person.campus)}</span>`);
+        if (person.year) matterPills.push(`<span class="matter-pill">${BRUTAL_ICONS.grad} ${escapeHtml(person.year)}</span>`);
+        if (person.lookingFor) matterPills.push(`<span class="matter-pill">${BRUTAL_ICONS.bolt} ${escapeHtml(person.lookingFor)}</span>`);
+        if (Array.isArray(person.languages) && person.languages.length) {
+            matterPills.push(`<span class="matter-pill">${BRUTAL_ICONS.globe} ${escapeHtml(person.languages.join(', '))}</span>`);
+        }
+
         deckArea.innerHTML = `
-            <div class="dating-profile-card">
+            <div class="dating-profile-card" onclick="handleSparksCardTap(event)">
                 <div class="dating-photo-box">
-                    <img src="${person.photoData}" alt="${escapeHtml(person.name)}">
-                    <div class="verified-cam-badge">📷 live cam verified</div>
+                    ${barsHtml}
+                    <img id="activeSparksPhotoImg" src="${photos[currentCardPhotoIndex]}" alt="${escapeHtml(person.name)}">
+                    <div class="tap-gesture-flash" id="tapGestureFlash"></div>
                 </div>
                 <div class="dating-card-info">
-                    <div class="dating-card-name">${escapeHtml(person.name)} <span style="font-size:0.9rem; opacity:0.75;">@${escapeHtml(person.handle)}</span></div>
-                    <div class="dating-card-meta">🎓 ${escapeHtml(person.campus)} ${person.year ? '• ' + escapeHtml(person.year) : ''}</div>
-                    <div class="dating-card-prompt">“${escapeHtml(person.prompt)}”</div>
-                    <div class="dating-actions-row">
-                        <button type="button" class="btn-nay" onclick="submitDatingVote('nay')">✕ nay</button>
-                        <button type="button" class="btn-yay" onclick="submitDatingVote('yay')">💘 yay</button>
+                    <div class="dating-card-name">
+                        <span>${escapeHtml(person.name)}</span>
+                        ${zodiacLogo}
+                        <span style="font-size:0.85rem; opacity:0.7; margin-left:8px;">@${escapeHtml(person.handle)}</span>
+                    </div>
+                    <div class="matters-tags-row">
+                        ${matterPills.join('')}
+                    </div>
+                    <div class="dating-card-prompt">“${escapeHtml(person.prompt || '')}”</div>
+                    <div class="gesture-legend-bar">
+                        <span>1x tap: next pic (${currentCardPhotoIndex + 1}/${photos.length})</span>
+                        <span>2x tap: yay</span>
+                        <span>3x tap: nay</span>
                     </div>
                 </div>
             </div>
         `;
     }
 
+    function handleSparksCardTap(event) {
+        if (!datingCandidates.length) return;
+        cardTapCount++;
+
+        if (cardTapTimer) clearTimeout(cardTapTimer);
+
+        // Wait 310ms so a triple tap is never mistaken for a double tap
+        cardTapTimer = setTimeout(() => {
+            const taps = cardTapCount;
+            cardTapCount = 0;
+
+            if (taps === 1) {
+                cycleCardPhoto();
+            } else if (taps === 2) {
+                triggerGestureFeedbackAndVote('yay');
+            } else if (taps >= 3) {
+                triggerGestureFeedbackAndVote('nay');
+            }
+        }, 310);
+    }
+
+    function cycleCardPhoto() {
+        if (!datingCandidates.length) return;
+        const photos = datingCandidates[0].photos;
+        if (photos.length <= 1) return;
+        currentCardPhotoIndex = (currentCardPhotoIndex + 1) % photos.length;
+        renderCurrentDatingCard();
+    }
+
+    function triggerGestureFeedbackAndVote(decision) {
+        const flash = document.getElementById('tapGestureFlash');
+        if (flash) {
+            flash.innerText = decision === 'yay' ? 'YAY' : 'NAY';
+            flash.className = `tap-gesture-flash ${decision}`;
+        }
+        setTimeout(() => {
+            submitDatingVote(decision);
+        }, 220);
+    }
+
     async function submitDatingVote(decision) {
         if (!datingCandidates.length || !auth.currentUser) return;
         const target = datingCandidates.shift();
+        currentCardPhotoIndex = 0;
         renderCurrentDatingCard();
 
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
@@ -2456,7 +2986,7 @@
                         userNames: { [myEmail]: myName, [target.email]: target.name },
                         userHandles: { [myEmail]: myHandle, [target.email]: target.handle },
                         userPhotos: {
-                            [myEmail]: myDatingProfile ? myDatingProfile.photoData : '',
+                            [myEmail]: myDatingProfile ? (myDatingProfile.photoData || '') : '',
                             [target.email]: target.photoData || ''
                         },
                         matchedAt: firebase.firestore.FieldValue.serverTimestamp(),
@@ -2464,11 +2994,11 @@
                     }, { merge: true });
 
                     await loadDatingMatches();
-                    alert(`💘 it's a mutual yay with ${target.name} (@${target.handle})! your private chat is now unlocked.`);
+                    alert(`it's a mutual yay with ${target.name} (@${target.handle})! your private chat is now unlocked.`);
                 }
             }
         } catch (err) {
-            console.error('Dating vote error:', err);
+            console.error('Sparks vote error:', err);
         }
     }
 
@@ -2500,25 +3030,33 @@
         if (!datingMatchesCache.length) {
             list.innerHTML = `
                 <div style="text-align:center; font-weight:800; opacity:0.75; padding:30px 10px;">
-                    no mutual yays yet.<br>keep swiping — you can only message each other if both say yay!
+                    no mutual yays yet.<br>double tap on someone's card — you unlock DMs when both say yay!
                 </div>
             `;
         } else {
-            datingMatchesCache.forEach(m => {
+            for (const m of datingMatchesCache) {
                 const otherEmail = m.participants.find(p => p !== myEmail) || '';
-                const otherName = (m.userNames && m.userNames[otherEmail]) || 'match';
-                const otherHandle = (m.userHandles && m.userHandles[otherEmail]) || otherEmail.split('@')[0];
+                let otherName = (m.userNames && m.userNames[otherEmail]) || 'match';
+                let otherHandle = (m.userHandles && m.userHandles[otherEmail]) || otherEmail.split('@')[0];
+
+                // Dynamically fetch latest handle if the user updated their username
+                try {
+                    const liveUser = await usersRef.doc(otherEmail).get();
+                    if (liveUser.exists && liveUser.data().handle) {
+                        otherHandle = liveUser.data().handle;
+                    }
+                } catch (_) {}
 
                 list.innerHTML += `
-                    <div class="chat-list-item" onclick="openDatingMatchChat('${m.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}')">
+                    <div class="chat-list-item" onclick="openDatingMatchChat('${m.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}', '${escapeHtml(otherEmail)}')">
                         <div>
-                            <div class="chat-list-title">💘 ${escapeHtml(otherName)}</div>
+                            <div class="chat-list-title">${BRUTAL_ICONS.heart} ${escapeHtml(otherName)}</div>
                             <div class="chat-list-sub">@${escapeHtml(otherHandle)} • mutual yay</div>
                         </div>
-                        <div style="font-size: 1rem;">💬</div>
+                        <div>${BRUTAL_ICONS.chat}</div>
                     </div>
                 `;
-            });
+            }
         }
 
         document.getElementById('datingChatsOverlay').style.display = 'flex';
@@ -2528,14 +3066,40 @@
         document.getElementById('datingChatsOverlay').style.display = 'none';
     }
 
-    function openDatingMatchChat(matchDocId, otherName, otherHandle) {
+    let currentActiveDatingOtherEmail = null;
+
+    function openDatingMatchChat(matchDocId, otherName, otherHandle, otherEmail) {
         activeChatType = 'dating';
         currentActiveDatingMatchId = matchDocId;
+        currentActiveDatingOtherEmail = otherEmail || null;
 
-        document.getElementById('chatPageTitle').innerText = `💘 ${otherName}`;
+        document.getElementById('chatPageTitle').innerText = otherName;
         document.getElementById('chatPageSub').innerText = `@${otherHandle} • mutual spark`;
+        document.getElementById('unmatchSparksBtn').style.display = 'inline-block';
         document.getElementById('chatPageModal').style.display = 'flex';
         listenToDatingMatchChat(matchDocId);
+    }
+
+    async function unmatchCurrentSpark() {
+        if (!currentActiveDatingMatchId || !auth.currentUser) return;
+        if (!confirm('unmatch & block this person from your sparks deck?')) return;
+
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        try {
+            if (currentActiveDatingOtherEmail) {
+                await datingSwipesRef.doc(`${myEmail}__${currentActiveDatingOtherEmail}`).set({
+                    fromEmail: myEmail,
+                    toEmail: currentActiveDatingOtherEmail,
+                    decision: 'nay',
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            }
+            await datingMatchesRef.doc(currentActiveDatingMatchId).delete();
+            closeChatPage();
+            await openDatingChatsDrawer();
+        } catch (err) {
+            alert(`failed to unmatch: ${err.message}`);
+        }
     }
 
     function listenToDatingMatchChat(matchDocId) {
@@ -2549,36 +3113,19 @@
                 chatBox.innerHTML = '';
                 snapshot.forEach(doc => {
                     const data = doc.data();
-                    const docId = doc.id;
-
-                    if (data.isSnap) {
-                        const viewedByMe = Array.isArray(data.viewedBy) && data.viewedBy.includes(myUserId);
-                        chatBox.innerHTML += `
-                            <div class="chat-msg">
-                                <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
-                                ${viewedByMe ? `
-                                    <div class="view-once-pill opened">🔥 opened snap</div>
-                                ` : `
-                                    <div class="view-once-pill" onclick="openViewOnceSnap('${docId}', '${data.photoData}', '${data.senderHandle || data.senderName}')">
-                                        📷 tap to view instant photo
-                                    </div>
-                                `}
-                            </div>
-                        `;
-                    } else {
-                        chatBox.innerHTML += `
-                            <div class="chat-msg">
-                                <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
-                                <div style="white-space: pre-wrap;">${data.text}</div>
-                            </div>
-                        `;
-                    }
+                    chatBox.innerHTML += `
+                        <div class="chat-msg">
+                            <div class="chat-sender">@${escapeHtml(data.senderHandle || data.senderName)}</div>
+                            ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
+                            ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
+                        </div>
+                    `;
                 });
                 chatBox.scrollTop = chatBox.scrollHeight;
             });
     }
 
-    // Swipe right gesture inside dating view -> opens separate dating chats
+    // Swipe right gesture inside sparks view -> opens separate sparks chats
     document.addEventListener('touchstart', (e) => {
         if (document.getElementById('datingWrapper').style.display !== 'flex') return;
         touchStartX = e.changedTouches[0].screenX;
@@ -2624,9 +3171,9 @@
                     <div class="chat-list-item" onclick="openChatPageFromTab('${q.id}')">
                         <div>
                             <div class="chat-list-title">${escapeHtml(q.title)}</div>
-                            <div class="chat-list-sub">${escapeHtml(q.host)} • ${escapeHtml(q.time)}</div>
+                            <div class="chat-list-sub">@${escapeHtml(q.hostHandle || q.host)} • ${escapeHtml(q.time)}</div>
                         </div>
-                        <div style="font-size: 1rem;">💬</div>
+                        <div>${BRUTAL_ICONS.chat}</div>
                     </div>
                 `;
             });
@@ -2656,22 +3203,29 @@
             }
 
             container.innerHTML = '';
-            snapshot.forEach(doc => {
+            for (const doc of snapshot.docs) {
                 const data = doc.data();
                 const otherUser = data.participants.find(p => p !== myEmail) || 'unknown';
                 const otherName = data.userNames ? (data.userNames[otherUser] || 'user') : 'user';
-                const otherHandle = data.userHandles ? data.userHandles[otherUser] : otherUser.split('@')[0];
+                let otherHandle = data.userHandles ? data.userHandles[otherUser] : otherUser.split('@')[0];
+
+                try {
+                    const liveUser = await usersRef.doc(otherUser).get();
+                    if (liveUser.exists && liveUser.data().handle) {
+                        otherHandle = liveUser.data().handle;
+                    }
+                } catch (_) {}
 
                 container.innerHTML += `
                     <div class="chat-list-item" onclick="openDMChat('${doc.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}')">
                         <div>
-                            <div class="chat-list-title">👤 ${escapeHtml(otherName)}</div>
+                            <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(otherName)}</div>
                             <div class="chat-list-sub">@${escapeHtml(otherHandle)}</div>
                         </div>
-                        <div style="font-size: 1rem;">✉️</div>
+                        <div>${BRUTAL_ICONS.chat}</div>
                     </div>
                 `;
-            });
+            }
         } catch(err) {
             console.error("DM Fetch Error:", err);
             container.innerHTML = `<div style="font-size:0.9rem; color:var(--red); padding:10px;">failed to load DMs: ${escapeHtml(err.message)}</div>`;
@@ -2704,7 +3258,7 @@
                     container.innerHTML += `
                         <div class="chat-list-item" onclick="startOrOpenDM('${escapeHtml(u.email)}', '${escapeHtml(u.name)}', '${escapeHtml(u.handle)}')">
                             <div>
-                                <div class="chat-list-title">👤 ${escapeHtml(u.name)}</div>
+                                <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(u.name)}</div>
                                 <div class="chat-list-sub">@${escapeHtml(u.handle)}</div>
                             </div>
                             <button class="btn-ping">message</button>
@@ -2754,6 +3308,7 @@
 
         document.getElementById('chatPageTitle').innerText = otherName;
         document.getElementById('chatPageSub').innerText = `@${otherHandle}`;
+        document.getElementById('unmatchSparksBtn').style.display = 'none';
         document.getElementById('chatPageModal').style.display = 'flex';
         listenToDMChat(dmDocId);
     }
@@ -2769,30 +3324,13 @@
                 chatBox.innerHTML = '';
                 snapshot.forEach(doc => {
                     const data = doc.data();
-                    const docId = doc.id;
-
-                    if (data.isSnap) {
-                        const viewedByMe = Array.isArray(data.viewedBy) && data.viewedBy.includes(myUserId);
-                        chatBox.innerHTML += `
-                            <div class="chat-msg">
-                                <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
-                                ${viewedByMe ? `
-                                    <div class="view-once-pill opened">🔥 opened snap</div>
-                                ` : `
-                                    <div class="view-once-pill" onclick="openViewOnceSnap('${docId}', '${data.photoData}', '${data.senderName}')">
-                                        📷 tap to view instant photo
-                                    </div>
-                                `}
-                            </div>
-                        `;
-                    } else {
-                        chatBox.innerHTML += `
-                            <div class="chat-msg">
-                                <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
-                                <div style="white-space: pre-wrap;">${data.text}</div>
-                            </div>
-                        `;
-                    }
+                    chatBox.innerHTML += `
+                        <div class="chat-msg">
+                            <div class="chat-sender">@${escapeHtml(data.senderHandle || data.senderName)}</div>
+                            ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
+                            ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
+                        </div>
+                    `;
                 });
                 chatBox.scrollTop = chatBox.scrollHeight;
             });
@@ -2926,9 +3464,9 @@
             marker.bindPopup(`
                 <div class="map-popup-card">
                     <h4>${escapeHtml(q.title || 'sidequest')}</h4>
-                    <p>📍 <b>${escapeHtml(q.loc || 'unknown location')}</b></p>
-                    <p>🕒 ${escapeHtml(questDate)}</p>
-                    <p>👤 ${escapeHtml(q.host || 'unknown')}</p>
+                    <p><b>${escapeHtml(q.loc || 'unknown location')}</b></p>
+                    <p>${escapeHtml(questDate)}</p>
+                    <p>@${escapeHtml(q.hostHandle || q.host || 'unknown')}</p>
                     <button type="button" class="map-popup-btn" onclick="openModal('${q.id}')">view quest</button>
                 </div>
             `);
@@ -3091,15 +3629,20 @@
 
             await auth.signInWithCustomToken(data.customToken);
 
+            // Sync latest user profile (including PFP and handle)
+            const uDoc = await usersRef.doc(email).get();
+            const uData = uDoc.exists ? uDoc.data() : data.user;
+
             localStorage.setItem('sq_user_email', email);
-            localStorage.setItem('sq_user_name', data.user.name || email.split('@')[0]);
-            localStorage.setItem('sq_user_handle', data.user.handle || email.split('@')[0]);
-            localStorage.setItem('sq_user_campus', data.user.campus || '');
-            localStorage.setItem('sq_user_year', data.user.year || '');
+            localStorage.setItem('sq_user_name', uData.name || email.split('@')[0]);
+            localStorage.setItem('sq_user_handle', uData.handle || email.split('@')[0]);
+            localStorage.setItem('sq_user_campus', uData.campus || '');
+            localStorage.setItem('sq_user_year', uData.year || '');
+            if (uData.pfp) localStorage.setItem('sq_user_pfp', uData.pfp);
 
             addEmailToVerifiedList(email);
 
-            alert(`welcome back! logged in as @${data.user.handle}`);
+            alert(`welcome back! logged in as @${uData.handle}`);
             document.getElementById('onboardingModal').style.display = 'none';
             document.getElementById('loginPasswordInput').value = '';
             updateHeaderAuthBtn();
@@ -3124,15 +3667,25 @@
         if (bannedEmails.includes(email)) return alert('this email address is banned from registration.');
         if (!isValidName(name)) return alert('please enter a valid name!');
         if (!isValidHandle(handle)) return alert('handle must be 3-15 characters, letters, numbers, and underscores only!');
-        if (!isValidCourseYear(year)) return alert('please enter a valid year/course!');
+        if (!isValidCourseYear(year)) return alert('please select a valid year!');
         if (!isValidChristEmail(email)) return alert('must be a valid christ university email!');
 
         const btn = document.getElementById('sendOtpBtn');
-        btn.innerText = 'checking handle...';
+        btn.innerText = 'checking availability...';
         btn.disabled = true;
 
         try {
-            const handleCheck = await usersRef.where('handle', '==', handle).get();
+            const [existingUser, handleCheck] = await Promise.all([
+                usersRef.doc(email).get(),
+                usersRef.where('handle', '==', handle).get()
+            ]);
+
+            if (existingUser.exists) {
+                btn.innerText = 'send otp code';
+                btn.disabled = false;
+                return alert('this email is already registered! please log in instead.');
+            }
+
             let handleTaken = false;
             handleCheck.forEach(doc => { if (doc.id !== email) handleTaken = true; });
 
@@ -3178,23 +3731,26 @@
         if (otpExpiryTime && Date.now() > otpExpiryTime) return alert('otp expired! please request a new code.');
 
         const email = document.getElementById('obEmail').value.trim().toLowerCase();
+        const name = cleanProfanity(document.getElementById('obName').value.trim());
+        const handle = document.getElementById('obHandle').value.trim().toLowerCase();
+        const campus = document.getElementById('obCampus').value;
+        const year = document.getElementById('obYear').value.trim();
 
         try {
             const data = await backendRequest('/api/verify-otp', {
                 email: email,
                 code: userInputOTP,
                 token: registrationOtpToken,
-                purpose: 'registration'
+                purpose: 'registration',
+                handle: handle,
+                name: name,
+                campus: campus,
+                year: year
             });
 
             if (data.customToken) {
                 await auth.signInWithCustomToken(data.customToken);
             }
-
-            const name = cleanProfanity(document.getElementById('obName').value.trim());
-            const handle = document.getElementById('obHandle').value.trim().toLowerCase();
-            const campus = document.getElementById('obCampus').value;
-            const year = document.getElementById('obYear').value.trim();
 
             await saveUserCredential(email, password, name, campus, year, handle);
             registrationOtpToken = null;
@@ -3296,9 +3852,10 @@
         snapshot.forEach((doc) => {
             const data = doc.data();
             const isOwner = data.createdBy === myUserId || (data.userEmail && data.userEmail.toLowerCase() === myEmail);
+            const joinedByEmail = myEmail && Array.isArray(data.joinedEmails) && data.joinedEmails.includes(myEmail);
             quests.push({
                 id: doc.id, ...data,
-                joinedByMe: Array.isArray(data.joinedUsers) && data.joinedUsers.includes(myUserId),
+                joinedByMe: joinedByEmail || (Array.isArray(data.joinedUsers) && data.joinedUsers.includes(myUserId)),
                 isMyQuest: isOwner || isAdmin()
             });
         });
@@ -3382,23 +3939,23 @@
             feed.innerHTML += `
                 <div class="card" onclick="openModal('${q.id}')">
                     <div class="card-header">
-                        <div class="card-title">${q.title}</div>
+                        <div class="card-title">${escapeHtml(q.title)}</div>
                         <div class="card-badges">
-                            <span class="card-tag">${q.cat}</span>
-                            ${(q.isMyQuest || userIsAdmin) ? `<button class="btn-delete-card" onclick="event.stopPropagation(); deleteQuest('${q.id}')">🗑️ delete</button>` : ''}
-                            ${(userIsAdmin && q.userEmail) ? `<button class="btn-ban-card" onclick="event.stopPropagation(); banUserEmail('${q.userEmail}')">🛡️ ban host</button>` : ''}
+                            <span class="card-tag">${escapeHtml(q.cat)}</span>
+                            ${(q.isMyQuest || userIsAdmin) ? `<button class="btn-delete-card" onclick="event.stopPropagation(); deleteQuest('${q.id}')">${BRUTAL_ICONS.trash} delete</button>` : ''}
+                            ${(userIsAdmin && q.userEmail) ? `<button class="btn-ban-card" onclick="event.stopPropagation(); banUserEmail('${escapeHtml(q.userEmail)}')">${BRUTAL_ICONS.shield} ban host</button>` : ''}
                         </div>
                     </div>
                     <div class="card-meta">
-                        <span class="card-time-badge ${verified ? '' : 'blurred-text'}">🕒 ${q.time}</span>
-                        <span class="${verified ? '' : 'blurred-text'}">📍 ${q.loc.split(',')[0]}</span>
-                        <span>👤 @${q.hostHandle || q.host}</span>
+                        <span class="card-time-badge ${verified ? '' : 'blurred-text'}">${BRUTAL_ICONS.clock} ${escapeHtml(q.time)}</span>
+                        <span class="${verified ? '' : 'blurred-text'}">${BRUTAL_ICONS.pin} ${escapeHtml(q.loc.split(',')[0])}</span>
+                        <span>${BRUTAL_ICONS.user} @${escapeHtml(q.hostHandle || q.host)}</span>
                     </div>
-                    ${q.latestPing ? `<div class="status-ping-banner ${verified ? '' : 'blurred-text'}">⚡ ${q.latestPing}</div>` : ''}
+                    ${q.latestPing ? `<div class="status-ping-banner ${verified ? '' : 'blurred-text'}">${BRUTAL_ICONS.bolt} ${escapeHtml(q.latestPing)}</div>` : ''}
                     <div style="font-size:0.85rem; opacity:0.8; margin-bottom:12px;" class="${verified ? '' : 'blurred-text'}">
-                        ${q.deets || 'no extra details provided.'}
+                        ${escapeHtml(q.deets || 'no extra details provided.')}
                     </div>
-                    ${!verified ? `<div class="lock-badge">🔒 verify email / login to unlock time, location & join</div>` : ''}
+                    ${!verified ? `<div class="lock-badge">${BRUTAL_ICONS.lock} verify email / login to unlock time, location & join</div>` : ''}
                     <div class="card-footer">
                         <span class="slots">${q.joinedCount || 1} down</span>
                         <button class="btn-join ${q.joinedByMe ? 'joined' : ''}" onclick="event.stopPropagation(); toggleJoinQuest('${q.id}')">
@@ -3437,14 +3994,14 @@
         joinBtn.onclick = () => { toggleJoinQuest(q.id); closeModal(); };
 
         const openChatBtn = document.getElementById('mOpenChatBtn');
-        const instantBox = document.getElementById('instantUpdateSection');
+        const liveBox = document.getElementById('liveUpdateSection');
 
         if (q.joinedByMe) {
             openChatBtn.style.display = 'block';
-            instantBox.style.display = 'block';
+            liveBox.style.display = 'block';
         } else {
             openChatBtn.style.display = 'none';
-            instantBox.style.display = 'none';
+            liveBox.style.display = 'none';
         }
 
         const deleteBtn = document.getElementById('mDeleteBtn');
@@ -3470,6 +4027,7 @@
 
         document.getElementById('chatPageTitle').innerText = q.title;
         document.getElementById('chatPageSub').innerText = `@${q.hostHandle || q.host} • ${q.time}`;
+        document.getElementById('unmatchSparksBtn').style.display = 'none';
         document.getElementById('chatPageModal').style.display = 'flex';
         listenToChat(currentOpenQuestId);
     }
@@ -3490,14 +4048,14 @@
     }
 
     function sendCustomPing() {
-        const input = document.getElementById('instantInput');
+        const input = document.getElementById('livePingInput');
         const val = input.value.trim();
         if (!val) return;
         sendQuickPing(val);
         input.value = '';
     }
 
-    function handleSnapUpload(event) {
+    function handleChatPhotoUpload(event) {
         if (checkUserBanned()) return;
         const file = event.target.files[0];
         if (!file) return;
@@ -3507,16 +4065,17 @@
             const img = new Image();
             img.onload = function() {
                 const canvas = document.createElement('canvas');
-                const scaleSize = 600 / img.width;
-                canvas.width = 600;
-                canvas.height = img.height * scaleSize;
+                const scaleSize = Math.min(1, 600 / img.width);
+                canvas.width = Math.round(img.width * scaleSize);
+                canvas.height = Math.round(img.height * scaleSize);
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                sendSnapMessage(canvas.toDataURL('image/jpeg', 0.6));
+                sendChatPhotoMessage(canvas.toDataURL('image/jpeg', 0.65));
             };
             img.src = e.target.result;
         };
         reader.readAsDataURL(file);
+        event.target.value = '';
     }
 
     async function triggerChatPushNotifications(previewText) {
@@ -3539,7 +4098,7 @@
                         senderHandle: `${senderHandle} (sparks)`,
                         messageText: previewText,
                         chatId: currentActiveDatingMatchId
-                    }).catch(err => console.error('Dating push error:', err));
+                    }).catch(err => console.error('Sparks push error:', err));
                 }
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 const dmDoc = await dmConversationsRef.doc(currentActiveDMId).get();
@@ -3589,7 +4148,7 @@
         }
     }
 
-    async function sendSnapMessage(imageDataUrl) {
+    async function sendChatPhotoMessage(imageDataUrl) {
         const name = localStorage.getItem('sq_user_name') || 'user';
         const handle = localStorage.getItem('sq_user_handle') || 'user';
         const year = localStorage.getItem('sq_user_year') || '';
@@ -3597,58 +4156,27 @@
         try {
             if (activeChatType === 'quest' && currentOpenQuestId) {
                 await questsRef.doc(currentOpenQuestId).collection('chats').add({
-                    isSnap: true, photoData: imageDataUrl, viewedBy: [],
+                    photoData: imageDataUrl,
                     senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                triggerChatPushNotifications('📷 sent an instant photo');
+                triggerChatPushNotifications('sent a photo');
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 await dmConversationsRef.doc(currentActiveDMId).collection('messages').add({
-                    isSnap: true, photoData: imageDataUrl, viewedBy: [],
+                    photoData: imageDataUrl,
                     senderName: name, senderHandle: handle, senderId: myUserId,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                triggerChatPushNotifications('📷 sent an instant photo');
+                triggerChatPushNotifications('sent a photo');
             } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
                 await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').add({
-                    isSnap: true, photoData: imageDataUrl, viewedBy: [],
+                    photoData: imageDataUrl,
                     senderName: name, senderHandle: handle, senderId: myUserId,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
-                triggerChatPushNotifications('📷 sent an instant photo');
+                triggerChatPushNotifications('sent a photo');
             }
-        } catch (err) { alert('failed to send photo instant.'); }
-    }
-
-    function openViewOnceSnap(chatDocId, photoData, senderHandle) {
-        activeViewingSnapId = chatDocId;
-        document.getElementById('viewOnceImg').src = photoData;
-        document.getElementById('viewOnceCaption').innerText = `📷 snap from @${senderHandle} (view once)`;
-        document.getElementById('viewOnceFrame').style.display = 'flex';
-    }
-
-    async function closeViewOnceFrame() {
-        document.getElementById('viewOnceFrame').style.display = 'none';
-        document.getElementById('viewOnceImg').src = '';
-
-        if (activeViewingSnapId) {
-            try {
-                if (activeChatType === 'quest' && currentOpenQuestId) {
-                    await questsRef.doc(currentOpenQuestId).collection('chats').doc(activeViewingSnapId).update({
-                        viewedBy: firebase.firestore.FieldValue.arrayUnion(myUserId)
-                    });
-                } else if (activeChatType === 'dm' && currentActiveDMId) {
-                    await dmConversationsRef.doc(currentActiveDMId).collection('messages').doc(activeViewingSnapId).update({
-                        viewedBy: firebase.firestore.FieldValue.arrayUnion(myUserId)
-                    });
-                } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
-                    await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').doc(activeViewingSnapId).update({
-                        viewedBy: firebase.firestore.FieldValue.arrayUnion(myUserId)
-                    });
-                }
-            } catch (err) {}
-            activeViewingSnapId = null;
-        }
+        } catch (err) { alert('failed to send photo.'); }
     }
 
     function listenToChat(questId) {
@@ -3660,25 +4188,13 @@
             chatBox.innerHTML = '';
             snapshot.forEach(doc => {
                 const data = doc.data();
-                const docId = doc.id;
-
-                if (data.isSnap) {
-                    const viewedByMe = Array.isArray(data.viewedBy) && data.viewedBy.includes(myUserId);
-                    chatBox.innerHTML += `
-                        <div class="chat-msg">
-                            <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
-                            ${viewedByMe ? `<div class="view-once-pill opened">🔥 opened snap</div>` : 
-                            `<div class="view-once-pill" onclick="openViewOnceSnap('${docId}', '${data.photoData}', '${data.senderHandle || data.senderName}')">📷 tap to view instant photo</div>`}
-                        </div>
-                    `;
-                } else {
-                    chatBox.innerHTML += `
-                        <div class="chat-msg">
-                            <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
-                            <div style="white-space: pre-wrap;">${data.text}</div>
-                        </div>
-                    `;
-                }
+                chatBox.innerHTML += `
+                    <div class="chat-msg">
+                        <div class="chat-sender">@${escapeHtml(data.senderHandle || data.senderName)}</div>
+                        ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
+                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
+                    </div>
+                `;
             });
             chatBox.scrollTop = chatBox.scrollHeight;
         });
