@@ -2813,6 +2813,82 @@
         }
     }
 
+    const ZODIAC_ELEMENTS = {
+        aries: 'fire', leo: 'fire', sagittarius: 'fire',
+        taurus: 'earth', virgo: 'earth', capricorn: 'earth',
+        gemini: 'air', libra: 'air', aquarius: 'air',
+        cancer: 'water', scorpio: 'water', pisces: 'water'
+    };
+
+    function calculateSparksMatchScore(me, candidate, myQuestIds) {
+        let score = 0;
+
+        // 1. Intent alignment (lookingFor)
+        if (me.lookingFor && candidate.lookingFor) {
+            if (me.lookingFor === candidate.lookingFor) score += 25;
+            else if (me.lookingFor === 'down for whatever' || candidate.lookingFor === 'down for whatever') score += 12;
+        }
+
+        // 2. Campus proximity
+        if (me.campus && candidate.campus && me.campus === candidate.campus) {
+            score += 15;
+        }
+
+        // 3. Year proximity
+        const yearOrder = ['1st year', '2nd year', '3rd year', '4th year', 'postgrad / masters'];
+        const myYrIdx = yearOrder.indexOf(me.year);
+        const candYrIdx = yearOrder.indexOf(candidate.year);
+        if (myYrIdx !== -1 && candYrIdx !== -1) {
+            const diff = Math.abs(myYrIdx - candYrIdx);
+            if (diff === 0) score += 10;
+            else if (diff === 1) score += 5;
+        }
+
+        // 4. Shared languages
+        if (Array.isArray(me.languages) && Array.isArray(candidate.languages)) {
+            const sharedLangs = me.languages.filter(l => candidate.languages.includes(l));
+            score += Math.min(15, sharedLangs.length * 6);
+        }
+
+        // 5. Crossed paths on main SQC quests
+        if (myQuestIds.size > 0 && candidate.email) {
+            const sharedQuests = quests.filter(q =>
+                Array.isArray(q.joinedEmails) &&
+                q.joinedEmails.includes(candidate.email) &&
+                myQuestIds.has(q.id)
+            );
+            if (sharedQuests.length > 0) score += 12;
+        }
+
+        // 6. Bio keyword overlap
+        const tokenize = (txt) => new Set(
+            String(txt || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3)
+        );
+        const myWords = tokenize(me.prompt);
+        const candWords = tokenize(candidate.prompt);
+        let wordMatches = 0;
+        myWords.forEach(w => { if (candWords.has(w)) wordMatches++; });
+        score += Math.min(8, wordMatches * 3);
+
+        // 7. Zodiac element harmony (when both added a sign)
+        if (me.zodiac && candidate.zodiac) {
+            const elA = ZODIAC_ELEMENTS[me.zodiac];
+            const elB = ZODIAC_ELEMENTS[candidate.zodiac];
+            if (elA && elB && (elA === elB || (elA === 'fire' && elB === 'air') || (elA === 'air' && elB === 'fire') || (elA === 'earth' && elB === 'water') || (elA === 'water' && elB === 'earth'))) {
+                score += 5;
+            }
+        }
+
+        // 8. Multi-photo effort + recency + subtle shuffle jitter
+        if (Array.isArray(candidate.photos) && candidate.photos.length >= 3) score += 5;
+        if (candidate.updatedAt && candidate.updatedAt.toMillis && (Date.now() - candidate.updatedAt.toMillis() < 72 * 3600 * 1000)) {
+            score += 6;
+        }
+        score += (Math.random() * 6) - 3;
+
+        return score;
+    }
+
     async function loadDatingDeck() {
         const deckArea = document.getElementById('datingDeckArea');
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
@@ -2829,6 +2905,10 @@
                 if (doc.data().toEmail) alreadySwiped.add(doc.data().toEmail.toLowerCase());
             });
 
+            const myQuestIds = new Set(
+                quests.filter(q => Array.isArray(q.joinedEmails) && q.joinedEmails.includes(myEmail)).map(q => q.id)
+            );
+
             datingCandidates = [];
             profilesSnap.forEach(doc => {
                 const p = doc.data();
@@ -2844,8 +2924,13 @@
                 if (myDatingProfile && myDatingProfile.interestedIn && myDatingProfile.interestedIn !== 'all' && p.gender !== myDatingProfile.interestedIn) return;
                 if (p.interestedIn && p.interestedIn !== 'all' && myDatingProfile && myDatingProfile.gender && p.interestedIn !== myDatingProfile.gender) return;
 
-                datingCandidates.push({ ...p, email: candidateEmail, photos });
+                const enriched = { ...p, email: candidateEmail, photos };
+                enriched._rankScore = calculateSparksMatchScore(myDatingProfile || {}, enriched, myQuestIds);
+                datingCandidates.push(enriched);
             });
+
+            // Quietly sort highest compatibility matches to the top of the deck
+            datingCandidates.sort((a, b) => b._rankScore - a._rankScore);
 
             currentCardPhotoIndex = 0;
             renderCurrentDatingCard();
