@@ -3539,13 +3539,13 @@ function closeSparksPreview() {
             chatBox.innerHTML = '';
             snapshot.forEach(doc => {
                 const data = doc.data();
-                const displayName = data.senderHandle ? `@${escapeHTML(data.senderHandle)}` : escapeHTML(data.senderName || 'student');
+                const displayName = data.senderHandle ? `@${escapeHtml(data.senderHandle)}` : escapeHtml(data.senderName || 'student');
                 const senderEmail = data.senderEmail || data.email || '';
                 chatBox.innerHTML += `
                     <div class="chat-msg">
                         <div class="chat-sender">${senderEmail ? renderChatUserBadge(senderEmail, displayName) : displayName}</div>
                         ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
-                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHTML(data.text)}</div>` : ''}
+                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
                     </div>
                 `;
             });
@@ -4369,26 +4369,27 @@ function closeSparksPreview() {
         const name = localStorage.getItem('sq_user_name') || 'user';
         const handle = localStorage.getItem('sq_user_handle') || 'user';
         const year = localStorage.getItem('sq_user_year') || '';
+        const email = (localStorage.getItem('sq_user_email') || '').toLowerCase();
 
         try {
             if (activeChatType === 'quest' && currentOpenQuestId) {
                 await questsRef.doc(currentOpenQuestId).collection('chats').add({
                     photoData: imageDataUrl,
-                    senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId,
+                    senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 triggerChatPushNotifications('sent a photo');
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 await dmConversationsRef.doc(currentActiveDMId).collection('messages').add({
                     photoData: imageDataUrl,
-                    senderName: name, senderHandle: handle, senderId: myUserId,
+                    senderName: name, senderHandle: handle, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 triggerChatPushNotifications('sent a photo');
             } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
                 await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').add({
                     photoData: imageDataUrl,
-                    senderName: name, senderHandle: handle, senderId: myUserId,
+                    senderName: name, senderHandle: handle, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 triggerChatPushNotifications('sent a photo');
@@ -4409,13 +4410,13 @@ function closeSparksPreview() {
             chatBox.innerHTML = '';
             snapshot.forEach(doc => {
                 const data = doc.data();
-                const displayName = data.senderHandle ? `@${escapeHTML(data.senderHandle)}` : escapeHTML(data.senderName || 'student');
+                const displayName = data.senderHandle ? `@${escapeHtml(data.senderHandle)}` : escapeHtml(data.senderName || 'student');
                 const senderEmail = data.senderEmail || data.email || '';
                 chatBox.innerHTML += `
                     <div class="chat-msg">
                         <div class="chat-sender">${senderEmail ? renderChatUserBadge(senderEmail, displayName) : displayName}</div>
                         ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
-                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHTML(data.text)}</div>` : ''}
+                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
                     </div>
                 `;
             });
@@ -4429,24 +4430,25 @@ function closeSparksPreview() {
         const name = localStorage.getItem('sq_user_name') || 'user';
         const handle = localStorage.getItem('sq_user_handle') || 'user';
         const year = localStorage.getItem('sq_user_year') || '';
+        const email = (localStorage.getItem('sq_user_email') || '').toLowerCase();
 
         try {
             if (activeChatType === 'quest' && currentOpenQuestId) {
                 await questsRef.doc(currentOpenQuestId).collection('chats').add({
-                    text: cleanText, senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId,
+                    text: cleanText, senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 triggerChatPushNotifications(cleanText);
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 await dmConversationsRef.doc(currentActiveDMId).collection('messages').add({
-                    text: cleanText, senderName: name, senderHandle: handle, senderId: myUserId,
+                    text: cleanText, senderName: name, senderHandle: handle, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 await dmConversationsRef.doc(currentActiveDMId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications(cleanText);
             } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
                 await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').add({
-                    text: cleanText, senderName: name, senderHandle: handle, senderId: myUserId,
+                    text: cleanText, senderName: name, senderHandle: handle, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 await datingMatchesRef.doc(currentActiveDatingMatchId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
@@ -4606,9 +4608,12 @@ function closeSparksPreview() {
         updateHeaderAuthBtn();
         setDefaultFormDate();
     });
-    <!-- SPARKS PROFILE PREVIEW MODAL (FROM QUEST CHATS) -->
+ 
+</script>
+
+<!-- SPARKS PROFILE PREVIEW MODAL (FROM QUEST CHATS) -->
 <div id="sparksPreviewModal" class="modal-overlay" style="display:none; z-index:9999;" onclick="if(event.target===this) closeSparksPreview()">
-    <div class="brutal-card" style="width:92%; max-width:390px; padding:18px; position:relative; max-height:90vh; overflow-y:auto;">
+    <div class="modal" style="width:92%; max-width:390px; padding:18px; position:relative; max-height:90vh; overflow-y:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <span style="font-weight:900; font-size:13px; letter-spacing:0.5px; opacity:0.75;">sparks card</span>
             <button onclick="closeSparksPreview()" style="background:none; border:2px solid currentColor; font-weight:900; padding:2px 8px; cursor:pointer; font-family:inherit;">✕</button>
@@ -4616,6 +4621,7 @@ function closeSparksPreview() {
         <div id="sparksPreviewContent"></div>
     </div>
 </div>
-</script>
+
 </body>
 </html>
+
