@@ -135,6 +135,8 @@
             letter-spacing: -2.5px;
             line-height: 0.85;
             filter: blur(0.4px);
+            padding-right: 8px;
+            transform: translateZ(0);
             margin-bottom: 8px;
             color: var(--accent-color);
         }
@@ -462,25 +464,26 @@
             padding: 6px 10px;
             border-radius: 40px;
             display: flex;
-            gap: 8px;
+            gap: 6px;
             align-items: center;
             box-shadow: 0px 10px 25px rgba(0,0,0,0.5), 3px 3px 0px var(--black);
             z-index: 1000;
-            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
         .nav-item {
             background: transparent;
             color: var(--text-color);
             border: none;
-            padding: 8px 16px;
+            padding: 8px 13px;
             font-weight: 900;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             border-radius: 30px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
+            white-space: nowrap;
             transition: all 0.2s ease;
         }
 
@@ -488,6 +491,278 @@
             background: var(--bg-color);
             color: var(--accent-color);
             box-shadow: 2px 2px 0px var(--black);
+        }
+
+        /* Bottom-Right Circular Drop-Up Island in Dating Mode */
+        .dating-orb-wrapper {
+            display: none;
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1100;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .dating-dropup-menu {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            animation: dropUpPop 0.22s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .dating-dropup-menu.open {
+            display: flex;
+        }
+
+        @keyframes dropUpPop {
+            0% { opacity: 0; transform: translateY(14px) scale(0.8); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .orb-sqc-btn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            border-radius: 999px;
+            padding: 10px 14px;
+            font-weight: 900;
+            font-size: 0.82rem;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--black);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .orb-sqc-btn:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--black);
+        }
+
+        .dating-orb-circle {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.45), 3px 3px 0px var(--black);
+            font-size: 1.35rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s ease;
+        }
+
+        .dating-orb-circle:active {
+            transform: scale(0.93);
+        }
+
+        /* Dating View Wrapper */
+        .dating-view-wrapper {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            min-height: calc(100vh - 180px);
+            touch-action: pan-y;
+        }
+
+        .dating-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            gap: 8px;
+        }
+
+        .dating-chat-link {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--black);
+            padding: 8px 14px;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--black);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .dating-chat-link:active {
+            transform: translate(1px, 1px);
+            box-shadow: 1px 1px 0px var(--black);
+        }
+
+        .dating-swipe-hint {
+            font-size: 0.72rem;
+            font-weight: 800;
+            opacity: 0.8;
+        }
+
+        .dating-profile-card {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--card-bg);
+            border-radius: var(--radius-subtle);
+            box-shadow: 6px 6px 0px var(--black);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dating-photo-box {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 4 / 5;
+            background: #111;
+            overflow: hidden;
+        }
+
+        .dating-photo-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .verified-cam-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.78);
+            color: #fff;
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 4px 8px;
+            border-radius: var(--radius-subtle);
+            border: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .dating-card-info {
+            padding: 16px;
+        }
+
+        .dating-card-name {
+            font-size: 1.55rem;
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 4px;
+        }
+
+        .dating-card-meta {
+            font-size: 0.82rem;
+            font-weight: 800;
+            opacity: 0.8;
+            margin-bottom: 10px;
+        }
+
+        .dating-card-prompt {
+            background: var(--cream-light);
+            border: 1px solid var(--cream-dark);
+            padding: 10px 12px;
+            border-radius: var(--radius-subtle);
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .dating-actions-row {
+            display: flex;
+            gap: 12px;
+        }
+
+        .btn-nay {
+            flex: 1;
+            background: var(--cream-light);
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            border-radius: var(--radius-subtle);
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--black);
+        }
+
+        .btn-yay {
+            flex: 1;
+            background: var(--bg-color);
+            color: var(--accent-color);
+            border: 2px solid var(--black);
+            padding: 14px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            border-radius: var(--radius-subtle);
+            cursor: pointer;
+            box-shadow: 3px 3px 0px var(--black);
+        }
+
+        .btn-nay:active, .btn-yay:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--black);
+        }
+
+        .dating-setup-card {
+            background: var(--card-bg);
+            color: var(--text-color);
+            padding: 20px;
+            border-radius: var(--radius-subtle);
+            box-shadow: 6px 6px 0px var(--black);
+        }
+
+        .selfie-preview-box {
+            width: 100%;
+            aspect-ratio: 4 / 4;
+            max-height: 260px;
+            background: var(--cream-light);
+            border: 2px dashed var(--text-color);
+            border-radius: var(--radius-subtle);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .selfie-preview-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Separate Dating Chats Drawer Overlay */
+        .dating-chats-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: var(--bg-color);
+            z-index: 1800;
+            flex-direction: column;
+            padding: 18px 15px;
+        }
+
+        .dating-chats-inner {
+            width: 100%;
+            max-width: 540px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border-radius: var(--radius-subtle);
+            box-shadow: 6px 6px 0px var(--black);
+            padding: 15px;
         }
 
         /* Nav Bar Chat Full View Wrapper */
@@ -1135,8 +1410,8 @@
 <div class="app-container">
     <header>
         <div>
-            <h1>sidequest central</h1>
-            <div class="subtitle">ft. christ uni</div>
+            <h1 id="mainAppHeading">sidequest central</h1>
+            <div class="subtitle" id="mainAppSubtitle">ft. christ uni</div>
         </div>
         <div class="header-actions">
             <button class="btn-auth-header" id="headerAuthBtn" onclick="openLoginView()">login</button>
@@ -1247,10 +1522,65 @@
             <!-- Rendered dynamically -->
         </div>
     </div>
+
+    <!-- Dating View Container -->
+    <div class="dating-view-wrapper" id="datingWrapper">
+        <div class="dating-top-bar">
+            <button type="button" class="dating-chat-link" onclick="openDatingChatsDrawer()">
+                💌 chats <span id="datingMatchCountBadge"></span>
+            </button>
+            <div class="dating-swipe-hint">swipe right → chats</div>
+            <button type="button" class="btn-ping" onclick="openDatingProfileSetup()">edit card</button>
+        </div>
+
+        <!-- Dating Profile Setup (Live Camera Only) -->
+        <div class="dating-setup-card" id="datingSetupCard" style="display: none;">
+            <div style="font-size: 1.45rem; font-weight: 900; margin-bottom: 6px;">verify your real face</div>
+            <div style="font-size: 0.82rem; font-weight: 800; opacity: 0.8; margin-bottom: 14px;">
+                verified christ uni users only • no gallery uploads, no AI pics • live selfie required.
+            </div>
+
+            <input type="file" id="datingSelfieInput" accept="image/*" capture="user" style="display: none;" onchange="handleDatingSelfieCapture(event)">
+            <div class="selfie-preview-box" id="selfiePreviewBox" onclick="document.getElementById('datingSelfieInput').click()">
+                <div style="font-size: 2rem; margin-bottom: 6px;">📸</div>
+                <div style="font-weight: 900; font-size: 0.9rem;">tap to take live selfie</div>
+                <div style="font-size: 0.75rem; opacity: 0.75;">camera only</div>
+            </div>
+
+            <div class="input-row">
+                <div class="input-group">
+                    <label>i am</label>
+                    <select id="datingMyGender">
+                        <option value="guy">guy</option>
+                        <option value="girl">girl</option>
+                        <option value="nonbinary">non-binary</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>show me</label>
+                    <select id="datingPrefGender">
+                        <option value="all">everyone</option>
+                        <option value="girl">girls</option>
+                        <option value="guy">guys</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>ideal first sidequest / vibe</label>
+                <textarea id="datingPromptInput" rows="2" placeholder="e.g. cold coffee at forum + judging terrible movies"></textarea>
+            </div>
+
+            <button type="button" class="btn-main" style="background: var(--bg-color); color: var(--accent-color);" onclick="saveDatingProfile()">enter sparks</button>
+        </div>
+
+        <!-- Dating Deck -->
+        <div id="datingDeckArea" style="display: none;"></div>
+    </div>
 </div>
 
 <!-- Dynamic Island Bottom Navigation Bar -->
-<div class="dynamic-island-nav">
+<div class="dynamic-island-nav" id="mainDynamicIsland">
     <button class="nav-item active" id="navFeedBtn" onclick="switchView('feed')">
         📋 feed
     </button>
@@ -1260,6 +1590,35 @@
     <button class="nav-item" id="navChatBtn" onclick="switchView('chat')">
         💬 chats
     </button>
+    <button class="nav-item" id="navDatingBtn" onclick="switchView('dating')">
+        💘 sparks
+    </button>
+</div>
+
+<!-- Bottom-Right Circular Drop-Up Island (Shown inside Dating Mode) -->
+<div class="dating-orb-wrapper" id="datingOrbWrapper">
+    <div class="dating-dropup-menu" id="datingDropupMenu">
+        <button type="button" class="orb-sqc-btn" onclick="returnToMainSQC()">
+            ⚡ main sqc
+        </button>
+    </div>
+    <button type="button" class="dating-orb-circle" id="datingOrbCircle" onclick="toggleDatingOrbMenu()">
+        💘
+    </button>
+</div>
+
+<!-- Separate Dating Chats Drawer Overlay -->
+<div class="dating-chats-overlay" id="datingChatsOverlay">
+    <div class="dating-chats-inner">
+        <div class="nav-chat-header">
+            <div style="font-weight: 900; font-size: 1.4rem;">💌 sparks matches</div>
+            <button type="button" class="btn-back" onclick="closeDatingChatsDrawer()">← back</button>
+        </div>
+        <div style="font-size: 0.78rem; font-weight: 800; opacity: 0.75; margin-bottom: 12px;">
+            only mutual yays appear here. private & separate from main sqc chats.
+        </div>
+        <div class="chat-list-scroll" id="datingMatchList"></div>
+    </div>
 </div>
 
 <!-- Settings Modal -->
@@ -1549,6 +1908,9 @@
     const bannedUsersRef = db.collection("bannedUsers");
     const usersRef = db.collection("users");
     const dmConversationsRef = db.collection("dm_conversations");
+    const datingProfilesRef = db.collection("dating_profiles");
+    const datingSwipesRef = db.collection("dating_swipes");
+    const datingMatchesRef = db.collection("dating_matches");
 
     const ADMIN_EMAILS = [
         "aaravshubra.pandey@bcah.christuniversity.in",
@@ -1623,10 +1985,19 @@
     let otpExpiryTime = null;
     let currentOpenQuestId = null;
     let currentActiveDMId = null;
+    let currentActiveDatingMatchId = null;
     let activeChatType = 'quest';
     let chatUnsubscribe = null;
     let activeViewingSnapId = null;
     let activeNavChatTab = 'quests';
+
+    // DATING STATE
+    let capturedSelfieDataUrl = null;
+    let myDatingProfile = null;
+    let datingCandidates = [];
+    let datingMatchesCache = [];
+    let touchStartX = 0;
+    let touchStartY = 0;
 
     // MAP VARIABLES
     let leafletMap = null;
@@ -1787,10 +2158,45 @@
         const form = document.getElementById('questForm');
         const mapWrapper = document.getElementById('mapWrapper');
         const chatWrapper = document.getElementById('chatWrapper');
+        const datingWrapper = document.getElementById('datingWrapper');
+        const mainIsland = document.getElementById('mainDynamicIsland');
+        const datingOrb = document.getElementById('datingOrbWrapper');
+        const dropupMenu = document.getElementById('datingDropupMenu');
 
         document.getElementById('navFeedBtn').classList.remove('active');
         document.getElementById('navMapBtn').classList.remove('active');
         document.getElementById('navChatBtn').classList.remove('active');
+        document.getElementById('navDatingBtn').classList.remove('active');
+
+        if (viewName === 'dating') {
+            requireOnboarding(() => {
+                feed.style.display = 'none';
+                controls.style.display = 'none';
+                form.style.display = 'none';
+                mapWrapper.style.display = 'none';
+                chatWrapper.style.display = 'none';
+                datingWrapper.style.display = 'flex';
+
+                // Morph Dynamic Island to bottom-right circular orb
+                mainIsland.style.display = 'none';
+                datingOrb.style.display = 'flex';
+                dropupMenu.classList.remove('open');
+
+                document.getElementById('mainAppHeading').innerText = 'sidequest sparks';
+                document.getElementById('mainAppSubtitle').innerText = 'verified christ uni only // real faces';
+
+                initDatingSection();
+            });
+            return;
+        }
+
+        // Restore Main SQC UI & Dynamic Island
+        datingWrapper.style.display = 'none';
+        datingOrb.style.display = 'none';
+        dropupMenu.classList.remove('open');
+        mainIsland.style.display = 'flex';
+        document.getElementById('mainAppHeading').innerText = 'sidequest central';
+        document.getElementById('mainAppSubtitle').innerText = 'ft. christ uni';
 
         if (viewName === 'map') {
             feed.style.display = 'none'; controls.style.display = 'none'; form.style.display = 'none'; chatWrapper.style.display = 'none';
@@ -1810,6 +2216,371 @@
             document.getElementById('navFeedBtn').classList.add('active');
         }
     }
+
+    function toggleDatingOrbMenu() {
+        document.getElementById('datingDropupMenu').classList.toggle('open');
+    }
+
+    function returnToMainSQC() {
+        closeDatingChatsDrawer();
+        switchView('feed');
+    }
+
+    // ==================== DATING SECTION LOGIC ====================
+
+    async function initDatingSection() {
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        if (!myEmail) return;
+
+        await loadDatingMatches();
+
+        try {
+            const doc = await datingProfilesRef.doc(myEmail).get();
+            if (!doc.exists || !doc.data().photoData) {
+                openDatingProfileSetup();
+            } else {
+                myDatingProfile = doc.data();
+                document.getElementById('datingSetupCard').style.display = 'none';
+                document.getElementById('datingDeckArea').style.display = 'block';
+                await loadDatingDeck();
+            }
+        } catch (err) {
+            console.error('Dating init error:', err);
+        }
+    }
+
+    function openDatingProfileSetup() {
+        document.getElementById('datingDeckArea').style.display = 'none';
+        document.getElementById('datingSetupCard').style.display = 'block';
+
+        if (myDatingProfile) {
+            capturedSelfieDataUrl = myDatingProfile.photoData || null;
+            if (capturedSelfieDataUrl) {
+                document.getElementById('selfiePreviewBox').innerHTML = `<img src="${capturedSelfieDataUrl}" alt="live selfie">`;
+            }
+            if (myDatingProfile.gender) document.getElementById('datingMyGender').value = myDatingProfile.gender;
+            if (myDatingProfile.interestedIn) document.getElementById('datingPrefGender').value = myDatingProfile.interestedIn;
+            if (myDatingProfile.prompt) document.getElementById('datingPromptInput').value = myDatingProfile.prompt;
+        }
+    }
+
+    function handleDatingSelfieCapture(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            const img = new Image();
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const targetWidth = 640;
+                const scale = targetWidth / img.width;
+                canvas.width = targetWidth;
+                canvas.height = img.height * scale;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                capturedSelfieDataUrl = canvas.toDataURL('image/jpeg', 0.72);
+                document.getElementById('selfiePreviewBox').innerHTML = `<img src="${capturedSelfieDataUrl}" alt="live selfie">`;
+            };
+            img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    async function saveDatingProfile() {
+        if (checkUserBanned()) return;
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        const myName = localStorage.getItem('sq_user_name') || 'student';
+        const myHandle = localStorage.getItem('sq_user_handle') || 'user';
+        const myCampus = localStorage.getItem('sq_user_campus') || 'Christ University';
+        const myYear = localStorage.getItem('sq_user_year') || '';
+
+        if (!capturedSelfieDataUrl) {
+            return alert('please take a live selfie using your camera first! no AI or gallery uploads.');
+        }
+
+        const promptText = cleanProfanity(document.getElementById('datingPromptInput').value.trim());
+        if (!promptText) {
+            return alert('add a short prompt about your ideal sidequest!');
+        }
+
+        const gender = document.getElementById('datingMyGender').value;
+        const interestedIn = document.getElementById('datingPrefGender').value;
+
+        const profileData = {
+            email: myEmail,
+            name: myName,
+            handle: myHandle,
+            campus: myCampus,
+            year: myYear,
+            gender: gender,
+            interestedIn: interestedIn,
+            prompt: promptText,
+            photoData: capturedSelfieDataUrl,
+            liveCameraVerified: true,
+            updatedAt: firebase.firestore.FieldValue.serverTimestamp()
+        };
+
+        try {
+            await datingProfilesRef.doc(myEmail).set(profileData, { merge: true });
+            myDatingProfile = profileData;
+            document.getElementById('datingSetupCard').style.display = 'none';
+            document.getElementById('datingDeckArea').style.display = 'block';
+            await loadDatingDeck();
+        } catch (err) {
+            alert(`failed to save profile: ${err.message}`);
+        }
+    }
+
+    async function loadDatingDeck() {
+        const deckArea = document.getElementById('datingDeckArea');
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        deckArea.innerHTML = `<div style="text-align:center; font-weight:900; padding:40px 10px;">finding verified christites...</div>`;
+
+        try {
+            const [profilesSnap, mySwipesSnap] = await Promise.all([
+                datingProfilesRef.get(),
+                datingSwipesRef.where('fromEmail', '==', myEmail).get()
+            ]);
+
+            const alreadySwiped = new Set();
+            mySwipesSnap.forEach(doc => {
+                if (doc.data().toEmail) alreadySwiped.add(doc.data().toEmail.toLowerCase());
+            });
+
+            datingCandidates = [];
+            profilesSnap.forEach(doc => {
+                const p = doc.data();
+                const candidateEmail = (p.email || doc.id).toLowerCase();
+                if (candidateEmail === myEmail) return;
+                if (bannedEmails.includes(candidateEmail)) return;
+                if (alreadySwiped.has(candidateEmail)) return;
+                if (!p.photoData || !p.liveCameraVerified) return;
+
+                // Filter by mutual gender preference
+                if (myDatingProfile.interestedIn !== 'all' && p.gender !== myDatingProfile.interestedIn) return;
+                if (p.interestedIn && p.interestedIn !== 'all' && p.interestedIn !== myDatingProfile.gender) return;
+
+                datingCandidates.push({ ...p, email: candidateEmail });
+            });
+
+            renderCurrentDatingCard();
+        } catch (err) {
+            console.error('Deck load error:', err);
+            deckArea.innerHTML = `<div style="text-align:center; font-weight:900; padding:30px;">failed to load profiles.</div>`;
+        }
+    }
+
+    function renderCurrentDatingCard() {
+        const deckArea = document.getElementById('datingDeckArea');
+        if (!datingCandidates.length) {
+            deckArea.innerHTML = `
+                <div class="dating-setup-card" style="text-align: center; padding: 35px 20px;">
+                    <div style="font-size: 2rem; margin-bottom: 8px;">✨</div>
+                    <div style="font-size: 1.25rem; font-weight: 900; margin-bottom: 6px;">you've seen everyone for now</div>
+                    <div style="font-size: 0.85rem; font-weight: 700; opacity: 0.8;">
+                        check back later as more verified christites join sparks.
+                    </div>
+                </div>
+            `;
+            return;
+        }
+
+        const person = datingCandidates[0];
+        deckArea.innerHTML = `
+            <div class="dating-profile-card">
+                <div class="dating-photo-box">
+                    <img src="${person.photoData}" alt="${escapeHtml(person.name)}">
+                    <div class="verified-cam-badge">📷 live cam verified</div>
+                </div>
+                <div class="dating-card-info">
+                    <div class="dating-card-name">${escapeHtml(person.name)} <span style="font-size:0.9rem; opacity:0.75;">@${escapeHtml(person.handle)}</span></div>
+                    <div class="dating-card-meta">🎓 ${escapeHtml(person.campus)} ${person.year ? '• ' + escapeHtml(person.year) : ''}</div>
+                    <div class="dating-card-prompt">“${escapeHtml(person.prompt)}”</div>
+                    <div class="dating-actions-row">
+                        <button type="button" class="btn-nay" onclick="submitDatingVote('nay')">✕ nay</button>
+                        <button type="button" class="btn-yay" onclick="submitDatingVote('yay')">💘 yay</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    async function submitDatingVote(decision) {
+        if (!datingCandidates.length) return;
+        const target = datingCandidates.shift();
+        renderCurrentDatingCard();
+
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        const swipeDocId = `${myEmail}__${target.email}`;
+
+        try {
+            // Store vote privately (target cannot see this unless they also vote yay)
+            await datingSwipesRef.doc(swipeDocId).set({
+                fromEmail: myEmail,
+                toEmail: target.email,
+                decision: decision,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp()
+            });
+
+            if (decision === 'yay') {
+                // Check if target has ALREADY voted yay for me
+                const reverseDocId = `${target.email}__${myEmail}`;
+                const reverseSnap = await datingSwipesRef.doc(reverseDocId).get();
+
+                if (reverseSnap.exists && reverseSnap.data().decision === 'yay') {
+                    const myName = localStorage.getItem('sq_user_name') || 'user';
+                    const myHandle = localStorage.getItem('sq_user_handle') || 'user';
+                    const matchId = [myEmail, target.email].sort().join('_').replace(/[^a-zA-Z0-9]/g, '');
+
+                    await datingMatchesRef.doc(matchId).set({
+                        participants: [myEmail, target.email],
+                        userNames: { [myEmail]: myName, [target.email]: target.name },
+                        userHandles: { [myEmail]: myHandle, [target.email]: target.handle },
+                        userPhotos: {
+                            [myEmail]: myDatingProfile ? myDatingProfile.photoData : '',
+                            [target.email]: target.photoData || ''
+                        },
+                        matchedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                        lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                    }, { merge: true });
+
+                    await loadDatingMatches();
+                    alert(`💘 it's a mutual yay with ${target.name} (@${target.handle})! your private chat is now unlocked.`);
+                }
+            }
+        } catch (err) {
+            console.error('Dating vote error:', err);
+        }
+    }
+
+    async function loadDatingMatches() {
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        if (!myEmail) return;
+
+        try {
+            const snap = await datingMatchesRef.where('participants', 'array-contains', myEmail).get();
+            datingMatchesCache = [];
+            snap.forEach(doc => {
+                datingMatchesCache.push({ id: doc.id, ...doc.data() });
+            });
+            const badge = document.getElementById('datingMatchCountBadge');
+            if (badge) {
+                badge.innerText = datingMatchesCache.length ? `(${datingMatchesCache.length})` : '';
+            }
+        } catch (err) {
+            console.error('Load matches error:', err);
+        }
+    }
+
+    async function openDatingChatsDrawer() {
+        await loadDatingMatches();
+        const list = document.getElementById('datingMatchList');
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+        list.innerHTML = '';
+
+        if (!datingMatchesCache.length) {
+            list.innerHTML = `
+                <div style="text-align:center; font-weight:800; opacity:0.75; padding:30px 10px;">
+                    no mutual yays yet.<br>keep swiping — you can only message each other if both say yay!
+                </div>
+            `;
+        } else {
+            datingMatchesCache.forEach(m => {
+                const otherEmail = m.participants.find(p => p !== myEmail) || '';
+                const otherName = (m.userNames && m.userNames[otherEmail]) || 'match';
+                const otherHandle = (m.userHandles && m.userHandles[otherEmail]) || otherEmail.split('@')[0];
+
+                list.innerHTML += `
+                    <div class="chat-list-item" onclick="openDatingMatchChat('${m.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}')">
+                        <div>
+                            <div class="chat-list-title">💘 ${escapeHtml(otherName)}</div>
+                            <div class="chat-list-sub">@${escapeHtml(otherHandle)} • mutual yay</div>
+                        </div>
+                        <div style="font-size: 1rem;">💬</div>
+                    </div>
+                `;
+            });
+        }
+
+        document.getElementById('datingChatsOverlay').style.display = 'flex';
+    }
+
+    function closeDatingChatsDrawer() {
+        document.getElementById('datingChatsOverlay').style.display = 'none';
+    }
+
+    function openDatingMatchChat(matchDocId, otherName, otherHandle) {
+        activeChatType = 'dating';
+        currentActiveDatingMatchId = matchDocId;
+
+        document.getElementById('chatPageTitle').innerText = `💘 ${otherName}`;
+        document.getElementById('chatPageSub').innerText = `@${otherHandle} • mutual spark`;
+        document.getElementById('chatPageModal').style.display = 'flex';
+        listenToDatingMatchChat(matchDocId);
+    }
+
+    function listenToDatingMatchChat(matchDocId) {
+        if (chatUnsubscribe) chatUnsubscribe();
+        const chatBox = document.getElementById('chatBox');
+        chatBox.innerHTML = '';
+
+        chatUnsubscribe = datingMatchesRef.doc(matchDocId).collection('messages')
+            .orderBy('createdAt', 'asc')
+            .onSnapshot(snapshot => {
+                chatBox.innerHTML = '';
+                snapshot.forEach(doc => {
+                    const data = doc.data();
+                    const docId = doc.id;
+
+                    if (data.isSnap) {
+                        const viewedByMe = Array.isArray(data.viewedBy) && data.viewedBy.includes(myUserId);
+                        chatBox.innerHTML += `
+                            <div class="chat-msg">
+                                <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
+                                ${viewedByMe ? `
+                                    <div class="view-once-pill opened">🔥 opened snap</div>
+                                ` : `
+                                    <div class="view-once-pill" onclick="openViewOnceSnap('${docId}', '${data.photoData}', '${data.senderHandle || data.senderName}')">
+                                        📷 tap to view instant photo
+                                    </div>
+                                `}
+                            </div>
+                        `;
+                    } else {
+                        chatBox.innerHTML += `
+                            <div class="chat-msg">
+                                <div class="chat-sender">@${data.senderHandle || data.senderName}</div>
+                                <div style="white-space: pre-wrap;">${data.text}</div>
+                            </div>
+                        `;
+                    }
+                });
+                chatBox.scrollTop = chatBox.scrollHeight;
+            });
+    }
+
+    // Swipe right gesture inside dating view -> opens separate dating chats
+    document.addEventListener('touchstart', (e) => {
+        if (document.getElementById('datingWrapper').style.display !== 'flex') return;
+        touchStartX = e.changedTouches[0].screenX;
+        touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    document.addEventListener('touchend', (e) => {
+        if (document.getElementById('datingWrapper').style.display !== 'flex') return;
+        if (document.getElementById('datingChatsOverlay').style.display === 'flex') return;
+        if (document.getElementById('chatPageModal').style.display === 'flex') return;
+
+        const deltaX = e.changedTouches[0].screenX - touchStartX;
+        const deltaY = Math.abs(e.changedTouches[0].screenY - touchStartY);
+
+        if (deltaX > 75 && deltaY < 60) {
+            openDatingChatsDrawer();
+        }
+    }, { passive: true });
+
+    // ==================== MAIN SQC CHATS ====================
 
     function switchNavChatTab(tabName) {
         activeNavChatTab = tabName;
@@ -2729,7 +3500,24 @@
         const senderHandle = localStorage.getItem('sq_user_handle') || 'user';
 
         try {
-            if (activeChatType === 'dm' && currentActiveDMId) {
+            if (activeChatType === 'dating' && currentActiveDatingMatchId) {
+                const matchDoc = await datingMatchesRef.doc(currentActiveDatingMatchId).get();
+                if (!matchDoc.exists) return;
+                const participants = matchDoc.data().participants || [];
+                const otherEmail = participants.find(p => p.toLowerCase() !== myEmail);
+                if (!otherEmail) return;
+
+                const userDoc = await usersRef.doc(otherEmail.toLowerCase()).get();
+                const recipientFcmToken = userDoc.exists ? userDoc.data().fcmToken : null;
+                if (recipientFcmToken) {
+                    backendRequest('/api/notify-chat', {
+                        recipientFcmToken,
+                        senderHandle: `${senderHandle} (sparks)`,
+                        messageText: previewText,
+                        chatId: currentActiveDatingMatchId
+                    }).catch(err => console.error('Dating push error:', err));
+                }
+            } else if (activeChatType === 'dm' && currentActiveDMId) {
                 const dmDoc = await dmConversationsRef.doc(currentActiveDMId).get();
                 if (!dmDoc.exists) return;
                 const participants = dmDoc.data().participants || [];
@@ -2797,6 +3585,13 @@
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 triggerChatPushNotifications('📷 sent an instant photo');
+            } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
+                await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').add({
+                    isSnap: true, photoData: imageDataUrl, viewedBy: [],
+                    senderName: name, senderHandle: handle, senderId: myUserId,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                triggerChatPushNotifications('📷 sent an instant photo');
             }
         } catch (err) { alert('failed to send photo instant.'); }
     }
@@ -2820,6 +3615,10 @@
                     });
                 } else if (activeChatType === 'dm' && currentActiveDMId) {
                     await dmConversationsRef.doc(currentActiveDMId).collection('messages').doc(activeViewingSnapId).update({
+                        viewedBy: firebase.firestore.FieldValue.arrayUnion(myUserId)
+                    });
+                } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
+                    await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').doc(activeViewingSnapId).update({
                         viewedBy: firebase.firestore.FieldValue.arrayUnion(myUserId)
                     });
                 }
@@ -2881,6 +3680,13 @@
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
                 await dmConversationsRef.doc(currentActiveDMId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
+                triggerChatPushNotifications(cleanText);
+            } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
+                await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').add({
+                    text: cleanText, senderName: name, senderHandle: handle, senderId: myUserId,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                });
+                await datingMatchesRef.doc(currentActiveDatingMatchId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications(cleanText);
             }
         } catch(err) { alert('failed to send message.'); }
