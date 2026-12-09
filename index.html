@@ -297,9 +297,10 @@
             font-size: clamp(2.55rem, 9vw, 3.25rem);
             font-weight: 900;
             letter-spacing: -2.3px;
-            line-height: 0.88;
+            line-height: 0.92;
             filter: blur(0.42px);
             padding-right: 8px;
+            overflow: visible;
             transform: translateZ(0);
             margin-bottom: 7px;
             color: var(--accent-color);
@@ -413,6 +414,13 @@
             padding-bottom: 4px;
             scrollbar-width: none;
             -webkit-overflow-scrolling: touch;
+        }
+
+        @media (min-width: 480px) {
+            .filter-bar {
+                flex-wrap: wrap;
+                overflow-x: visible;
+            }
         }
 
         .filter-bar::-webkit-scrollbar {
@@ -3020,6 +3028,15 @@
     const OTP_API_URL = "/api";
     const APP_ICON_SVG_DATA = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23212842'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='78' fill='%23F0E7D5' letter-spacing='-4'>sq</text></svg>";
 
+    async function parseApiJson(response) {
+        const rawText = await response.text();
+        try {
+            return JSON.parse(rawText);
+        } catch (_) {
+            throw new Error(`server returned ${response.status} (check /api backend deployment)`);
+        }
+    }
+
     async function sha256Hex(str) {
         const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
         return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
@@ -3114,7 +3131,7 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, name, purpose: "registration", handle: rawHandle })
             });
-            const data = await response.json();
+            const data = await parseApiJson(response);
 
             if (!response.ok) {
                 throw new Error(data.error || "failed to send OTP");
@@ -3155,7 +3172,7 @@
                     handle: pendingAuthData.handle
                 })
             });
-            const data = await response.json();
+            const data = await parseApiJson(response);
 
             if (!response.ok || !data.customToken) {
                 throw new Error(data.error || "invalid or expired OTP");
@@ -3240,7 +3257,7 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, password })
             });
-            const data = await response.json();
+            const data = await parseApiJson(response);
 
             if (!response.ok || !data.customToken) {
                 throw new Error(data.error || "invalid email or password.");
@@ -3306,7 +3323,7 @@
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify({ email, name: "sidequest user", purpose: "reset" })
             });
-            const data = await response.json();
+            const data = await parseApiJson(response);
 
             if (!response.ok) {
                 throw new Error(data.error || "failed to send reset code");
@@ -3346,7 +3363,7 @@
                     purpose: "reset"
                 })
             });
-            const data = await response.json();
+            const data = await parseApiJson(response);
 
             if (!response.ok || !data.customToken) {
                 throw new Error(data.error || "invalid or expired OTP");
@@ -3786,6 +3803,7 @@
 
     // ================= CLOUD FIRESTORE STATE & SEEDING =================
     let quests = [];
+    let questsLoadedOnce = false;
     let currentActiveView = 'feed';
     let currentDayFilter = 'all';
     let currentCatFilter = 'all';
@@ -3810,6 +3828,14 @@
             `).join('');
         }
 
+        // Safety fallback: never leave skeleton cards stuck forever if Firestore is slow or locked
+        setTimeout(() => {
+            if (!questsLoadedOnce) {
+                questsLoadedOnce = true;
+                renderQuests();
+            }
+        }, 4000);
+
         auth.onAuthStateChanged((fbUser) => {
             if (fbUser && currentUser && currentUser.verified) {
                 db.collection('bannedUsers').doc(currentUser.email).get().then(doc => {
@@ -3830,6 +3856,7 @@
         });
 
         db.collection('quests').onSnapshot((snapshot) => {
+            questsLoadedOnce = true;
             quests = [];
             snapshot.forEach((doc) => {
                 const qData = { id: doc.id, ...doc.data() };
@@ -3861,7 +3888,12 @@
                 renderNavChatList();
             }
         }, (err) => {
+            questsLoadedOnce = true;
             console.warn('Quests listener:', err);
+            renderQuests();
+            if (err && err.code === 'permission-denied') {
+                showToast("firestore read blocked: update your firestore security rules in firebase console.", true);
+            }
         });
     }
 
@@ -3882,7 +3914,12 @@
             if (currentActiveView === 'dating') {
                 renderSparksDeck();
             }
-        } catch (e) {}
+        } catch (e) {
+            console.warn('loadAllPublicUsers:', e);
+            if (e && e.code === 'permission-denied') {
+                showToast("cannot load users list: check firestore rules for 'users' collection.", true);
+            }
+        }
     }
 
     // ================= NAVIGATION & VIEW SWITCHING =================
@@ -3926,6 +3963,7 @@
         if (viewName === 'map') {
             initOrUpdateMap();
         } else if (viewName === 'chat') {
+            if (allPublicUsersCache.length === 0) loadAllPublicUsers();
             renderNavChatList();
         } else if (viewName === 'dating') {
             loadAllPublicUsers();
@@ -3948,6 +3986,7 @@
     let currentSparkPhotoIdx = 0;
     let sparkTapCount = 0;
     let sparkTapTimer = null;
+    let lastSparkTouchEndMs = 0;
 
     function renderSparksDeck() {
         const deckArea = document.getElementById('datingDeckArea');
@@ -4097,6 +4136,7 @@
             photoBox.addEventListener('touchend', () => {
                 if (!isSwiping) return;
                 isSwiping = false;
+                lastSparkTouchEndMs = Date.now();
                 track.classList.remove('dragging');
 
                 if (directionLocked === 'horizontal') {
@@ -4118,6 +4158,7 @@
             });
 
             photoBox.addEventListener('click', (e) => {
+                if (Date.now() - lastSparkTouchEndMs < 450) return;
                 if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
                 handleSparkMultiTap(totalPhotos, true);
             });
@@ -4386,8 +4427,11 @@
         if (geoCache[key]) return geoCache[key];
 
         try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 2500);
             const url = `https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(locStr + ', Bengaluru')}`;
-            const res = await fetch(url);
+            const res = await fetch(url, { signal: controller.signal });
+            clearTimeout(timer);
             const data = await res.json();
             if (data && data.length > 0) {
                 const coords = [parseFloat(data[0].lat), parseFloat(data[0].lon)];
@@ -4457,8 +4501,11 @@
             iconAnchor: [14, 14]
         });
 
-        for (const q of activeQuests) {
-            const coords = await resolveLocationCoords(q.loc, fallbackCenter);
+        const resolvedList = await Promise.all(
+            activeQuests.map(async (q) => ({ q, coords: await resolveLocationCoords(q.loc, fallbackCenter) }))
+        );
+
+        for (const { q, coords } of resolvedList) {
             bounds.push(coords);
 
             const safeTitle = escapeHtml(q.title);
@@ -4549,7 +4596,10 @@
         }
 
         if (filtered.length === 0) {
-            feed.innerHTML = `<div class="card" style="text-align: center; opacity: 0.8; cursor: default;">no quests found for this filter. drop one above!</div>`;
+            const emptyMsg = (currentDayFilter === 'all' && currentCatFilter === 'all')
+                ? 'no quests yet. drop one above!'
+                : 'no quests found for this filter. drop one above!';
+            feed.innerHTML = `<div class="card" style="text-align: center; opacity: 0.8; cursor: default;">${emptyMsg}</div>`;
             return;
         }
 
@@ -4789,6 +4839,9 @@
         document.getElementById('tabQuestChats').classList.toggle('active', tabName === 'quests');
         document.getElementById('tabDirectMsgs').classList.toggle('active', tabName === 'dms');
         document.getElementById('dmSearchGroup').style.display = (tabName === 'dms') ? 'block' : 'none';
+        if (tabName === 'dms' && allPublicUsersCache.length === 0) {
+            loadAllPublicUsers();
+        }
         renderNavChatList();
     }
 
@@ -4944,12 +4997,17 @@
         }
     }
 
-    function searchUsersToDM(rawQuery) {
+    async function searchUsersToDM(rawQuery) {
         const listEl = document.getElementById('navChatList');
         const q = (rawQuery || '').trim().toLowerCase().replace(/^@/, '');
         if (!q) {
             renderNavChatList();
             return;
+        }
+
+        if (allPublicUsersCache.length === 0) {
+            listEl.innerHTML = `<div style="opacity: 0.7; font-size: 0.85rem;">searching...</div>`;
+            await loadAllPublicUsers();
         }
 
         const matches = allPublicUsersCache.filter(u =>
@@ -5110,7 +5168,7 @@
                 box.innerHTML = '';
 
                 snapshot.forEach((doc) => {
-                    const msg = doc.data();
+                    const msg = doc.data({ serverTimestamps: 'estimate' });
                     const isMine = currentUser && msg.senderEmail === currentUser.email;
                     const senderUserObj = allPublicUsersCache.find(u => u.email === msg.senderEmail) || {
                         email: msg.senderEmail,
