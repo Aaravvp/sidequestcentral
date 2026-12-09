@@ -3011,6 +3011,11 @@
     let userDmThreads = [];
     let userSparksMatches = [];
     let allPublicUsersCache = [];
+    let questMap = null;
+    let mapLayerGroup = null;
+    let baseMapLayers = {};
+    let currentMapMode = 'street';
+    const geoCache = {};
 
     const OTP_API_URL = "/api";
     const APP_ICON_SVG_DATA = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23212842'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='78' fill='%23F0E7D5' letter-spacing='-4'>sq</text></svg>";
@@ -3703,7 +3708,7 @@
     function applyTheme(themeName) {
         document.documentElement.setAttribute('data-theme', themeName);
         localStorage.setItem('sq_theme', themeName);
-        if (questMap) {
+        if (typeof questMap !== 'undefined' && questMap) {
             setTimeout(() => questMap.invalidateSize(), 150);
         }
     }
@@ -4308,12 +4313,6 @@
     }
 
     // ================= MAP LOGIC (LEAFLET + STREET/SATELLITE) =================
-    let questMap = null;
-    let mapLayerGroup = null;
-    let baseMapLayers = {};
-    let currentMapMode = 'street';
-    const geoCache = {};
-
     const CAMPUS_COORDS = {
         'Central Campus': [12.9345, 77.6058],
         'Kengeri Campus': [12.8632, 77.4379],
