@@ -2523,6 +2523,7 @@
 
         <div id="settingsAccountActions" style="margin-top: 18px; display: none; flex-direction: column; gap: 8px;">
             <button type="button" class="btn-main" style="background: var(--bg-color); color: var(--accent-color); padding: 12px; font-size: 0.88rem;" onclick="closeSettingsModal(); openProfileCurationModal();">edit profile, pfp & username</button>
+            <button type="button" class="btn-main" style="background: var(--cream-light); color: var(--text-color); border: 1px solid var(--hairline-strong); padding: 10px; font-size: 0.84rem; box-shadow: none;" onclick="requestPushNotifications()">enable push notifications</button>
             <button type="button" class="btn-main" style="background: transparent; color: var(--text-color); border: 1px solid var(--hairline-strong); padding: 10px; font-size: 0.84rem; box-shadow: none;" onclick="logoutCurrentUser()">log out</button>
         </div>
 
@@ -2920,18 +2921,18 @@
 
     // ================= FIREBASE CONFIG =================
     const firebaseConfig = {
-      apiKey: "AIzaSyBc8v6rF5b_N9r1Z4d7kP_L5w9Q3m8R2x1Y",
-      authDomain: "sidequest-central-373bb.firebaseapp.com",
-      projectId: "sidequest-central-373bb",
-      storageBucket: "sidequest-central-373bb.firebasestorage.app",
-      messagingSenderId: "840035375179",
-      appId: "1:840035375179:web:305f4619b0a17142e8a0e6",
-      measurementId: "G-905315T1P3"
+      apiKey: "AIzaSyDCQmIYiXHrB7etNeGE9FF0MioWNBe8lTg",
+      authDomain: "yawr-87344.firebaseapp.com",
+      projectId: "yawr-87344",
+      storageBucket: "yawr-87344.firebasestorage.app",
+      messagingSenderId: "501852054054",
+      appId: "1:501852054054:web:be39ee4f40a6e035d53ce7"
     };
 
     firebase.initializeApp(firebaseConfig);
     const auth = firebase.auth();
     const db = firebase.firestore();
+    db.settings({ experimentalAutoDetectLongPolling: true });
     auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(() => {});
 
     let messaging = null;
