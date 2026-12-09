@@ -547,36 +547,55 @@
             color: #ffffff;
         }
 
-        /* Dynamic Island Bottom Nav Bar */
+        /* Theme-Adaptive 3-Icon Scrollable & Auto-Hiding Dynamic Island */
         .dynamic-island-nav {
             position: fixed;
             bottom: 18px;
             left: 50%;
-            transform: translateX(-50%);
+            transform: translate(-50%, 0);
+            width: 274px;
+            max-width: calc(100vw - 28px);
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
             background: var(--card-bg);
+            color: var(--text-color);
             border: 2px solid var(--text-color);
-            padding: 6px 10px;
+            padding: 6px 8px;
             border-radius: 40px;
             display: flex;
             gap: 6px;
             align-items: center;
             box-shadow: 0px 10px 25px rgba(0,0,0,0.5), 3px 3px 0px var(--black);
             z-index: 1000;
-            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .dynamic-island-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .dynamic-island-nav.island-hidden {
+            transform: translate(-50%, 150%);
+            pointer-events: none;
         }
 
         .nav-item {
+            flex: 0 0 calc((100% - 12px) / 3);
+            scroll-snap-align: start;
             background: transparent;
             color: var(--text-color);
             border: none;
-            padding: 8px 13px;
+            padding: 8px 6px;
             font-weight: 900;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             border-radius: 30px;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 5px;
             white-space: nowrap;
             transition: all 0.2s ease;
         }
@@ -1015,18 +1034,59 @@
 
         .chat-list-item {
             background: var(--cream-light);
-            border: 1px solid var(--cream-dark);
+            border: 1.5px solid var(--cream-dark);
             padding: 12px 14px;
             border-radius: var(--radius-subtle);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 10px;
             transition: background 0.15s ease;
         }
 
         .chat-list-item:hover {
             background: #ffffff;
+        }
+
+        .dm-request-card {
+            background: var(--cream-light);
+            border: 2px dashed var(--text-color);
+            padding: 12px 14px;
+            border-radius: var(--radius-subtle);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .dm-req-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-req-accept {
+            flex: 1;
+            background: var(--bg-color);
+            color: var(--accent-color);
+            border: 2px solid var(--text-color);
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            border-radius: var(--radius-subtle);
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--black);
+        }
+
+        .btn-req-decline {
+            flex: 1;
+            background: transparent;
+            color: var(--text-color);
+            border: 2px solid var(--text-color);
+            padding: 7px 10px;
+            font-size: 0.8rem;
+            font-weight: 900;
+            border-radius: var(--radius-subtle);
+            cursor: pointer;
         }
 
         .chat-list-title {
@@ -1298,16 +1358,49 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
+            margin-bottom: 12px;
             padding-bottom: 10px;
             border-bottom: 2px solid var(--accent-color);
-            gap: 8px;
+            gap: 10px;
+        }
+
+        .chat-header-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chat-header-user.clickable {
+            cursor: pointer;
+        }
+
+        .chat-header-pfp {
+            width: 38px;
+            height: 38px;
+            object-fit: cover;
+            border: 2px solid var(--accent-color);
+            border-radius: var(--radius-subtle);
+            background: var(--card-bg);
+            color: var(--text-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            flex-shrink: 0;
+            box-shadow: 2px 2px 0px var(--black);
         }
 
         .chat-title {
-            font-size: 1.5rem;
+            font-size: 1.35rem;
             font-weight: 900;
             color: var(--accent-color);
+            line-height: 1.1;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .btn-back {
@@ -1319,6 +1412,7 @@
             border-radius: var(--radius-subtle);
             cursor: pointer;
             box-shadow: 2px 2px 0px var(--black);
+            flex-shrink: 0;
         }
 
         .chat-body {
@@ -1331,16 +1425,54 @@
             flex-direction: column;
             gap: 10px;
             box-shadow: 4px 4px 0px var(--black);
-            margin-bottom: 15px;
+            margin-bottom: 12px;
+        }
+
+        .chat-msg-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+            max-width: 86%;
+            align-self: flex-start;
+        }
+
+        .chat-msg-row.mine {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        .chat-side-pfp {
+            width: 28px;
+            height: 28px;
+            object-fit: cover;
+            border: 2px solid var(--text-color);
+            border-radius: var(--radius-subtle);
+            background: var(--cream-light);
+            color: var(--text-color);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 900;
+            flex-shrink: 0;
+            cursor: pointer;
+            box-shadow: 2px 2px 0px var(--black);
         }
 
         .chat-msg {
             background: var(--cream-light);
-            border: 1px solid var(--cream-dark);
+            border: 1.5px solid var(--text-color);
             padding: 8px 12px;
             border-radius: var(--radius-subtle);
             font-size: 0.9rem;
             color: var(--text-color);
+            box-shadow: 2px 2px 0px var(--black);
+        }
+
+        .chat-msg-row.mine .chat-msg {
+            background: var(--bg-color);
+            color: var(--accent-color);
+            border: 2px solid var(--black);
         }
 
         .chat-msg img.chat-photo-attach {
@@ -1348,7 +1480,7 @@
             max-height: 240px;
             border-radius: var(--radius-subtle);
             margin-top: 6px;
-            border: 1.5px solid var(--text-color);
+            border: 1.5px solid currentColor;
             display: block;
         }
 
@@ -1357,7 +1489,24 @@
             color: var(--text-color);
             font-weight: 900;
             margin-bottom: 4px;
-            opacity: 0.8;
+            opacity: 0.85;
+        }
+
+        .chat-msg-row.mine .chat-sender {
+            color: var(--accent-color);
+        }
+
+        .chat-request-lock-banner {
+            display: none;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px dashed var(--accent-color);
+            border-radius: var(--radius-subtle);
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-align: center;
         }
 
         .chat-footer {
@@ -1386,6 +1535,67 @@
             border-radius: var(--radius-subtle);
             cursor: pointer;
             box-shadow: 3px 3px 0px var(--black);
+        }
+
+        /* Insta-Style Live Camera Overlay in Chat */
+        .cam-modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: #000000;
+            z-index: 2500;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 18px;
+        }
+
+        .cam-top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 2;
+        }
+
+        .cam-viewfinder-box {
+            position: relative;
+            flex: 1;
+            margin: 14px 0;
+            border: 3px solid var(--card-bg);
+            border-radius: var(--radius-subtle);
+            overflow: hidden;
+            background: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        #chatCamVideo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .cam-bottom-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 10px;
+            z-index: 2;
+        }
+
+        .cam-shutter-btn {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 4px solid var(--bg-color);
+            outline: 3px solid var(--card-bg);
+            cursor: pointer;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.6);
+        }
+
+        .cam-shutter-btn:active {
+            transform: scale(0.92);
         }
 
         .theme-grid {
@@ -1655,11 +1865,11 @@
         
         <div class="nav-chat-tabs">
             <button class="nav-chat-tab active" id="tabQuestChats" onclick="switchNavChatTab('quests')">quest groups</button>
-            <button class="nav-chat-tab" id="tabDirectMsgs" onclick="switchNavChatTab('dms')">direct messages</button>
+            <button class="nav-chat-tab" id="tabDirectMsgs" onclick="switchNavChatTab('dms')">direct messages <span id="dmReqBadge"></span></button>
         </div>
 
         <div class="input-group" id="dmSearchGroup" style="display: none; margin-bottom: 12px;">
-            <input type="text" id="dmUserSearchInput" placeholder="search @handle or name..." oninput="searchUsersToDM(this.value)">
+            <input type="text" id="dmUserSearchInput" placeholder="search @handle or name to send dm request..." oninput="searchUsersToDM(this.value)">
         </div>
 
         <div class="chat-list-scroll" id="navChatList"></div>
@@ -1681,7 +1891,7 @@
     </div>
 </div>
 
-<!-- Dynamic Island Bottom Navigation Bar -->
+<!-- Theme-Adaptive 3-Icon Scrollable & Auto-Hiding Dynamic Island -->
 <div class="dynamic-island-nav" id="mainDynamicIsland">
     <button class="nav-item active" id="navFeedBtn" onclick="switchView('feed')">
         <svg class="sq-icon" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>
@@ -2110,9 +2320,12 @@
 <!-- Chat Page Modal -->
 <div class="chat-modal-overlay" id="chatPageModal">
     <div class="chat-header">
-        <div style="flex: 1; min-width: 0;">
-            <div class="chat-title" id="chatPageTitle">quest chat</div>
-            <div style="font-size: 0.8rem; color: var(--accent-color); opacity: 0.8;" id="chatPageSub">live updates</div>
+        <div class="chat-header-user" id="chatHeaderUserArea">
+            <div id="chatHeaderAvatarWrap"></div>
+            <div style="flex: 1; min-width: 0;">
+                <div class="chat-title" id="chatPageTitle">quest chat</div>
+                <div style="font-size: 0.8rem; color: var(--accent-color); opacity: 0.85; font-weight: 800;" id="chatPageSub">live updates</div>
+            </div>
         </div>
         <button class="btn-back" id="unmatchSparksBtn" style="display: none; background: var(--red); color: #fff;" onclick="unmatchCurrentSpark()">unmatch</button>
         <button class="btn-back" onclick="closeChatPage()">← back</button>
@@ -2120,9 +2333,11 @@
     
     <div class="chat-body" id="chatBox"></div>
 
-    <div class="chat-footer">
+    <div class="chat-request-lock-banner" id="chatRequestLockBanner"></div>
+
+    <div class="chat-footer" id="chatFooterBar">
         <input type="file" id="chatPhotoFileInput" accept="image/*" style="display: none;" onchange="handleChatPhotoUpload(event)">
-        <button type="button" class="btn-cam-brutalist" onclick="document.getElementById('chatPhotoFileInput').click()" aria-label="attach photo" title="send photo">
+        <button type="button" class="btn-cam-brutalist" onclick="openChatCamera()" aria-label="open camera" title="open camera">
             <svg viewBox="0 0 24 24">
                 <rect x="2" y="6" width="20" height="14"/>
                 <path d="M7 6V4h4v2"/>
@@ -2132,6 +2347,22 @@
         </button>
         <input type="text" id="chatInput" placeholder="say something..." onkeydown="if(event.key==='Enter') sendChatMessage()">
         <button class="chat-send-btn" onclick="sendChatMessage()">send</button>
+    </div>
+</div>
+
+<!-- Insta-Style Live Camera Modal for Chat -->
+<div class="cam-modal-overlay" id="chatCameraModal">
+    <div class="cam-top-bar">
+        <button type="button" class="btn-back" onclick="closeChatCamera()">✕ close</button>
+        <button type="button" class="btn-back" onclick="flipChatCamera()">flip cam</button>
+    </div>
+    <div class="cam-viewfinder-box">
+        <video id="chatCamVideo" autoplay playsinline muted></video>
+    </div>
+    <div class="cam-bottom-bar">
+        <button type="button" class="btn-back" onclick="openGalleryFromCamera()">gallery</button>
+        <button type="button" class="cam-shutter-btn" onclick="captureChatCameraPhoto()" aria-label="take photo"></button>
+        <div style="width: 72px;"></div>
     </div>
 </div>
 
@@ -2149,6 +2380,11 @@
     firebase.initializeApp(firebaseConfig);
     
     const auth = firebase.auth();
+    // Stay logged in permanently across browser/app restarts until explicit logout
+    auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(err => {
+        console.warn('Auth persistence setup:', err);
+    });
+
     const db = firebase.firestore();
     const messaging = firebase.messaging();
     const VAPID_KEY = "BD2yokX1xAHT6XJ45cbZ6x8FeDwibtParcoGvygWb6jft5tjsYmY-A8YwyGF1xY_Z1bGzksv5lkuRpY2uf8NC4E";
@@ -2216,6 +2452,20 @@
         localStorage.setItem('sq_theme', themeKey);
     }
 
+    // Auto-hide Dynamic Island when scrolling down, reveal on scroll up
+    let lastPageScrollY = window.scrollY;
+    window.addEventListener('scroll', () => {
+        const island = document.getElementById('mainDynamicIsland');
+        if (!island || island.style.display === 'none') return;
+        const currY = window.scrollY;
+        if (currY > lastPageScrollY && currY > 75) {
+            island.classList.add('island-hidden');
+        } else if (currY < lastPageScrollY || currY <= 30) {
+            island.classList.remove('island-hidden');
+        }
+        lastPageScrollY = currY;
+    }, { passive: true });
+
     function isAdmin() {
         const email = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         return ADMIN_EMAILS.map(e => e.toLowerCase()).includes(email);
@@ -2273,10 +2523,15 @@
     let currentActiveDatingMatchId = null;
     let activeChatType = 'quest';
     let chatUnsubscribe = null;
+    let dmDocUnsubscribe = null;
     let activeNavChatTab = 'quests';
 
+    // CAMERA STATE
+    let chatCameraStream = null;
+    let chatCameraFacing = 'environment';
+
     // PROFILE CURATION & SPARKS STATE
-    let curationPhotos = [null, null, null, null, null]; // index 0 = PFP, 1..4 = extra pics
+    let curationPhotos = [null, null, null, null, null];
     let activeUploadingSlotIndex = 0;
     let selectedLanguages = [];
     let myDatingProfile = null;
@@ -2286,7 +2541,6 @@
     let touchStartX = 0;
     let touchStartY = 0;
 
-    // Multi-tap gesture state (Single tap = next photo, Double tap = Yay, Triple tap = Nay)
     let cardTapCount = 0;
     let cardTapTimer = null;
 
@@ -2402,16 +2656,15 @@
     }
 
     function isOnboarded() {
-        const email = (localStorage.getItem('sq_user_email') || '').toLowerCase();
-        const handle = localStorage.getItem('sq_user_handle');
         const fbUser = auth.currentUser;
+        const email = ((fbUser && fbUser.uid) || localStorage.getItem('sq_user_email') || '').toLowerCase();
+        const handle = localStorage.getItem('sq_user_handle');
         return Boolean(
             email &&
             isValidChristEmail(email) &&
-            handle &&
-            isEmailAlreadyVerified(email) &&
             fbUser &&
-            fbUser.uid === email
+            fbUser.uid.toLowerCase() === email &&
+            (handle || isEmailAlreadyVerified(email))
         );
     }
 
@@ -2511,6 +2764,7 @@
         datingOrb.style.display = 'none';
         dropupMenu.classList.remove('open');
         mainIsland.style.display = 'flex';
+        mainIsland.classList.remove('island-hidden');
         document.getElementById('mainAppHeading').innerText = 'sidequest central';
         document.getElementById('mainAppSubtitle').innerText = 'ft. christ uni';
 
@@ -2615,7 +2869,6 @@
                 canvas.height = Math.round(img.height * scale);
                 const ctx = canvas.getContext('2d');
                 ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                // Compress to ~70-100KB so 5 photos fit safely inside Firestore's 1MB doc limit
                 curationPhotos[activeUploadingSlotIndex] = canvas.toDataURL('image/jpeg', 0.68);
                 renderGallerySlots();
             };
@@ -2814,131 +3067,191 @@
             console.error('Sparks init error:', err);
         }
     }
-window.userPfpCache = window.userPfpCache || {};
-let previewPhotos = [];
-let previewPhotoIdx = 0;
 
-async function ensureUserPfps(emails) {
-    const unique = [...new Set((emails || []).map(e => (e || '').toLowerCase()).filter(Boolean))];
-    const missing = unique.filter(e => !(e in window.userPfpCache));
-    if (!missing.length) return;
+    window.userPfpCache = window.userPfpCache || {};
+    window.userMetaCache = window.userMetaCache || {};
+    let previewPhotos = [];
+    let previewPhotoIdx = 0;
 
-    await Promise.all(missing.map(async (email) => {
-        try {
-            const doc = await usersRef.doc(email).get();
-            window.userPfpCache[email] = (doc.exists && doc.data().pfp) ? doc.data().pfp : '';
-        } catch (_) {
-            window.userPfpCache[email] = '';
+    async function ensureUserPfps(emails) {
+        const unique = [...new Set((emails || []).map(e => (e || '').toLowerCase()).filter(Boolean))];
+        const missing = unique.filter(e => !(e in window.userPfpCache));
+        if (!missing.length) return;
+
+        await Promise.all(missing.map(async (email) => {
+            try {
+                const doc = await usersRef.doc(email).get();
+                if (doc.exists) {
+                    const d = doc.data();
+                    window.userPfpCache[email] = d.pfp || '';
+                    window.userMetaCache[email] = {
+                        name: d.name || email.split('@')[0],
+                        handle: d.handle || email.split('@')[0],
+                        campus: d.campus || '',
+                        year: d.year || ''
+                    };
+                } else {
+                    window.userPfpCache[email] = '';
+                }
+            } catch (_) {
+                window.userPfpCache[email] = '';
+            }
+        }));
+    }
+
+    function setChatHeaderIdentity(email, displayName, handle, isClickable = true) {
+        const headerArea = document.getElementById('chatHeaderUserArea');
+        const avatarWrap = document.getElementById('chatHeaderAvatarWrap');
+        const cleanEmail = (email || '').toLowerCase();
+        const safeName = escapeHtml(displayName || 'chat');
+        const pfp = cleanEmail ? window.userPfpCache[cleanEmail] : '';
+
+        if (cleanEmail) {
+            avatarWrap.innerHTML = pfp
+                ? `<img src="${pfp}" alt="" class="chat-header-pfp">`
+                : `<div class="chat-header-pfp">${safeName.charAt(0).toLowerCase()}</div>`;
+        } else {
+            avatarWrap.innerHTML = `<div class="chat-header-pfp">${BRUTAL_ICONS.bolt}</div>`;
         }
-    }));
-}
 
-function renderChatUserBadge(email, displayName) {
-    const cleanEmail = (email || '').toLowerCase();
-    const safeName = (displayName || cleanEmail.split('@')[0] || 'student')
-        .replace(/</g, '&lt;').replace(/>/g, '&gt;');
-    const pfp = window.userPfpCache[cleanEmail];
+        document.getElementById('chatPageTitle').innerText = displayName || 'quest chat';
+        document.getElementById('chatPageSub').innerText = handle ? `@${handle.replace(/^@/, '')}` : 'live updates';
 
-    const avatarHtml = pfp
-        ? `<img src="${pfp}" alt="" style="width:22px; height:22px; object-fit:cover; border:1.5px solid currentColor; flex-shrink:0;">`
-        : `<span style="width:22px; height:22px; border:1.5px solid currentColor; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:900; flex-shrink:0;">${safeName.charAt(0).toLowerCase()}</span>`;
+        if (isClickable && cleanEmail) {
+            headerArea.classList.add('clickable');
+            headerArea.onclick = () => openUserSparksCard(cleanEmail, displayName);
+        } else {
+            headerArea.classList.remove('clickable');
+            headerArea.onclick = null;
+        }
+    }
 
-    return `
-        <span onclick="openUserSparksCard('${cleanEmail}', '${safeName.replace(/'/g, "\\'")}')"
-              style="display:inline-flex; align-items:center; gap:6px; cursor:pointer; font-weight:900; text-decoration:underline; text-underline-offset:2px;">
-            ${avatarHtml}
-            <span>${safeName}</span>
-        </span>
-    `;
-}
+    function renderChatMessageBubble(data, myEmail) {
+        const senderEmail = (data.senderEmail || data.email || '').toLowerCase();
+        const isMine = (senderEmail && senderEmail === myEmail) || (data.senderId && data.senderId === myUserId);
+        const rawName = data.senderName || (senderEmail ? senderEmail.split('@')[0] : 'student');
+        const displayHandle = data.senderHandle ? `@${escapeHtml(data.senderHandle)}` : escapeHtml(rawName);
+        const pfp = senderEmail ? window.userPfpCache[senderEmail] : '';
+        const safeFallback = escapeHtml(rawName).replace(/'/g, "\\'");
 
-async function openUserSparksCard(targetEmail, fallbackName) {
-    const email = (targetEmail || '').toLowerCase();
-    if (!email) return;
+        const sideAvatarHtml = (!isMine && senderEmail)
+            ? (pfp
+                ? `<img src="${pfp}" alt="" class="chat-side-pfp" onclick="openUserSparksCard('${senderEmail}', '${safeFallback}')">`
+                : `<div class="chat-side-pfp" onclick="openUserSparksCard('${senderEmail}', '${safeFallback}')">${escapeHtml(rawName).charAt(0).toLowerCase()}</div>`)
+            : '';
 
-    const modal = document.getElementById('sparksPreviewModal');
-    const content = document.getElementById('sparksPreviewContent');
-    modal.style.display = 'flex';
-    content.innerHTML = `<div style="text-align:center; font-weight:900; padding:35px 10px;">loading sparks card...</div>`;
+        const headerClickAttr = senderEmail
+            ? `onclick="openUserSparksCard('${senderEmail}', '${safeFallback}')" style="cursor:pointer; text-decoration:underline; text-underline-offset:2px;"`
+            : '';
 
-    try {
-        const doc = await datingProfilesRef.doc(email).get();
-        if (!doc.exists || doc.data().activeOnSparks === false) {
-            content.innerHTML = `
-                <div style="text-align:center; padding:28px 12px; border:2px dashed currentColor;">
-                    <div style="font-weight:900; font-size:16px; margin-bottom:6px;">${fallbackName || email.split('@')[0]}</div>
-                    <div style="font-size:13px; opacity:0.8;">hasn't set up a sparks card yet.</div>
+        return `
+            <div class="chat-msg-row ${isMine ? 'mine' : ''}">
+                ${sideAvatarHtml}
+                <div class="chat-msg">
+                    <div class="chat-sender" ${headerClickAttr}>${displayHandle}</div>
+                    ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
+                    ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
                 </div>
-            `;
-            return;
-        }
+            </div>
+        `;
+    }
 
-        const p = doc.data();
-        previewPhotos = Array.isArray(p.photos) && p.photos.length ? p.photos : (p.photoData ? [p.photoData] : []);
-        previewPhotoIdx = 0;
+    async function openUserSparksCard(targetEmail, fallbackName) {
+        const email = (targetEmail || '').toLowerCase();
+        if (!email) return;
 
-        if (previewPhotos[0]) window.userPfpCache[email] = previewPhotos[0];
+        const modal = document.getElementById('sparksPreviewModal');
+        const content = document.getElementById('sparksPreviewContent');
+        modal.style.display = 'flex';
+        content.innerHTML = `<div style="text-align:center; font-weight:900; padding:35px 10px;">loading profile card...</div>`;
 
-        const zodiacIcon = (typeof getZodiacSvg === 'function' && p.zodiac) ? getZodiacSvg(p.zodiac) : '';
-        const tags = [
-            p.campus,
-            p.year,
-            p.lookingFor,
-            Array.isArray(p.languages) && p.languages.length ? p.languages.join(', ') : ''
-        ].filter(Boolean);
+        try {
+            const [sparksDoc, userDoc] = await Promise.all([
+                datingProfilesRef.doc(email).get(),
+                usersRef.doc(email).get()
+            ]);
 
-        content.innerHTML = `
-            <div onclick="cycleSparksPreviewPhoto()" style="position:relative; width:100%; aspect-ratio:4/5; border:2px solid currentColor; overflow:hidden; cursor:pointer; margin-bottom:12px;">
-                ${previewPhotos.length > 1 ? `
-                    <div style="position:absolute; top:8px; left:8px; right:8px; display:flex; gap:4px; z-index:2;">
-                        ${previewPhotos.map((_, i) => `<div id="sparksPrevBar_${i}" style="flex:1; height:3px; background:${i === 0 ? '#F0E7D5' : 'rgba(240,231,213,0.35)'};"></div>`).join('')}
+            const uData = userDoc.exists ? userDoc.data() : {};
+            const p = sparksDoc.exists ? sparksDoc.data() : {};
+            const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
+
+            previewPhotos = Array.isArray(p.photos) && p.photos.length
+                ? p.photos
+                : (p.photoData ? [p.photoData] : (uData.pfp ? [uData.pfp] : []));
+            previewPhotoIdx = 0;
+
+            if (previewPhotos[0]) window.userPfpCache[email] = previewPhotos[0];
+
+            const displayName = (p.name || uData.name || fallbackName || email.split('@')[0]).toLowerCase();
+            const handle = (p.handle || uData.handle || email.split('@')[0]).replace(/^@/, '');
+            const zodiacIcon = (p.zodiac && ZODIAC_SVGS[p.zodiac]) ? ZODIAC_SVGS[p.zodiac] : '';
+            const tags = [
+                p.campus || uData.campus,
+                p.year || uData.year,
+                p.lookingFor,
+                Array.isArray(p.languages) && p.languages.length ? p.languages.join(', ') : ''
+            ].filter(Boolean);
+
+            const dmBtnHtml = (email !== myEmail)
+                ? `<button type="button" class="btn-main" style="background:var(--bg-color); color:var(--accent-color); padding:11px; font-size:0.9rem; margin-top:12px;" onclick="closeSparksPreview(); startOrOpenDM('${escapeHtml(email)}', '${escapeHtml(displayName)}', '${escapeHtml(handle)}')">send dm / request</button>`
+                : '';
+
+            content.innerHTML = `
+                ${previewPhotos.length ? `
+                    <div onclick="cycleSparksPreviewPhoto()" style="position:relative; width:100%; aspect-ratio:4/5; border:2px solid currentColor; overflow:hidden; cursor:pointer; margin-bottom:12px;">
+                        ${previewPhotos.length > 1 ? `
+                            <div style="position:absolute; top:8px; left:8px; right:8px; display:flex; gap:4px; z-index:2;">
+                                ${previewPhotos.map((_, i) => `<div id="sparksPrevBar_${i}" style="flex:1; height:3px; background:${i === 0 ? '#F0E7D5' : 'rgba(240,231,213,0.35)'};"></div>`).join('')}
+                            </div>
+                        ` : ''}
+                        <img id="sparksPreviewImg" src="${previewPhotos[0]}" style="width:100%; height:100%; object-fit:cover; display:block;">
                     </div>
                 ` : ''}
-                <img id="sparksPreviewImg" src="${previewPhotos[0] || ''}" style="width:100%; height:100%; object-fit:cover; display:block;">
-            </div>
 
-            <div style="display:flex; align-items:center; gap:6px; font-size:22px; font-weight:900; line-height:1.1;">
-                <span>${(p.name || fallbackName || '').toLowerCase()}</span>
-                ${zodiacIcon}
-            </div>
-            ${p.handle ? `<div style="font-size:12px; opacity:0.75; margin-bottom:10px;">@${p.handle.replace(/^@/, '')}</div>` : '<div style="margin-bottom:10px;"></div>'}
-
-            <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
-                ${tags.map(t => `<span style="background:#212842; color:#F0E7D5; padding:4px 8px; font-size:11px; font-weight:800;">${String(t).toLowerCase()}</span>`).join('')}
-            </div>
-
-            ${p.prompt ? `
-                <div style="border:2px solid currentColor; padding:10px; font-weight:800; font-size:13px; line-height:1.35;">
-                    “${p.prompt}”
+                <div style="display:flex; align-items:center; gap:6px; font-size:22px; font-weight:900; line-height:1.1;">
+                    <span>${escapeHtml(displayName)}</span>
+                    ${zodiacIcon}
                 </div>
-            ` : ''}
+                <div style="font-size:12px; opacity:0.75; margin-bottom:10px;">@${escapeHtml(handle)}</div>
 
-            ${previewPhotos.length > 1 ? `
-                <div style="margin-top:10px; font-size:11px; opacity:0.7; text-align:center; font-weight:800;">
-                    tap photo to cycle (${previewPhotos.length} pics)
+                <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
+                    ${tags.map(t => `<span style="background:var(--bg-color); color:var(--accent-color); padding:4px 8px; font-size:11px; font-weight:800; border-radius:4px;">${escapeHtml(String(t).toLowerCase())}</span>`).join('')}
                 </div>
-            ` : ''}
-        `;
-    } catch (err) {
-        console.error('Sparks preview error:', err);
-        content.innerHTML = `<div style="text-align:center; font-weight:900; padding:25px;">couldn't load sparks card.</div>`;
+
+                ${p.prompt ? `
+                    <div style="border:2px solid currentColor; padding:10px; font-weight:800; font-size:13px; line-height:1.35; border-radius:4px;">
+                        “${escapeHtml(p.prompt)}”
+                    </div>
+                ` : `<div style="font-size:12px; opacity:0.75; font-weight:800;">christ uni student on sidequest</div>`}
+
+                ${previewPhotos.length > 1 ? `
+                    <div style="margin-top:10px; font-size:11px; opacity:0.7; text-align:center; font-weight:800;">
+                        tap photo to cycle (${previewPhotos.length} pics)
+                    </div>
+                ` : ''}
+                ${dmBtnHtml}
+            `;
+        } catch (err) {
+            console.error('Sparks preview error:', err);
+            content.innerHTML = `<div style="text-align:center; font-weight:900; padding:25px;">couldn't load profile card.</div>`;
+        }
     }
-}
 
-function cycleSparksPreviewPhoto() {
-    if (previewPhotos.length <= 1) return;
-    previewPhotoIdx = (previewPhotoIdx + 1) % previewPhotos.length;
-    const img = document.getElementById('sparksPreviewImg');
-    if (img) img.src = previewPhotos[previewPhotoIdx];
-    previewPhotos.forEach((_, i) => {
-        const bar = document.getElementById(`sparksPrevBar_${i}`);
-        if (bar) bar.style.background = i === previewPhotoIdx ? '#F0E7D5' : 'rgba(240,231,213,0.35)';
-    });
-}
+    function cycleSparksPreviewPhoto() {
+        if (previewPhotos.length <= 1) return;
+        previewPhotoIdx = (previewPhotoIdx + 1) % previewPhotos.length;
+        const img = document.getElementById('sparksPreviewImg');
+        if (img) img.src = previewPhotos[previewPhotoIdx];
+        previewPhotos.forEach((_, i) => {
+            const bar = document.getElementById(`sparksPrevBar_${i}`);
+            if (bar) bar.style.background = i === previewPhotoIdx ? '#F0E7D5' : 'rgba(240,231,213,0.35)';
+        });
+    }
 
-function closeSparksPreview() {
-    document.getElementById('sparksPreviewModal').style.display = 'none';
-}
+    function closeSparksPreview() {
+        document.getElementById('sparksPreviewModal').style.display = 'none';
+    }
+
     const ZODIAC_ELEMENTS = {
         aries: 'fire', leo: 'fire', sagittarius: 'fire',
         taurus: 'earth', virgo: 'earth', capricorn: 'earth',
@@ -2949,18 +3262,15 @@ function closeSparksPreview() {
     function calculateSparksMatchScore(me, candidate, myQuestIds) {
         let score = 0;
 
-        // 1. Intent alignment (lookingFor)
         if (me.lookingFor && candidate.lookingFor) {
             if (me.lookingFor === candidate.lookingFor) score += 25;
             else if (me.lookingFor === 'down for whatever' || candidate.lookingFor === 'down for whatever') score += 12;
         }
 
-        // 2. Campus proximity
         if (me.campus && candidate.campus && me.campus === candidate.campus) {
             score += 15;
         }
 
-        // 3. Year proximity
         const yearOrder = ['1st year', '2nd year', '3rd year', '4th year', 'postgrad / masters'];
         const myYrIdx = yearOrder.indexOf(me.year);
         const candYrIdx = yearOrder.indexOf(candidate.year);
@@ -2970,13 +3280,11 @@ function closeSparksPreview() {
             else if (diff === 1) score += 5;
         }
 
-        // 4. Shared languages
         if (Array.isArray(me.languages) && Array.isArray(candidate.languages)) {
             const sharedLangs = me.languages.filter(l => candidate.languages.includes(l));
             score += Math.min(15, sharedLangs.length * 6);
         }
 
-        // 5. Crossed paths on main SQC quests
         if (myQuestIds.size > 0 && candidate.email) {
             const sharedQuests = quests.filter(q =>
                 Array.isArray(q.joinedEmails) &&
@@ -2986,7 +3294,6 @@ function closeSparksPreview() {
             if (sharedQuests.length > 0) score += 12;
         }
 
-        // 6. Bio keyword overlap
         const tokenize = (txt) => new Set(
             String(txt || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').split(/\s+/).filter(w => w.length > 3)
         );
@@ -2996,7 +3303,6 @@ function closeSparksPreview() {
         myWords.forEach(w => { if (candWords.has(w)) wordMatches++; });
         score += Math.min(8, wordMatches * 3);
 
-        // 7. Zodiac element harmony (when both added a sign)
         if (me.zodiac && candidate.zodiac) {
             const elA = ZODIAC_ELEMENTS[me.zodiac];
             const elB = ZODIAC_ELEMENTS[candidate.zodiac];
@@ -3005,7 +3311,6 @@ function closeSparksPreview() {
             }
         }
 
-        // 8. Multi-photo effort + recency + subtle shuffle jitter
         if (Array.isArray(candidate.photos) && candidate.photos.length >= 3) score += 5;
         if (candidate.updatedAt && candidate.updatedAt.toMillis && (Date.now() - candidate.updatedAt.toMillis() < 72 * 3600 * 1000)) {
             score += 6;
@@ -3055,7 +3360,6 @@ function closeSparksPreview() {
                 datingCandidates.push(enriched);
             });
 
-            // Quietly sort highest compatibility matches to the top of the deck
             datingCandidates.sort((a, b) => b._rankScore - a._rankScore);
 
             currentCardPhotoIndex = 0;
@@ -3132,7 +3436,6 @@ function closeSparksPreview() {
 
         if (cardTapTimer) clearTimeout(cardTapTimer);
 
-        // Wait 310ms so a triple tap is never mistaken for a double tap
         cardTapTimer = setTimeout(() => {
             const taps = cardTapCount;
             cardTapCount = 0;
@@ -3213,6 +3516,14 @@ function closeSparksPreview() {
         }
     }
 
+    function getDocTimeMs(obj) {
+        if (!obj) return 0;
+        if (obj.lastUpdated && typeof obj.lastUpdated.toMillis === 'function') return obj.lastUpdated.toMillis();
+        if (obj.matchedAt && typeof obj.matchedAt.toMillis === 'function') return obj.matchedAt.toMillis();
+        if (obj.createdAt && typeof obj.createdAt.toMillis === 'function') return obj.createdAt.toMillis();
+        return 0;
+    }
+
     async function loadDatingMatches() {
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         if (!myEmail || !auth.currentUser) return;
@@ -3223,6 +3534,7 @@ function closeSparksPreview() {
             snap.forEach(doc => {
                 datingMatchesCache.push({ id: doc.id, ...doc.data() });
             });
+            datingMatchesCache.sort((a, b) => getDocTimeMs(b) - getDocTimeMs(a));
             const badge = document.getElementById('datingMatchCountBadge');
             if (badge) {
                 badge.innerText = datingMatchesCache.length ? `(${datingMatchesCache.length})` : '';
@@ -3245,18 +3557,17 @@ function closeSparksPreview() {
                 </div>
             `;
         } else {
+            const otherEmails = datingMatchesCache.map(m => m.participants.find(p => p !== myEmail)).filter(Boolean);
+            await ensureUserPfps(otherEmails);
+
             for (const m of datingMatchesCache) {
                 const otherEmail = m.participants.find(p => p !== myEmail) || '';
                 let otherName = (m.userNames && m.userNames[otherEmail]) || 'match';
                 let otherHandle = (m.userHandles && m.userHandles[otherEmail]) || otherEmail.split('@')[0];
 
-                // Dynamically fetch latest handle if the user updated their username
-                try {
-                    const liveUser = await usersRef.doc(otherEmail).get();
-                    if (liveUser.exists && liveUser.data().handle) {
-                        otherHandle = liveUser.data().handle;
-                    }
-                } catch (_) {}
+                if (window.userMetaCache[otherEmail] && window.userMetaCache[otherEmail].handle) {
+                    otherHandle = window.userMetaCache[otherEmail].handle;
+                }
 
                 list.innerHTML += `
                     <div class="chat-list-item" onclick="openDatingMatchChat('${m.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}', '${escapeHtml(otherEmail)}')">
@@ -3279,13 +3590,16 @@ function closeSparksPreview() {
 
     let currentActiveDatingOtherEmail = null;
 
-    function openDatingMatchChat(matchDocId, otherName, otherHandle, otherEmail) {
+    async function openDatingMatchChat(matchDocId, otherName, otherHandle, otherEmail) {
         activeChatType = 'dating';
         currentActiveDatingMatchId = matchDocId;
         currentActiveDatingOtherEmail = otherEmail || null;
 
-        document.getElementById('chatPageTitle').innerText = otherName;
-        document.getElementById('chatPageSub').innerText = `@${otherHandle} • mutual spark`;
+        document.getElementById('chatRequestLockBanner').style.display = 'none';
+        document.getElementById('chatFooterBar').style.display = 'flex';
+
+        if (otherEmail) await ensureUserPfps([otherEmail]);
+        setChatHeaderIdentity(otherEmail, otherName, `${otherHandle} • mutual spark`, true);
         document.getElementById('unmatchSparksBtn').style.display = 'inline-block';
         document.getElementById('chatPageModal').style.display = 'flex';
         listenToDatingMatchChat(matchDocId);
@@ -3316,21 +3630,19 @@ function closeSparksPreview() {
     function listenToDatingMatchChat(matchDocId) {
         if (chatUnsubscribe) chatUnsubscribe();
         const chatBox = document.getElementById('chatBox');
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         chatBox.innerHTML = '';
 
         chatUnsubscribe = datingMatchesRef.doc(matchDocId).collection('messages')
             .orderBy('createdAt', 'asc')
-            .onSnapshot(snapshot => {
+            .onSnapshot(async snapshot => {
+                const senderEmails = [];
+                snapshot.forEach(doc => senderEmails.push(doc.data().senderEmail || doc.data().email));
+                await ensureUserPfps(senderEmails);
+
                 chatBox.innerHTML = '';
                 snapshot.forEach(doc => {
-                    const data = doc.data();
-                    chatBox.innerHTML += `
-                        <div class="chat-msg">
-                            <div class="chat-sender">@${escapeHtml(data.senderHandle || data.senderName)}</div>
-                            ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
-                            ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
-                        </div>
-                    `;
+                    chatBox.innerHTML += renderChatMessageBubble(doc.data(), myEmail);
                 });
                 chatBox.scrollTop = chatBox.scrollHeight;
             });
@@ -3356,7 +3668,7 @@ function closeSparksPreview() {
         }
     }, { passive: true });
 
-    // ==================== MAIN SQC CHATS ====================
+    // ==================== MAIN SQC CHATS & DM REQUESTS ====================
 
     function switchNavChatTab(tabName) {
         activeNavChatTab = tabName;
@@ -3371,7 +3683,10 @@ function closeSparksPreview() {
         container.innerHTML = '';
 
         if (activeNavChatTab === 'quests') {
-            const joinedQuests = quests.filter(q => q.joinedByMe);
+            const joinedQuests = quests
+                .filter(q => q.joinedByMe)
+                .sort((a, b) => getDocTimeMs(b) - getDocTimeMs(a));
+
             if (!joinedQuests.length) {
                 container.innerHTML = `<div style="font-size:0.9rem; font-weight:800; opacity:0.7; padding:20px; text-align:center;">you haven't joined any quest chats yet.</div>`;
                 return;
@@ -3398,6 +3713,29 @@ function closeSparksPreview() {
         openChatPage();
     }
 
+    async function acceptDMRequest(dmDocId) {
+        if (!auth.currentUser) return;
+        try {
+            await dmConversationsRef.doc(dmDocId).update({
+                status: 'active',
+                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+            });
+            renderRecentDMs();
+        } catch (err) {
+            alert(`failed to accept request: ${err.message}`);
+        }
+    }
+
+    async function declineDMRequest(dmDocId) {
+        if (!auth.currentUser) return;
+        try {
+            await dmConversationsRef.doc(dmDocId).delete();
+            renderRecentDMs();
+        } catch (err) {
+            alert(`failed to decline request: ${err.message}`);
+        }
+    }
+
     async function renderRecentDMs() {
         const container = document.getElementById('navChatList');
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
@@ -3408,30 +3746,75 @@ function closeSparksPreview() {
 
         try {
             const snapshot = await dmConversationsRef.where('participants', 'array-contains', myEmail).get();
+            const badge = document.getElementById('dmReqBadge');
+
             if (snapshot.empty) {
-                container.innerHTML = `<div style="font-size:0.9rem; font-weight:800; opacity:0.7; padding:20px; text-align:center;">no direct messages yet. search a handle above!</div>`;
+                if (badge) badge.innerText = '';
+                container.innerHTML = `<div style="font-size:0.9rem; font-weight:800; opacity:0.7; padding:20px; text-align:center;">no direct messages yet. search a handle above to send a dm request!</div>`;
                 return;
             }
 
-            container.innerHTML = '';
-            for (const doc of snapshot.docs) {
-                const data = doc.data();
-                const otherUser = data.participants.find(p => p !== myEmail) || 'unknown';
-                const otherName = data.userNames ? (data.userNames[otherUser] || 'user') : 'user';
-                let otherHandle = data.userHandles ? data.userHandles[otherUser] : otherUser.split('@')[0];
+            const threads = [];
+            const otherEmails = [];
+            snapshot.forEach(doc => {
+                const d = doc.data();
+                threads.push({ id: doc.id, ...d });
+                const other = (d.participants || []).find(p => p !== myEmail);
+                if (other) otherEmails.push(other);
+            });
 
-                try {
-                    const liveUser = await usersRef.doc(otherUser).get();
-                    if (liveUser.exists && liveUser.data().handle) {
-                        otherHandle = liveUser.data().handle;
-                    }
-                } catch (_) {}
+            await ensureUserPfps(otherEmails);
+            threads.sort((a, b) => getDocTimeMs(b) - getDocTimeMs(a));
+
+            const incomingRequests = threads.filter(t => t.status === 'pending' && (t.requestedTo || '').toLowerCase() === myEmail);
+            const normalThreads = threads.filter(t => !(t.status === 'pending' && (t.requestedTo || '').toLowerCase() === myEmail));
+
+            if (badge) {
+                badge.innerText = incomingRequests.length ? `(${incomingRequests.length})` : '';
+            }
+
+            container.innerHTML = '';
+
+            if (incomingRequests.length) {
+                container.innerHTML += `<div style="font-size:0.75rem; font-weight:900; opacity:0.75; margin-bottom:2px;">dm requests (${incomingRequests.length})</div>`;
+                for (const req of incomingRequests) {
+                    const otherUser = req.participants.find(p => p !== myEmail) || 'unknown';
+                    const otherName = (req.userNames && req.userNames[otherUser]) || 'user';
+                    const liveHandle = (window.userMetaCache[otherUser] && window.userMetaCache[otherUser].handle)
+                        || (req.userHandles && req.userHandles[otherUser])
+                        || otherUser.split('@')[0];
+
+                    container.innerHTML += `
+                        <div class="dm-request-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center;" onclick="openDMChat('${req.id}', '${escapeHtml(otherName)}', '${escapeHtml(liveHandle)}', '${escapeHtml(otherUser)}')">
+                                <div>
+                                    <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(otherName)}</div>
+                                    <div class="chat-list-sub">@${escapeHtml(liveHandle)} wants to message you</div>
+                                </div>
+                                <span class="card-tag">request</span>
+                            </div>
+                            <div class="dm-req-actions">
+                                <button type="button" class="btn-req-accept" onclick="acceptDMRequest('${req.id}')">accept</button>
+                                <button type="button" class="btn-req-decline" onclick="declineDMRequest('${req.id}')">decline</button>
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+
+            for (const data of normalThreads) {
+                const otherUser = data.participants.find(p => p !== myEmail) || 'unknown';
+                const otherName = (data.userNames && data.userNames[otherUser]) || 'user';
+                const liveHandle = (window.userMetaCache[otherUser] && window.userMetaCache[otherUser].handle)
+                    || (data.userHandles && data.userHandles[otherUser])
+                    || otherUser.split('@')[0];
+                const isPendingOut = data.status === 'pending';
 
                 container.innerHTML += `
-                    <div class="chat-list-item" onclick="openDMChat('${doc.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}')">
+                    <div class="chat-list-item" onclick="openDMChat('${data.id}', '${escapeHtml(otherName)}', '${escapeHtml(liveHandle)}', '${escapeHtml(otherUser)}')">
                         <div>
                             <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(otherName)}</div>
-                            <div class="chat-list-sub">@${escapeHtml(otherHandle)}</div>
+                            <div class="chat-list-sub">@${escapeHtml(liveHandle)}${isPendingOut ? ' • request sent (pending)' : ''}</div>
                         </div>
                         <div>${BRUTAL_ICONS.chat}</div>
                     </div>
@@ -3472,7 +3855,7 @@ function closeSparksPreview() {
                                 <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(u.name)}</div>
                                 <div class="chat-list-sub">@${escapeHtml(u.handle)}</div>
                             </div>
-                            <button class="btn-ping">message</button>
+                            <button class="btn-ping">request dm</button>
                         </div>
                     `;
                 }
@@ -3500,57 +3883,95 @@ function closeSparksPreview() {
         const comboId = [myEmail, cleanTargetEmail].sort().join('_').replace(/[^a-zA-Z0-9]/g, '');
 
         try {
-            await dmConversationsRef.doc(comboId).set({
-                participants: [myEmail, cleanTargetEmail],
-                userNames: { [myEmail]: myName, [cleanTargetEmail]: targetName },
-                userHandles: { [myEmail]: myHandle, [cleanTargetEmail]: targetHandle },
-                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
-            }, { merge: true });
+            const docRef = dmConversationsRef.doc(comboId);
+            const existing = await docRef.get();
 
-            openDMChat(comboId, targetName, targetHandle);
+            if (!existing.exists) {
+                await docRef.set({
+                    participants: [myEmail, cleanTargetEmail],
+                    userNames: { [myEmail]: myName, [cleanTargetEmail]: targetName },
+                    userHandles: { [myEmail]: myHandle, [cleanTargetEmail]: targetHandle },
+                    status: 'pending',
+                    requestedBy: myEmail,
+                    requestedTo: cleanTargetEmail,
+                    createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+                });
+            } else {
+                await docRef.set({
+                    userNames: { [myEmail]: myName, [cleanTargetEmail]: targetName },
+                    userHandles: { [myEmail]: myHandle, [cleanTargetEmail]: targetHandle }
+                }, { merge: true });
+            }
+
+            openDMChat(comboId, targetName, targetHandle, cleanTargetEmail);
         } catch(err) {
             alert(`failed to start conversation: ${err.message}`);
         }
     }
 
-    function openDMChat(dmDocId, otherName, otherHandle) {
+    async function openDMChat(dmDocId, otherName, otherHandle, otherEmail) {
         activeChatType = 'dm';
         currentActiveDMId = dmDocId;
 
-        document.getElementById('chatPageTitle').innerText = otherName;
-        document.getElementById('chatPageSub').innerText = `@${otherHandle}`;
+        const cleanOtherEmail = (otherEmail || '').toLowerCase();
+        if (cleanOtherEmail) await ensureUserPfps([cleanOtherEmail]);
+        setChatHeaderIdentity(cleanOtherEmail, otherName, otherHandle, true);
+
         document.getElementById('unmatchSparksBtn').style.display = 'none';
         document.getElementById('chatPageModal').style.display = 'flex';
-        listenToDMChat(dmDocId);
+        listenToDMChat(dmDocId, otherHandle);
     }
 
-    function listenToDMChat(dmDocId) {
+    function listenToDMChat(dmDocId, fallbackHandle) {
         if (chatUnsubscribe) chatUnsubscribe();
+        if (dmDocUnsubscribe) dmDocUnsubscribe();
+
         const chatBox = document.getElementById('chatBox');
+        const lockBanner = document.getElementById('chatRequestLockBanner');
+        const footerBar = document.getElementById('chatFooterBar');
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         chatBox.innerHTML = '';
+
+        // Watch DM request status in real time
+        dmDocUnsubscribe = dmConversationsRef.doc(dmDocId).onSnapshot(docSnap => {
+            if (!docSnap.exists) return;
+            const d = docSnap.data();
+            const isPending = d.status === 'pending';
+
+            if (!isPending) {
+                lockBanner.style.display = 'none';
+                footerBar.style.display = 'flex';
+            } else if ((d.requestedTo || '').toLowerCase() === myEmail) {
+                lockBanner.style.display = 'block';
+                lockBanner.innerHTML = `
+                    <div style="margin-bottom:8px;">@${escapeHtml(fallbackHandle || 'user')} sent you a dm request</div>
+                    <div class="dm-req-actions">
+                        <button type="button" class="btn-req-accept" onclick="acceptDMRequest('${dmDocId}')">accept</button>
+                        <button type="button" class="btn-req-decline" onclick="declineDMRequest('${dmDocId}'); closeChatPage();">decline</button>
+                    </div>
+                `;
+                footerBar.style.display = 'none';
+            } else {
+                lockBanner.style.display = 'block';
+                lockBanner.innerText = `dm request sent — waiting for @${fallbackHandle || 'user'} to accept before chatting.`;
+                footerBar.style.display = 'none';
+            }
+        });
 
         chatUnsubscribe = dmConversationsRef.doc(dmDocId).collection('messages')
             .orderBy('createdAt', 'asc')
-           .onSnapshot(async snapshot => {
-            const senderEmails = [];
-            snapshot.forEach(doc => senderEmails.push(doc.data().senderEmail || doc.data().email));
-            await ensureUserPfps(senderEmails);
+            .onSnapshot(async snapshot => {
+                const senderEmails = [];
+                snapshot.forEach(doc => senderEmails.push(doc.data().senderEmail || doc.data().email));
+                await ensureUserPfps(senderEmails);
 
-            chatBox.innerHTML = '';
-            snapshot.forEach(doc => {
-                const data = doc.data();
-                const displayName = data.senderHandle ? `@${escapeHtml(data.senderHandle)}` : escapeHtml(data.senderName || 'student');
-                const senderEmail = data.senderEmail || data.email || '';
-                chatBox.innerHTML += `
-                    <div class="chat-msg">
-                        <div class="chat-sender">${senderEmail ? renderChatUserBadge(senderEmail, displayName) : displayName}</div>
-                        ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
-                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
-                    </div>
-                `;
+                chatBox.innerHTML = '';
+                snapshot.forEach(doc => {
+                    chatBox.innerHTML += renderChatMessageBubble(doc.data(), myEmail);
+                });
+                chatBox.scrollTop = chatBox.scrollHeight;
             });
-            chatBox.scrollTop = chatBox.scrollHeight;
-        });
     }
 
     function initOrRefreshMap() {
@@ -3846,7 +4267,6 @@ function closeSparksPreview() {
 
             await auth.signInWithCustomToken(data.customToken);
 
-            // Sync latest user profile (including PFP and handle)
             const uDoc = await usersRef.doc(email).get();
             const uData = uDoc.exists ? uDoc.data() : data.user;
 
@@ -4081,6 +4501,9 @@ function closeSparksPreview() {
         if (document.getElementById('mapWrapper').style.display === 'block' && leafletMap) {
             renderMapMarkers();
         }
+        if (document.getElementById('chatWrapper').style.display === 'flex' && activeNavChatTab === 'quests') {
+            renderNavChatList();
+        }
 
         if (currentOpenQuestId) {
             const activeQuest = quests.find(q => q.id === currentOpenQuestId);
@@ -4242,8 +4665,9 @@ function closeSparksPreview() {
         const q = quests.find(item => item.id === currentOpenQuestId);
         if (!q) return;
 
-        document.getElementById('chatPageTitle').innerText = q.title;
-        document.getElementById('chatPageSub').innerText = `@${q.hostHandle || q.host} • ${q.time}`;
+        document.getElementById('chatRequestLockBanner').style.display = 'none';
+        document.getElementById('chatFooterBar').style.display = 'flex';
+        setChatHeaderIdentity(null, q.title, `${q.hostHandle || q.host} • ${q.time}`, false);
         document.getElementById('unmatchSparksBtn').style.display = 'none';
         document.getElementById('chatPageModal').style.display = 'flex';
         listenToChat(currentOpenQuestId);
@@ -4252,6 +4676,7 @@ function closeSparksPreview() {
     function closeChatPage() {
         document.getElementById('chatPageModal').style.display = 'none';
         if (chatUnsubscribe) chatUnsubscribe();
+        if (dmDocUnsubscribe) dmDocUnsubscribe();
     }
 
     async function sendQuickPing(msgText) {
@@ -4260,7 +4685,10 @@ function closeSparksPreview() {
         const cleanMsg = cleanProfanity(msgText);
         
         try {
-            await questsRef.doc(currentOpenQuestId).update({ latestPing: `@${handle}: "${cleanMsg}"` });
+            await questsRef.doc(currentOpenQuestId).update({
+                latestPing: `@${handle}: "${cleanMsg}"`,
+                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
+            });
         } catch (err) { alert('failed to send status update.'); }
     }
 
@@ -4270,6 +4698,74 @@ function closeSparksPreview() {
         if (!val) return;
         sendQuickPing(val);
         input.value = '';
+    }
+
+    // ==================== INSTA-STYLE LIVE CAMERA IN CHAT ====================
+
+    async function openChatCamera() {
+        if (checkUserBanned()) return;
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            document.getElementById('chatPhotoFileInput').click();
+            return;
+        }
+
+        const camModal = document.getElementById('chatCameraModal');
+        const videoEl = document.getElementById('chatCamVideo');
+
+        try {
+            if (chatCameraStream) {
+                chatCameraStream.getTracks().forEach(t => t.stop());
+            }
+            chatCameraStream = await navigator.mediaDevices.getUserMedia({
+                video: { facingMode: chatCameraFacing },
+                audio: false
+            });
+            videoEl.srcObject = chatCameraStream;
+            videoEl.style.transform = chatCameraFacing === 'user' ? 'scaleX(-1)' : 'none';
+            camModal.style.display = 'flex';
+        } catch (err) {
+            console.warn('Camera unavailable, falling back to gallery picker:', err);
+            document.getElementById('chatPhotoFileInput').click();
+        }
+    }
+
+    function closeChatCamera() {
+        if (chatCameraStream) {
+            chatCameraStream.getTracks().forEach(t => t.stop());
+            chatCameraStream = null;
+        }
+        document.getElementById('chatCameraModal').style.display = 'none';
+    }
+
+    function flipChatCamera() {
+        chatCameraFacing = chatCameraFacing === 'environment' ? 'user' : 'environment';
+        openChatCamera();
+    }
+
+    function openGalleryFromCamera() {
+        closeChatCamera();
+        document.getElementById('chatPhotoFileInput').click();
+    }
+
+    function captureChatCameraPhoto() {
+        const videoEl = document.getElementById('chatCamVideo');
+        if (!videoEl || !videoEl.videoWidth) return;
+
+        const canvas = document.createElement('canvas');
+        const scale = Math.min(1, 640 / videoEl.videoWidth);
+        canvas.width = Math.round(videoEl.videoWidth * scale);
+        canvas.height = Math.round(videoEl.videoHeight * scale);
+        const ctx = canvas.getContext('2d');
+
+        if (chatCameraFacing === 'user') {
+            ctx.translate(canvas.width, 0);
+            ctx.scale(-1, 1);
+        }
+        ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+
+        const imageDataUrl = canvas.toDataURL('image/jpeg', 0.68);
+        closeChatCamera();
+        sendChatPhotoMessage(imageDataUrl);
     }
 
     function handleChatPhotoUpload(event) {
@@ -4378,6 +4874,7 @@ function closeSparksPreview() {
                     senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                await questsRef.doc(currentOpenQuestId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications('sent a photo');
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 await dmConversationsRef.doc(currentActiveDMId).collection('messages').add({
@@ -4385,6 +4882,7 @@ function closeSparksPreview() {
                     senderName: name, senderHandle: handle, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                await dmConversationsRef.doc(currentActiveDMId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications('sent a photo');
             } else if (activeChatType === 'dating' && currentActiveDatingMatchId) {
                 await datingMatchesRef.doc(currentActiveDatingMatchId).collection('messages').add({
@@ -4392,6 +4890,7 @@ function closeSparksPreview() {
                     senderName: name, senderHandle: handle, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                await datingMatchesRef.doc(currentActiveDatingMatchId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications('sent a photo');
             }
         } catch (err) { alert('failed to send photo.'); }
@@ -4400,25 +4899,17 @@ function closeSparksPreview() {
     function listenToChat(questId) {
         if (chatUnsubscribe) chatUnsubscribe();
         const chatBox = document.getElementById('chatBox');
+        const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         chatBox.innerHTML = '';
 
-       chatUnsubscribe = questsRef.doc(questId).collection('chats').orderBy('createdAt', 'asc').onSnapshot(async snapshot => {
+        chatUnsubscribe = questsRef.doc(questId).collection('chats').orderBy('createdAt', 'asc').onSnapshot(async snapshot => {
             const senderEmails = [];
             snapshot.forEach(doc => senderEmails.push(doc.data().senderEmail || doc.data().email));
             await ensureUserPfps(senderEmails);
 
             chatBox.innerHTML = '';
             snapshot.forEach(doc => {
-                const data = doc.data();
-                const displayName = data.senderHandle ? `@${escapeHtml(data.senderHandle)}` : escapeHtml(data.senderName || 'student');
-                const senderEmail = data.senderEmail || data.email || '';
-                chatBox.innerHTML += `
-                    <div class="chat-msg">
-                        <div class="chat-sender">${senderEmail ? renderChatUserBadge(senderEmail, displayName) : displayName}</div>
-                        ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
-                        ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
-                    </div>
-                `;
+                chatBox.innerHTML += renderChatMessageBubble(doc.data(), myEmail);
             });
             chatBox.scrollTop = chatBox.scrollHeight;
         });
@@ -4438,6 +4929,7 @@ function closeSparksPreview() {
                     text: cleanText, senderName: name, senderHandle: handle, senderYear: year, senderId: myUserId, senderEmail: email,
                     createdAt: firebase.firestore.FieldValue.serverTimestamp()
                 });
+                await questsRef.doc(currentOpenQuestId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications(cleanText);
             } else if (activeChatType === 'dm' && currentActiveDMId) {
                 await dmConversationsRef.doc(currentActiveDMId).collection('messages').add({
@@ -4529,7 +5021,9 @@ function closeSparksPreview() {
                 hostHandle: hostInput.toLowerCase(),
                 userEmail: creatorEmail,
                 campus: localStorage.getItem('sq_user_campus') || '',
-                createdBy: myUserId, createdAt: firebase.firestore.FieldValue.serverTimestamp()
+                createdBy: myUserId,
+                createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+                lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
             });
         } catch (err) { alert(`Failed to sync to database: ${err.message}`); }
     }
@@ -4554,7 +5048,8 @@ function closeSparksPreview() {
             } else {
                 const updateData = {
                     joinedUsers: firebase.firestore.FieldValue.arrayUnion(myUserId),
-                    joinedCount: firebase.firestore.FieldValue.increment(1)
+                    joinedCount: firebase.firestore.FieldValue.increment(1),
+                    lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
                 };
                 if (myEmail) {
                     updateData.joinedEmails = firebase.firestore.FieldValue.arrayUnion(myEmail);
@@ -4596,7 +5091,28 @@ function closeSparksPreview() {
         }
     }
 
-    auth.onAuthStateChanged(() => {
+    // Re-hydrate permanent session from Firebase Auth + Firestore on every boot
+    auth.onAuthStateChanged(async (user) => {
+        if (user && user.uid && isValidChristEmail(user.uid)) {
+            const email = user.uid.toLowerCase();
+            localStorage.setItem('sq_user_email', email);
+            addEmailToVerifiedList(email);
+
+            if (!localStorage.getItem('sq_user_handle') || !localStorage.getItem('sq_user_name')) {
+                try {
+                    const uDoc = await usersRef.doc(email).get();
+                    if (uDoc.exists) {
+                        const d = uDoc.data();
+                        if (d.name) localStorage.setItem('sq_user_name', d.name);
+                        if (d.handle) localStorage.setItem('sq_user_handle', d.handle);
+                        if (d.campus) localStorage.setItem('sq_user_campus', d.campus);
+                        if (d.year) localStorage.setItem('sq_user_year', d.year);
+                        if (d.pfp) localStorage.setItem('sq_user_pfp', d.pfp);
+                    }
+                } catch (_) {}
+            }
+        }
+
         updateHeaderAuthBtn();
         renderFeed();
         if (document.getElementById('chatWrapper').style.display === 'flex') {
@@ -4615,7 +5131,7 @@ function closeSparksPreview() {
 <div id="sparksPreviewModal" class="modal-overlay" style="display:none; z-index:9999;" onclick="if(event.target===this) closeSparksPreview()">
     <div class="modal" style="width:92%; max-width:390px; padding:18px; position:relative; max-height:90vh; overflow-y:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-            <span style="font-weight:900; font-size:13px; letter-spacing:0.5px; opacity:0.75;">sparks card</span>
+            <span style="font-weight:900; font-size:13px; letter-spacing:0.5px; opacity:0.75;">profile card</span>
             <button onclick="closeSparksPreview()" style="background:none; border:2px solid currentColor; font-weight:900; padding:2px 8px; cursor:pointer; font-family:inherit;">✕</button>
         </div>
         <div id="sparksPreviewContent"></div>
@@ -4624,4 +5140,3 @@ function closeSparksPreview() {
 
 </body>
 </html>
-
