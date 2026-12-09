@@ -3012,8 +3012,13 @@
     let userSparksMatches = [];
     let allPublicUsersCache = [];
 
-    const OTP_API_URL = "https://sidequest-otp.arjun404040404.workers.dev";
+    const OTP_API_URL = "/api";
     const APP_ICON_SVG_DATA = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='36' fill='%23212842'/><text x='50%' y='56%' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-weight='900' font-size='78' fill='%23F0E7D5' letter-spacing='-4'>sq</text></svg>";
+
+    async function sha256Hex(str) {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+        return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
 
     function getUserPfp(userObj) {
         if (!userObj) return '';
@@ -3096,31 +3101,13 @@
 
         const btn = document.getElementById('sendOtpBtn');
         btn.disabled = true;
-        btn.innerText = "checking availability...";
-
-        try {
-            const banDoc = await db.collection('banned_users').doc(email).get();
-            if (banDoc.exists) {
-                btn.disabled = false;
-                btn.innerText = "send otp code";
-                return showToast("this christ university email has been banned.", true);
-            }
-
-            const existingSnap = await db.collection('users').where('handle', '==', rawHandle).get();
-            if (!existingSnap.empty) {
-                btn.disabled = false;
-                btn.innerText = "send otp code";
-                return showToast(`@${rawHandle} is already taken! pick another handle.`, true);
-            }
-        } catch (err) {}
-
         btn.innerText = "sending code...";
 
         try {
             const response = await fetch(`${OTP_API_URL}/send-otp`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, name })
+                body: JSON.stringify({ email, name, purpose: "registration", handle: rawHandle })
             });
             const data = await response.json();
 
@@ -3128,7 +3115,7 @@
                 throw new Error(data.error || "failed to send OTP");
             }
 
-            pendingAuthData = { name, handle: rawHandle, campus, year, email };
+            pendingAuthData = { name, handle: rawHandle, campus, year, email, token: data.token || "" };
             document.getElementById('obStep1').style.display = 'none';
             document.getElementById('obStep2').style.display = 'block';
             showToast("otp code sent to your email!");
@@ -3155,27 +3142,30 @@
             const response = await fetch(`${OTP_API_URL}/verify-otp`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: pendingAuthData.email, otp: entered })
+                body: JSON.stringify({
+                    email: pendingAuthData.email,
+                    code: entered,
+                    token: pendingAuthData.token,
+                    purpose: "registration",
+                    handle: pendingAuthData.handle
+                })
             });
             const data = await response.json();
 
-            if (!response.ok) {
+            if (!response.ok || !data.customToken) {
                 throw new Error(data.error || "invalid or expired OTP");
             }
 
-            let firebaseUid = 'user_' + Date.now();
-            try {
-                const cred = await auth.createUserWithEmailAndPassword(pendingAuthData.email, password);
-                firebaseUid = cred.user.uid;
-            } catch (authErr) {
-                if (authErr.code === 'auth/email-already-in-use') {
-                    const signInCred = await auth.signInWithEmailAndPassword(pendingAuthData.email, password);
-                    firebaseUid = signInCred.user.uid;
-                }
-            }
+            const cred = await auth.signInWithCustomToken(data.customToken);
+            const firebaseUid = cred.user.uid;
+            const passwordHash = await sha256Hex(password);
 
             currentUser = {
-                ...pendingAuthData,
+                name: pendingAuthData.name,
+                handle: pendingAuthData.handle,
+                campus: pendingAuthData.campus,
+                year: pendingAuthData.year,
+                email: pendingAuthData.email,
                 uid: firebaseUid,
                 verified: true,
                 pfp: '',
@@ -3197,6 +3187,7 @@
                 campus: currentUser.campus,
                 year: currentUser.year,
                 email: currentUser.email,
+                passwordHash,
                 pfp: '',
                 gallery: [],
                 sparksActive: true,
@@ -3239,67 +3230,43 @@
         loginBtn.innerText = "logging in...";
 
         try {
-            const banDoc = await db.collection('banned_users').doc(email).get();
-            if (banDoc.exists) {
-                throw new Error("this christ university email has been banned.");
+            const response = await fetch(`${OTP_API_URL}/login`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email, password })
+            });
+            const data = await response.json();
+
+            if (!response.ok || !data.customToken) {
+                throw new Error(data.error || "invalid email or password.");
             }
 
-            let firebaseUid = 'user_' + Date.now();
-            try {
-                const userCredential = await auth.signInWithEmailAndPassword(email, password);
-                firebaseUid = userCredential.user.uid;
-            } catch (authError) {
-                throw new Error("invalid email or password.");
-            }
+            const userCredential = await auth.signInWithCustomToken(data.customToken);
+            const firebaseUid = userCredential.user.uid;
 
             const doc = await db.collection('users').doc(email).get();
-            if (doc.exists) {
-                const userData = doc.data();
-                const derivedHandle = userData.handle || email.split('@')[0].replace(/[^a-z0-9_]/g, '');
-                const galleryArr = Array.isArray(userData.gallery) ? userData.gallery : (userData.pfp ? [userData.pfp] : []);
-                currentUser = {
-                    uid: firebaseUid,
-                    name: userData.name,
-                    handle: derivedHandle,
-                    campus: userData.campus,
-                    year: userData.year || '1st year',
-                    email: userData.email,
-                    pfp: galleryArr[0] || userData.pfp || '',
-                    gallery: galleryArr,
-                    sparksActive: userData.sparksActive !== false,
-                    lookingFor: userData.lookingFor || 'friends / sidequests',
-                    zodiac: userData.zodiac || '',
-                    languages: Array.isArray(userData.languages) ? userData.languages : ['english'],
-                    datingGender: userData.datingGender || 'guy',
-                    datingPref: userData.datingPref || 'all',
-                    datingPrompt: userData.datingPrompt || '',
-                    verified: true
-                };
-                if (!userData.handle) {
-                    db.collection('users').doc(email).update({ handle: derivedHandle }).catch(() => {});
-                }
-            } else {
-                const fallbackName = email.split('@')[0].split('.')[0];
-                const fallbackHandle = email.split('@')[0].replace(/[^a-z0-9_]/g, '');
-                currentUser = {
-                    uid: firebaseUid,
-                    name: fallbackName,
-                    handle: fallbackHandle,
-                    campus: 'Central Campus',
-                    year: '1st year',
-                    email: email,
-                    pfp: '',
-                    gallery: [],
-                    sparksActive: true,
-                    lookingFor: 'friends / sidequests',
-                    zodiac: '',
-                    languages: ['english'],
-                    datingGender: 'guy',
-                    datingPref: 'all',
-                    datingPrompt: '',
-                    verified: true
-                };
-            }
+            const userData = doc.exists ? doc.data() : (data.user || {});
+            const derivedHandle = userData.handle || email.split('@')[0].replace(/[^a-z0-9_]/g, '');
+            const galleryArr = Array.isArray(userData.gallery) ? userData.gallery : (userData.pfp ? [userData.pfp] : []);
+
+            currentUser = {
+                uid: firebaseUid,
+                name: userData.name || email.split('@')[0],
+                handle: derivedHandle,
+                campus: userData.campus || 'Central Campus',
+                year: userData.year || '1st year',
+                email: email,
+                pfp: galleryArr[0] || userData.pfp || '',
+                gallery: galleryArr,
+                sparksActive: userData.sparksActive !== false,
+                lookingFor: userData.lookingFor || 'friends / sidequests',
+                zodiac: userData.zodiac || '',
+                languages: Array.isArray(userData.languages) ? userData.languages : ['english'],
+                datingGender: userData.datingGender || 'guy',
+                datingPref: userData.datingPref || 'all',
+                datingPrompt: userData.datingPrompt || '',
+                verified: true
+            };
 
             localStorage.setItem('sq_user', JSON.stringify(currentUser));
             document.getElementById('onboardingModal').style.display = 'none';
@@ -3332,7 +3299,7 @@
             const response = await fetch(`${OTP_API_URL}/send-otp`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email, name: "sidequest user" })
+                body: JSON.stringify({ email, name: "sidequest user", purpose: "reset" })
             });
             const data = await response.json();
 
@@ -3340,7 +3307,7 @@
                 throw new Error(data.error || "failed to send reset code");
             }
 
-            pendingResetData = { email };
+            pendingResetData = { email, token: data.token || "" };
             document.getElementById('obStepForgotPassword').style.display = 'none';
             document.getElementById('obStepResetPassword').style.display = 'block';
             showToast("reset code sent to your email!");
@@ -3367,16 +3334,24 @@
             const response = await fetch(`${OTP_API_URL}/verify-otp`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: pendingResetData.email, otp: entered })
+                body: JSON.stringify({
+                    email: pendingResetData.email,
+                    code: entered,
+                    token: pendingResetData.token,
+                    purpose: "reset"
+                })
             });
             const data = await response.json();
 
-            if (!response.ok) {
+            if (!response.ok || !data.customToken) {
                 throw new Error(data.error || "invalid or expired OTP");
             }
 
-            await auth.sendPasswordResetEmail(pendingResetData.email);
-            showToast("otp verified! check your email to finish password reset, then log in.");
+            await auth.signInWithCustomToken(data.customToken);
+            const passwordHash = await sha256Hex(newPassword);
+            await db.collection('users').doc(pendingResetData.email).set({ passwordHash }, { merge: true });
+
+            showToast("password updated! log in with your new password.");
             showLoginSection();
         } catch (e) {
             showToast(e.message, true);
@@ -3403,7 +3378,7 @@
     }
 
     function requireVerifiedUser() {
-        if (currentUser && currentUser.verified) return true;
+        if (currentUser && currentUser.verified && auth.currentUser) return true;
         document.getElementById('onboardingModal').style.display = 'flex';
         syncModalBodyLock();
         showLoginSection();
@@ -3622,7 +3597,7 @@
         if (!ok) return;
 
         try {
-            await db.collection('banned_users').doc(emailToBan).set({
+            await db.collection('bannedUsers').doc(emailToBan).set({
                 email: emailToBan,
                 bannedBy: currentUser.email,
                 bannedAt: firebase.firestore.FieldValue.serverTimestamp()
@@ -3830,17 +3805,24 @@
             `).join('');
         }
 
-        if (currentUser && currentUser.verified) {
-            db.collection('banned_users').doc(currentUser.email).get().then(doc => {
-                if (doc.exists) {
-                    logoutCurrentUser();
-                    showToast("your account has been banned.", true);
-                }
-            }).catch(() => {});
-            loadAllPublicUsers();
-            listenToUserDmThreads();
-            listenToSparksMatches();
-        }
+        auth.onAuthStateChanged((fbUser) => {
+            if (fbUser && currentUser && currentUser.verified) {
+                db.collection('bannedUsers').doc(currentUser.email).get().then(doc => {
+                    if (doc.exists) {
+                        logoutCurrentUser();
+                        showToast("your account has been banned.", true);
+                    }
+                }).catch(() => {});
+                loadAllPublicUsers();
+                listenToUserDmThreads();
+                listenToSparksMatches();
+            } else if (!fbUser && currentUser && currentUser.verified) {
+                currentUser = null;
+                localStorage.removeItem('sq_user');
+                updateHeaderAuth();
+                renderQuests();
+            }
+        });
 
         db.collection('quests').onSnapshot((snapshot) => {
             quests = [];
@@ -3873,6 +3855,8 @@
             if (currentActiveView === 'chat' && currentNavChatTab === 'quests') {
                 renderNavChatList();
             }
+        }, (err) => {
+            console.warn('Quests listener:', err);
         });
     }
 
@@ -4096,7 +4080,6 @@
                     currentDx = dx;
                     const boxWidth = photoBox.offsetWidth || 320;
                     let effectiveDx = dx;
-                    // Rubber-band resistance at first & last photo edges
                     if ((currentSparkPhotoIdx === 0 && dx > 0) || (currentSparkPhotoIdx === totalPhotos - 1 && dx < 0)) {
                         effectiveDx = dx * 0.28;
                     }
@@ -4130,7 +4113,6 @@
             });
 
             photoBox.addEventListener('click', (e) => {
-                // Prevent double firing on touch devices
                 if (e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
                 handleSparkMultiTap(totalPhotos, true);
             });
@@ -4241,7 +4223,7 @@
 
     // ================= SEPARATE SPARKS MATCHES DRAWER =================
     function listenToSparksMatches() {
-        if (!currentUser || !currentUser.email) return;
+        if (!currentUser || !currentUser.email || !auth.currentUser) return;
         if (unsubSparksMatchesListener) unsubSparksMatchesListener();
 
         unsubSparksMatchesListener = db.collection('sparks_matches')
@@ -4258,6 +4240,8 @@
                 if (document.getElementById('datingChatsOverlay').style.display === 'flex') {
                     renderDatingMatchList();
                 }
+            }, (err) => {
+                console.warn('Sparks matches listener:', err);
             });
     }
 
@@ -4537,7 +4521,7 @@
         const feed = document.getElementById('questFeed');
         feed.innerHTML = '';
 
-        const isVerified = currentUser && currentUser.verified;
+        const isVerified = currentUser && currentUser.verified && auth.currentUser;
         const isAdmin = isCurrentUserAdmin();
 
         const today = new Date();
@@ -4810,7 +4794,7 @@
     }
 
     function listenToUserDmThreads() {
-        if (!currentUser || !currentUser.email) return;
+        if (!currentUser || !currentUser.email || !auth.currentUser) return;
         if (unsubDmThreadsListener) unsubDmThreadsListener();
 
         unsubDmThreadsListener = db.collection('dm_threads')
@@ -4837,6 +4821,8 @@
                 if (currentActiveView === 'chat' && currentNavChatTab === 'dms') {
                     renderNavChatList();
                 }
+            }, (err) => {
+                console.warn('DM threads listener:', err);
             });
     }
 
@@ -5158,6 +5144,8 @@
                 });
 
                 box.scrollTop = box.scrollHeight;
+            }, (err) => {
+                console.warn('Chat messages listener:', err);
             });
     }
 
