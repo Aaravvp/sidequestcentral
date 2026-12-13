@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.gstatic.com https://unpkg.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' data: blob: https://unpkg.com https://*.tile.openstreetmap.org https://server.arcgisonline.com https://www.google.com/images/cleardot.gif; font-src 'self' data:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://*.gstatic.com https://nominatim.openstreetmap.org; frame-src https://*.firebaseapp.com; worker-src 'self'; manifest-src 'self'; media-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -37,7 +39,19 @@
             --red: #ff4d4d;
             --cream-light: #f7f2e7;
             --cream-dark: #dfd4be;
-            --radius-subtle: 6px;
+            --radius-subtle: 14px;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 18px;
+            --hairline: color-mix(in srgb, var(--text-color) 14%, transparent);
+            --hairline-strong: color-mix(in srgb, var(--text-color) 26%, transparent);
+            --hairline-accent: color-mix(in srgb, var(--accent-color) 38%, transparent);
+            --elev-1: 0 1px 2px rgba(0,0,0,0.12), 0 4px 12px rgba(0,0,0,0.14);
+            --elev-2: 0 2px 4px rgba(0,0,0,0.12), 0 10px 28px rgba(0,0,0,0.2);
+            --elev-3: 0 4px 8px rgba(0,0,0,0.14), 0 18px 48px rgba(0,0,0,0.3);
+            --glass-bg: color-mix(in srgb, var(--card-bg) 66%, transparent);
+            --glass-border: color-mix(in srgb, var(--text-color) 16%, transparent);
+            --glass-rim: inset 0 1px 0 rgba(255,255,255,0.55), inset 0 0 0 1px rgba(255,255,255,0.12);
         }
 
         /* Preset Themes */
@@ -152,14 +166,14 @@
         .btn-cam-brutalist {
             background: var(--card-bg);
             color: var(--text-color);
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             padding: 9px 12px;
             border-radius: var(--radius-subtle);
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 3px 3px 0px var(--black);
+            box-shadow: var(--elev-1);
             transition: transform 0.15s ease, background-color 0.3s ease, color 0.3s ease;
         }
 
@@ -174,7 +188,7 @@
 
         .btn-cam-brutalist:active {
             transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0px var(--black);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
         }
 
         .app-container {
@@ -225,7 +239,7 @@
             font-weight: 900;
             border-radius: var(--radius-subtle);
             cursor: pointer;
-            box-shadow: 3px 3px 0px var(--black);
+            box-shadow: var(--elev-1);
             transition: transform 0.15s ease;
             display: inline-flex;
             align-items: center;
@@ -251,7 +265,7 @@
             padding: 8px 11px;
             border-radius: var(--radius-subtle);
             cursor: pointer;
-            box-shadow: 3px 3px 0px var(--black);
+            box-shadow: var(--elev-1);
             transition: transform 0.15s ease;
             display: inline-flex;
             align-items: center;
@@ -280,19 +294,19 @@
             width: 100%;
             text-align: center;
             border-radius: var(--radius-subtle);
-            box-shadow: 4px 4px 0px var(--black);
+            box-shadow: var(--elev-1);
             transition: all 0.15s ease;
         }
 
         .btn-main:hover {
             opacity: 0.95;
             transform: translateY(-2px);
-            box-shadow: 5px 5px 0px var(--black);
+            box-shadow: var(--elev-2);
         }
 
         .btn-main:active {
             transform: translate(2px, 2px);
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
         }
 
         .filter-section-title {
@@ -312,7 +326,7 @@
 
         .chip {
             background: transparent;
-            border: 2px solid var(--accent-color);
+            border: 1px solid var(--hairline-accent);
             color: var(--accent-color);
             padding: 5px 12px;
             font-weight: 800;
@@ -338,9 +352,9 @@
             color: var(--text-color);
             padding: 20px;
             margin-bottom: 25px;
-            border: 2px solid var(--card-bg);
+            border: 1px solid var(--hairline);
             border-radius: var(--radius-subtle);
-            box-shadow: 6px 6px 0px var(--black);
+            box-shadow: var(--elev-2);
         }
 
         .quest-form h3 {
@@ -390,16 +404,16 @@
             background: var(--card-bg);
             color: var(--text-color);
             padding: 18px;
-            border: 2px solid var(--card-bg);
+            border: 1px solid var(--hairline);
             border-radius: var(--radius-subtle);
-            box-shadow: 5px 5px 0px var(--black);
+            box-shadow: var(--elev-2);
             cursor: pointer;
             transition: transform 0.15s ease, box-shadow 0.15s ease;
         }
 
         .card:hover {
             transform: translateY(-2px);
-            box-shadow: 7px 7px 0px var(--black);
+            box-shadow: var(--elev-3);
         }
 
         .card-header {
@@ -483,7 +497,7 @@
 
         .status-ping-banner {
             background: var(--cream-light);
-            border: 1.5px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             color: var(--text-color);
             padding: 6px 10px;
             border-radius: var(--radius-subtle);
@@ -561,7 +575,7 @@
             scrollbar-width: none;
             background: var(--card-bg);
             color: var(--text-color);
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             padding: 6px 8px;
             border-radius: 40px;
             display: flex;
@@ -603,7 +617,7 @@
         .nav-item.active {
             background: var(--bg-color);
             color: var(--accent-color);
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
         }
 
         /* Bottom-Right Circular Drop-Up Island in Dating Mode */
@@ -638,13 +652,13 @@
         .orb-sqc-btn {
             background: var(--card-bg);
             color: var(--text-color);
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             border-radius: 999px;
             padding: 10px 14px;
             font-weight: 900;
             font-size: 0.82rem;
             cursor: pointer;
-            box-shadow: 3px 3px 0px var(--black);
+            box-shadow: var(--elev-1);
             display: flex;
             align-items: center;
             gap: 6px;
@@ -653,7 +667,7 @@
 
         .orb-sqc-btn:active {
             transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0px var(--black);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
         }
 
         .dating-orb-circle {
@@ -662,7 +676,7 @@
             border-radius: 50%;
             background: var(--card-bg);
             color: var(--text-color);
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             box-shadow: 0px 8px 20px rgba(0,0,0,0.45), 3px 3px 0px var(--black);
             font-weight: 900;
             cursor: pointer;
@@ -696,13 +710,13 @@
         .dating-chat-link {
             background: var(--card-bg);
             color: var(--text-color);
-            border: 2px solid var(--black);
+            border: 1px solid var(--hairline-strong);
             padding: 8px 14px;
             border-radius: 999px;
             font-size: 0.85rem;
             font-weight: 900;
             cursor: pointer;
-            box-shadow: 3px 3px 0px var(--black);
+            box-shadow: var(--elev-1);
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -710,7 +724,7 @@
 
         .dating-chat-link:active {
             transform: translate(1px, 1px);
-            box-shadow: 1px 1px 0px var(--black);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.2);
         }
 
         .dating-swipe-hint {
@@ -723,9 +737,9 @@
         .dating-profile-card {
             background: var(--card-bg);
             color: var(--text-color);
-            border: 2px solid var(--card-bg);
+            border: 1px solid var(--hairline);
             border-radius: var(--radius-subtle);
-            box-shadow: 6px 6px 0px var(--black);
+            box-shadow: var(--elev-2);
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -838,7 +852,7 @@
 
         .dating-card-prompt {
             background: var(--cream-light);
-            border: 1.5px solid var(--cream-dark);
+            border: 1px solid var(--cream-dark);
             padding: 10px 12px;
             border-radius: var(--radius-subtle);
             font-size: 0.9rem;
@@ -864,7 +878,7 @@
             letter-spacing: -0.5px;
             margin: 16px 0 10px 0;
             padding-bottom: 4px;
-            border-bottom: 2px solid var(--text-color);
+            border-bottom: 1px solid var(--hairline-strong);
             filter: blur(0.25px);
         }
 
@@ -878,7 +892,7 @@
         .gallery-slot-box {
             aspect-ratio: 3 / 4;
             background: var(--cream-light);
-            border: 2px dashed var(--text-color);
+            border: 1px dashed var(--hairline-strong);
             border-radius: var(--radius-subtle);
             position: relative;
             overflow: hidden;
@@ -927,7 +941,7 @@
         .lang-pill {
             background: var(--cream-light);
             color: var(--text-color);
-            border: 1.5px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             padding: 4px 9px;
             font-size: 0.75rem;
             font-weight: 800;
@@ -946,7 +960,7 @@
             justify-content: space-between;
             align-items: center;
             background: var(--cream-light);
-            border: 1.5px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             padding: 10px 12px;
             border-radius: var(--radius-subtle);
             margin-bottom: 12px;
@@ -973,7 +987,7 @@
             background: var(--card-bg);
             color: var(--text-color);
             border-radius: var(--radius-subtle);
-            box-shadow: 6px 6px 0px var(--black);
+            box-shadow: var(--elev-2);
             padding: 15px;
         }
 
@@ -984,9 +998,9 @@
             width: 100%;
             background: var(--card-bg);
             color: var(--text-color);
-            border: 3px solid var(--card-bg);
+            border: 1px solid var(--hairline);
             border-radius: var(--radius-subtle);
-            box-shadow: 5px 5px 0px var(--black);
+            box-shadow: var(--elev-2);
             padding: 15px;
             min-height: calc(100vh - 190px);
         }
@@ -995,7 +1009,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid var(--cream-dark);
+            border-bottom: 1px solid var(--cream-dark);
             padding-bottom: 8px;
             margin-bottom: 12px;
         }
@@ -1034,7 +1048,7 @@
 
         .chat-list-item {
             background: var(--cream-light);
-            border: 1.5px solid var(--cream-dark);
+            border: 1px solid var(--cream-dark);
             padding: 12px 14px;
             border-radius: var(--radius-subtle);
             cursor: pointer;
@@ -1051,7 +1065,7 @@
 
         .dm-request-card {
             background: var(--cream-light);
-            border: 2px dashed var(--text-color);
+            border: 1px dashed var(--hairline-strong);
             padding: 12px 14px;
             border-radius: var(--radius-subtle);
             display: flex;
@@ -1068,20 +1082,20 @@
             flex: 1;
             background: var(--bg-color);
             color: var(--accent-color);
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             padding: 7px 10px;
             font-size: 0.8rem;
             font-weight: 900;
             border-radius: var(--radius-subtle);
             cursor: pointer;
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
         }
 
         .btn-req-decline {
             flex: 1;
             background: transparent;
             color: var(--text-color);
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             padding: 7px 10px;
             font-size: 0.8rem;
             font-weight: 900;
@@ -1110,9 +1124,9 @@
             width: 100%;
             height: calc(100vh - 190px);
             min-height: 500px;
-            border: 3px solid var(--card-bg);
+            border: 1px solid var(--hairline);
             border-radius: var(--radius-subtle);
-            box-shadow: 6px 6px 0px var(--black);
+            box-shadow: var(--elev-2);
             overflow: hidden;
             margin-top: 10px;
             background: #dfe6e9;
@@ -1148,9 +1162,9 @@
             gap: 4px;
             padding: 4px;
             background: white;
-            border: 2px solid #111;
+            border: 1px solid rgba(0,0,0,0.14);
             border-radius: 8px;
-            box-shadow: 3px 3px 0 #111;
+            box-shadow: var(--elev-1);
         }
 
         .map-mode-btn {
@@ -1171,11 +1185,11 @@
         .map-status {
             background: white;
             color: #111;
-            border: 2px solid #111;
+            border: 1px solid rgba(0,0,0,0.14);
             border-radius: 8px;
             padding: 8px 12px;
             font-weight: 900;
-            box-shadow: 3px 3px 0 #111;
+            box-shadow: var(--elev-1);
         }
 
         .map-empty,
@@ -1189,9 +1203,9 @@
             padding: 16px;
             background: white;
             color: #111;
-            border: 2px solid #111;
+            border: 1px solid rgba(0,0,0,0.14);
             border-radius: 8px;
-            box-shadow: 5px 5px 0 #111;
+            box-shadow: var(--elev-2);
             text-align: center;
             font-weight: 900;
             display: none;
@@ -1242,14 +1256,14 @@
         .modal {
             background: var(--card-bg);
             color: var(--text-color);
-            border: 3px solid var(--bg-color);
+            border: 1px solid var(--hairline);
             border-radius: var(--radius-subtle);
             padding: 25px;
             width: 100%;
             max-width: 480px;
             max-height: 90vh;
             overflow-y: auto;
-            box-shadow: 8px 8px 0px var(--black);
+            box-shadow: var(--elev-3);
             position: relative;
         }
 
@@ -1259,7 +1273,7 @@
             right: 12px;
             background: var(--bg-color);
             color: var(--accent-color);
-            border: 2px solid var(--accent-color);
+            border: 1px solid var(--hairline-accent);
             font-weight: 900;
             width: 36px;
             height: 36px;
@@ -1269,7 +1283,7 @@
             justify-content: center;
             cursor: pointer;
             font-size: 1.1rem;
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
             z-index: 20;
         }
 
@@ -1314,7 +1328,7 @@
 
         .ping-box {
             background: var(--cream-light);
-            border: 2px solid var(--cream-dark);
+            border: 1px solid var(--cream-dark);
             border-radius: var(--radius-subtle);
             padding: 12px;
             margin-top: 10px;
@@ -1360,7 +1374,7 @@
             align-items: center;
             margin-bottom: 12px;
             padding-bottom: 10px;
-            border-bottom: 2px solid var(--accent-color);
+            border-bottom: 1px solid var(--hairline-accent);
             gap: 10px;
         }
 
@@ -1380,7 +1394,7 @@
             width: 38px;
             height: 38px;
             object-fit: cover;
-            border: 2px solid var(--accent-color);
+            border: 1px solid var(--hairline-accent);
             border-radius: var(--radius-subtle);
             background: var(--card-bg);
             color: var(--text-color);
@@ -1390,7 +1404,7 @@
             font-weight: 900;
             font-size: 1rem;
             flex-shrink: 0;
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
         }
 
         .chat-title {
@@ -1411,7 +1425,7 @@
             font-weight: 900;
             border-radius: var(--radius-subtle);
             cursor: pointer;
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
             flex-shrink: 0;
         }
 
@@ -1424,7 +1438,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            box-shadow: 4px 4px 0px var(--black);
+            box-shadow: var(--elev-1);
             margin-bottom: 12px;
         }
 
@@ -1445,7 +1459,7 @@
             width: 28px;
             height: 28px;
             object-fit: cover;
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             border-radius: var(--radius-subtle);
             background: var(--cream-light);
             color: var(--text-color);
@@ -1456,23 +1470,23 @@
             font-weight: 900;
             flex-shrink: 0;
             cursor: pointer;
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
         }
 
         .chat-msg {
             background: var(--cream-light);
-            border: 1.5px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             padding: 8px 12px;
             border-radius: var(--radius-subtle);
             font-size: 0.9rem;
             color: var(--text-color);
-            box-shadow: 2px 2px 0px var(--black);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.18), 0 2px 6px rgba(0,0,0,0.12);
         }
 
         .chat-msg-row.mine .chat-msg {
             background: var(--bg-color);
             color: var(--accent-color);
-            border: 2px solid var(--black);
+            border: 1px solid var(--hairline-strong);
         }
 
         .chat-msg img.chat-photo-attach {
@@ -1480,7 +1494,7 @@
             max-height: 240px;
             border-radius: var(--radius-subtle);
             margin-top: 6px;
-            border: 1.5px solid currentColor;
+            border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
             display: block;
         }
 
@@ -1500,7 +1514,7 @@
             display: none;
             background: var(--card-bg);
             color: var(--text-color);
-            border: 2px dashed var(--accent-color);
+            border: 1px dashed var(--hairline-accent);
             border-radius: var(--radius-subtle);
             padding: 12px;
             margin-bottom: 10px;
@@ -1519,7 +1533,7 @@
             flex: 1;
             padding: 12px;
             background: var(--card-bg);
-            border: 2px solid var(--accent-color);
+            border: 1px solid var(--hairline-accent);
             border-radius: var(--radius-subtle);
             color: var(--text-color);
             font-size: 0.95rem;
@@ -1534,7 +1548,7 @@
             font-weight: 900;
             border-radius: var(--radius-subtle);
             cursor: pointer;
-            box-shadow: 3px 3px 0px var(--black);
+            box-shadow: var(--elev-1);
         }
 
         /* Insta-Style Live Camera Overlay in Chat */
@@ -1560,7 +1574,7 @@
             position: relative;
             flex: 1;
             margin: 14px 0;
-            border: 3px solid var(--card-bg);
+            border: 1px solid var(--hairline);
             border-radius: var(--radius-subtle);
             overflow: hidden;
             background: #111;
@@ -1606,7 +1620,7 @@
         }
 
         .theme-card {
-            border: 2px solid var(--text-color);
+            border: 1px solid var(--hairline-strong);
             border-radius: var(--radius-subtle);
             padding: 10px;
             cursor: pointer;
@@ -1652,10 +1666,180 @@
 
         .admin-panel {
             background: var(--cream-light);
-            border: 2px solid var(--red);
+            border: 1px solid var(--red);
             padding: 10px;
             border-radius: var(--radius-subtle);
             margin-top: 15px;
+        }
+
+        /* ===================== refinement layer: soft radii, glass, motion ===================== */
+        .card, .quest-form, .modal, .dating-profile-card, .chat-view-wrapper,
+        .map-view-wrapper, .dating-chats-inner, .chat-body { border-radius: var(--radius-lg); }
+
+        .map-mode-toggle, .map-status, .map-empty, .map-error { border-radius: 12px; }
+        .map-mode-btn { border-radius: 9px; }
+        .gallery-slot-box { border-radius: 12px; }
+        .header-pfp-mini { border-radius: 6px; }
+        .slot-remove-btn { border-radius: 6px; }
+        .chat-header-pfp { border-radius: 12px; }
+        .chat-msg { border-radius: 16px 16px 16px 6px; }
+        .chat-msg-row.mine .chat-msg { border-radius: 16px 16px 6px 16px; }
+        .photo-bar-seg { border-radius: 999px; }
+
+        .card:hover { box-shadow: var(--elev-3); }
+        .btn-main:hover { box-shadow: var(--elev-2); }
+
+        .input-group input:focus, .input-group select:focus, .input-group textarea:focus,
+        .chat-footer input:focus {
+            border-color: var(--hairline-strong);
+            box-shadow: 0 0 0 3px color-mix(in srgb, var(--text-color) 12%, transparent);
+        }
+
+        .modal-overlay { background: rgba(0, 0, 0, 0.6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+
+        /* Frosted dock */
+        .dynamic-island-nav {
+            bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+            backdrop-filter: blur(20px) saturate(170%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-rim), 0 12px 32px rgba(0,0,0,0.28), 0 2px 6px rgba(0,0,0,0.14);
+            transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.24s ease, background-color 0.3s ease, border-color 0.3s ease;
+        }
+        .dynamic-island-nav.island-hidden { transform: translate(-50%, 150%); opacity: 0; pointer-events: none; }
+        .nav-item.active {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.28), inset 0 1px 0 rgba(255,255,255,0.18);
+        }
+
+        /* Bottom-left sparks orb */
+        .dating-orb-wrapper {
+            right: auto;
+            left: calc(20px + env(safe-area-inset-left, 0px));
+            bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+            align-items: flex-start;
+        }
+        .dating-dropup-menu { align-items: flex-start; transform-origin: bottom left; }
+        .orb-sqc-btn, .dating-orb-circle {
+            background: var(--glass-bg);
+            -webkit-backdrop-filter: blur(20px) saturate(170%);
+            backdrop-filter: blur(20px) saturate(170%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-rim), 0 10px 26px rgba(0,0,0,0.28), 0 2px 6px rgba(0,0,0,0.14);
+        }
+        [data-theme="fogra-black"], [data-theme="brat"] {
+            --glass-rim: inset 0 1px 0 rgba(255,255,255,0.16), inset 0 0 0 1px rgba(255,255,255,0.05);
+        }
+
+        /* Sparks fluid photo carousel */
+        .dating-photo-box { touch-action: pan-y; cursor: grab; }
+        .photo-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            will-change: transform;
+            transform: translate3d(0, 0, 0);
+            transition: transform 0.46s cubic-bezier(0.2, 1.15, 0.3, 1);
+        }
+        .photo-track.dragging { transition: none; }
+        .dating-photo-box:active { cursor: grabbing; }
+        .photo-slide { flex: 0 0 100%; width: 100%; height: 100%; }
+        .photo-slide img { -webkit-user-drag: none; user-select: none; }
+        .photo-bar-seg { transition: background 0.25s ease; }
+
+        /* Toasts */
+        #toastHost {
+            position: fixed;
+            top: calc(env(safe-area-inset-top, 0px) + 14px);
+            left: 0; right: 0;
+            z-index: 20000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            padding: 0 14px;
+            pointer-events: none;
+        }
+        .toast-pill {
+            pointer-events: auto;
+            max-width: min(92vw, 420px);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 16px;
+            border-radius: 22px;
+            font-size: 0.85rem;
+            font-weight: 800;
+            line-height: 1.3;
+            white-space: pre-line;
+            color: var(--text-color);
+            background: color-mix(in srgb, var(--card-bg) 90%, transparent);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            backdrop-filter: blur(18px) saturate(160%);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-rim), var(--elev-2);
+            animation: toastIn 0.34s cubic-bezier(0.2, 1.15, 0.3, 1) both;
+            cursor: pointer;
+        }
+        .toast-pill.out { animation: toastOut 0.22s ease forwards; }
+        .toast-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; background: var(--bg-color); }
+        .toast-pill.error .toast-dot { background: var(--red); }
+        .toast-pill.success .toast-dot { background: #8ACE00; box-shadow: 0 0 0 1px rgba(0,0,0,0.25); }
+        .toast-title { display: block; font-weight: 900; margin-bottom: 1px; }
+        @keyframes toastIn { from { opacity: 0; transform: translateY(-14px) scale(0.94); } to { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes toastOut { to { opacity: 0; transform: translateY(-10px) scale(0.96); } }
+
+        /* Confirmation bottom sheet */
+        .sheet-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 20001;
+            align-items: flex-end;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.45);
+            -webkit-backdrop-filter: blur(4px);
+            backdrop-filter: blur(4px);
+        }
+        .sheet-overlay.open { display: flex; animation: sheetFade 0.2s ease both; }
+        .sheet-overlay.closing { animation: sheetFadeOut 0.18s ease forwards; }
+        .sheet-overlay.open .sheet { animation: sheetUp 0.4s cubic-bezier(0.2, 1.08, 0.3, 1) both; }
+        .sheet-overlay.closing .sheet { animation: sheetDown 0.18s ease forwards; }
+        .sheet {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 10px calc(10px + env(safe-area-inset-bottom, 0px));
+            padding: 14px 18px 16px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 1px solid var(--hairline);
+            border-radius: 24px;
+            box-shadow: var(--elev-3);
+        }
+        .sheet-grabber { width: 38px; height: 4px; border-radius: 999px; background: var(--hairline-strong); margin: 0 auto 14px; }
+        .sheet-title { font-size: 1.35rem; font-weight: 900; line-height: 1.1; margin-bottom: 6px; filter: blur(0.2px); }
+        .sheet-msg { font-size: 0.9rem; font-weight: 700; opacity: 0.85; margin-bottom: 16px; word-break: break-word; }
+        .sheet-actions { display: flex; flex-direction: column; gap: 8px; }
+        .sheet-btn {
+            border: none;
+            padding: 14px;
+            font-size: 1rem;
+            font-weight: 900;
+            border-radius: 16px;
+            cursor: pointer;
+            background: var(--bg-color);
+            color: var(--accent-color);
+            box-shadow: var(--elev-1);
+        }
+        .sheet-btn.danger { background: var(--red); color: #fff; }
+        .sheet-btn.ghost { background: transparent; color: var(--text-color); border: 1px solid var(--hairline-strong); box-shadow: none; }
+        @keyframes sheetFade { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes sheetFadeOut { to { opacity: 0; } }
+        @keyframes sheetUp { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes sheetDown { to { transform: translateY(40px); opacity: 0; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .photo-track, .toast-pill, .sheet-overlay.open .sheet { transition-duration: 0.01s !important; animation-duration: 0.01s !important; }
         }
     </style>
 </head>
@@ -1967,7 +2151,7 @@
         <div style="font-size: 0.72rem; font-weight: 800; opacity: 0.8; margin-bottom: 8px;">
             slot 1 is your main pfp across the app & sparks. tap any slot to upload from gallery.
         </div>
-        <input type="file" id="gallerySlotFileInput" accept="image/*" style="display: none;" onchange="handleGallerySlotUpload(event)">
+        <input type="file" id="gallerySlotFileInput" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="handleGallerySlotUpload(event)">
         <div class="gallery-slots-grid" id="gallerySlotsGrid"></div>
 
         <div class="curation-section-header">shi that actually matters</div>
@@ -2119,7 +2303,7 @@
 
         <div id="settingsAccountActions" style="margin-top: 18px; display: none; flex-direction: column; gap: 8px;">
             <button type="button" class="btn-main" style="background: var(--bg-color); color: var(--accent-color); padding: 12px; font-size: 0.9rem;" onclick="closeSettingsModal(); openProfileCurationModal();">edit profile, pfp & username</button>
-            <button type="button" class="btn-main" style="background: transparent; color: var(--text-color); border: 2px solid var(--text-color); padding: 10px; font-size: 0.85rem;" onclick="logoutCurrentUser()">log out</button>
+            <button type="button" class="btn-main" style="background: transparent; color: var(--text-color); border: 1px solid var(--hairline-strong); padding: 10px; font-size: 0.85rem;" onclick="logoutCurrentUser()">log out</button>
         </div>
 
         <div id="adminPanelSection" class="admin-panel" style="display: none;">
@@ -2285,7 +2469,7 @@
         <div class="modal-section">
             <div class="modal-label">location</div>
             <div class="modal-val" id="mLoc"></div>
-            <a href="#" target="_blank" class="maps-link" id="mMapsBtn">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="maps-link" id="mMapsBtn">
                 <svg class="sq-icon" viewBox="0 0 24 24"><path d="M12 21s-6-5.5-6-10a6 6 0 1 1 12 0c0 4.5-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></svg>
                 open in google maps
             </a>
@@ -2311,7 +2495,7 @@
         </div>
 
         <button class="btn-main" id="mJoinBtn" style="background: var(--bg-color); color: var(--accent-color); margin-top: 10px;">i'm down</button>
-        <button class="btn-main" id="mOpenChatBtn" style="background: var(--card-bg); color: var(--text-color); border: 2px solid var(--bg-color); margin-top: 8px; display: none;" onclick="openChatPage()">open group chat room</button>
+        <button class="btn-main" id="mOpenChatBtn" style="background: var(--card-bg); color: var(--text-color); border: 1px solid var(--hairline); margin-top: 8px; display: none;" onclick="openChatPage()">open group chat room</button>
         <button class="btn-main" id="mDeleteBtn" style="background: var(--red); color: #ffffff; margin-top: 8px; display: none;">delete quest</button>
         <button class="btn-main" id="mBanHostBtn" style="background: #000; color: #ffffff; margin-top: 8px; display: none;">ban host email</button>
     </div>
@@ -2336,7 +2520,7 @@
     <div class="chat-request-lock-banner" id="chatRequestLockBanner"></div>
 
     <div class="chat-footer" id="chatFooterBar">
-        <input type="file" id="chatPhotoFileInput" accept="image/*" style="display: none;" onchange="handleChatPhotoUpload(event)">
+        <input type="file" id="chatPhotoFileInput" accept="image/jpeg,image/png,image/webp" style="display: none;" onchange="handleChatPhotoUpload(event)">
         <button type="button" class="btn-cam-brutalist" onclick="openChatCamera()" aria-label="open camera" title="open camera">
             <svg viewBox="0 0 24 24">
                 <rect x="2" y="6" width="20" height="14"/>
@@ -2363,6 +2547,20 @@
         <button type="button" class="btn-back" onclick="openGalleryFromCamera()">gallery</button>
         <button type="button" class="cam-shutter-btn" onclick="captureChatCameraPhoto()" aria-label="take photo"></button>
         <div style="width: 72px;"></div>
+    </div>
+</div>
+
+<!-- Toast host & confirmation bottom sheet (replace native alert / confirm) -->
+<div id="toastHost" role="status" aria-live="polite"></div>
+<div class="sheet-overlay" id="confirmSheetOverlay" onclick="if(event.target===this) closeConfirmSheet(false)">
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="confirmSheetTitle">
+        <div class="sheet-grabber"></div>
+        <div class="sheet-title" id="confirmSheetTitle"></div>
+        <div class="sheet-msg" id="confirmSheetMsg"></div>
+        <div class="sheet-actions">
+            <button type="button" class="sheet-btn" id="confirmSheetOk">confirm</button>
+            <button type="button" class="sheet-btn ghost" id="confirmSheetCancel">cancel</button>
+        </div>
     </div>
 </div>
 
@@ -2438,6 +2636,96 @@
         pisces: `<svg class="zodiac-badge-svg" viewBox="0 0 24 24" aria-label="pisces"><path d="M6 4c4 4 4 12 0 16"/><path d="M18 4c-4 4-4 12 0 16"/><line x1="4" y1="12" x2="20" y2="12"/></svg>`
     };
 
+    // ==================== SAFETY + FEEDBACK HELPERS ====================
+    const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+    const MAX_UPLOAD_BYTES = 15 * 1024 * 1024;
+    const SAFE_IMG_RE = /^data:image\/(?:jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/;
+
+    // Only renders base64 jpeg/png/webp data URLs; anything else becomes '' (no image).
+    function safeImgSrc(src) {
+        return (typeof src === 'string' && src.length < 1500000 && SAFE_IMG_RE.test(src)) ? src : '';
+    }
+
+    // Safe way to pass a string into an inline handler: onclick="fn(${jsArg(value)})"
+    function jsArg(value) {
+        return String(JSON.stringify(String(value ?? '')))
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    }
+
+    function showToast(message, type, title) {
+        const host = document.getElementById('toastHost');
+        const text = String(message ?? '');
+        if (!host || !text) return;
+        if (!type) {
+            if (/fail|error|invalid|expired|banned|taken|already|cannot|can't|only admins|no account|must be|please|not allowed|couldn/i.test(text)) type = 'error';
+            else if (/success|saved|updated|deleted|sent|welcome|unlocked|mutual|logged in/i.test(text)) type = 'success';
+            else type = 'info';
+        }
+        while (host.children.length >= 3) host.removeChild(host.firstChild);
+
+        const pill = document.createElement('div');
+        pill.className = `toast-pill ${type}`;
+        const dot = document.createElement('span');
+        dot.className = 'toast-dot';
+        const body = document.createElement('div');
+        if (title) {
+            const t = document.createElement('span');
+            t.className = 'toast-title';
+            t.textContent = title;
+            body.appendChild(t);
+        }
+        body.appendChild(document.createTextNode(text));
+        pill.appendChild(dot);
+        pill.appendChild(body);
+        host.appendChild(pill);
+
+        let gone = false;
+        const dismiss = () => {
+            if (gone) return;
+            gone = true;
+            pill.classList.add('out');
+            setTimeout(() => pill.remove(), 230);
+        };
+        pill.addEventListener('click', dismiss);
+        setTimeout(dismiss, Math.min(7000, (type === 'error' ? 3800 : 2800) + text.length * 28));
+    }
+
+    let confirmResolver = null;
+    function confirmSheet(opts) {
+        const o = typeof opts === 'string' ? { message: opts } : (opts || {});
+        const overlay = document.getElementById('confirmSheetOverlay');
+        return new Promise(resolve => {
+            if (confirmResolver) confirmResolver(false);
+            confirmResolver = resolve;
+            document.getElementById('confirmSheetTitle').textContent = o.title || 'are you sure?';
+            document.getElementById('confirmSheetMsg').textContent = o.message || '';
+            document.getElementById('confirmSheetMsg').style.display = o.message ? 'block' : 'none';
+            const ok = document.getElementById('confirmSheetOk');
+            ok.textContent = o.confirmText || 'confirm';
+            ok.classList.toggle('danger', o.danger !== false);
+            ok.onclick = () => closeConfirmSheet(true);
+            document.getElementById('confirmSheetCancel').onclick = () => closeConfirmSheet(false);
+            overlay.classList.remove('closing');
+            overlay.classList.add('open');
+            setTimeout(() => document.getElementById('confirmSheetCancel').focus(), 60);
+        });
+    }
+
+    function closeConfirmSheet(result) {
+        const overlay = document.getElementById('confirmSheetOverlay');
+        if (!overlay.classList.contains('open')) return;
+        overlay.classList.add('closing');
+        setTimeout(() => overlay.classList.remove('open', 'closing'), 180);
+        const resolve = confirmResolver;
+        confirmResolver = null;
+        if (resolve) resolve(Boolean(result));
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeConfirmSheet(false);
+    });
+
     let myUserId = localStorage.getItem('sq_user_id');
     if (!myUserId) {
         myUserId = 'user_' + Math.random().toString(36).substr(2, 9);
@@ -2499,7 +2787,7 @@
 
     messaging.onMessage((payload) => {
         if (payload.notification) {
-            alert(`${payload.notification.title}\n${payload.notification.body}`);
+            showToast(payload.notification.body || '', 'info', payload.notification.title || '');
         }
     });
 
@@ -2540,6 +2828,7 @@
     let datingMatchesCache = [];
     let touchStartX = 0;
     let touchStartY = 0;
+    let touchStartedInCarousel = false;
 
     let cardTapCount = 0;
     let cardTapTimer = null;
@@ -2649,7 +2938,7 @@
     function checkUserBanned() {
         const email = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         if (bannedEmails.includes(email)) {
-            alert('Your account has been banned by an admin.');
+            showToast('Your account has been banned by an admin.');
             return true;
         }
         return false;
@@ -2682,7 +2971,7 @@
     }
 
     async function logoutCurrentUser() {
-        if (confirm(`logged in as ${localStorage.getItem('sq_user_email')}. do you want to log out?`)) {
+        if (await confirmSheet({ title: 'log out?', message: `logged in as ${localStorage.getItem('sq_user_email')}`, confirmText: 'log out' })) {
             closeSettingsModal();
             await clearLocalSession();
             updateHeaderAuthBtn();
@@ -2694,7 +2983,7 @@
         const btn = document.getElementById('headerAuthBtn');
         if (isOnboarded()) {
             const handle = localStorage.getItem('sq_user_handle') || 'user';
-            const pfp = localStorage.getItem('sq_user_pfp') || '';
+            const pfp = safeImgSrc(localStorage.getItem('sq_user_pfp'));
             const adminTag = isAdmin() ? ' [admin]' : '';
             btn.innerHTML = `${pfp ? `<img src="${pfp}" class="header-pfp-mini" alt="pfp">` : BRUTAL_ICONS.user} @${escapeHtml(handle)}${adminTag}`;
             btn.onclick = () => openProfileCurationModal();
@@ -2804,7 +3093,7 @@
         AVAILABLE_LANGUAGES.forEach(lang => {
             const isSelected = selectedLanguages.includes(lang);
             grid.innerHTML += `
-                <button type="button" class="lang-pill ${isSelected ? 'selected' : ''}" onclick="toggleLanguagePill('${lang}')">
+                <button type="button" class="lang-pill ${isSelected ? 'selected' : ''}" onclick="toggleLanguagePill(${jsArg(lang)})">
                     ${lang}
                 </button>
             `;
@@ -2824,7 +3113,7 @@
         const grid = document.getElementById('gallerySlotsGrid');
         grid.innerHTML = '';
         for (let i = 0; i < 5; i++) {
-            const imgData = curationPhotos[i];
+            const imgData = safeImgSrc(curationPhotos[i]);
             const label = i === 0 ? 'pfp *' : `pic ${i + 1}`;
             if (imgData) {
                 grid.innerHTML += `
@@ -2857,6 +3146,10 @@
     function handleGallerySlotUpload(event) {
         const file = event.target.files[0];
         if (!file) return;
+        if (!ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_UPLOAD_BYTES) {
+            event.target.value = '';
+            return showToast('only jpeg, png or webp photos under 15mb are allowed.', 'error');
+        }
 
         const reader = new FileReader();
         reader.onload = function(e) {
@@ -2902,6 +3195,7 @@
                 existingPhotos[3] || null,
                 existingPhotos[4] || null
             ];
+            curationPhotos = curationPhotos.map(p => safeImgSrc(p) || null);
 
             document.getElementById('sparksActiveToggle').checked = sData.activeOnSparks !== false;
             document.getElementById('curateYearSelect').value = sData.year || uData.year || '';
@@ -2918,7 +3212,7 @@
             document.getElementById('profileCurationModal').style.display = 'flex';
         } catch (err) {
             console.error('Error loading profile curation:', err);
-            alert('failed to load profile details.');
+            showToast('failed to load profile details.');
         }
     }
 
@@ -2931,10 +3225,10 @@
         const currentHandle = (localStorage.getItem('sq_user_handle') || '').toLowerCase();
 
         if (!isValidHandle(newHandle)) {
-            return alert('handle must be 3-15 characters (letters, numbers, underscores only).');
+            return showToast('handle must be 3-15 characters (letters, numbers, underscores only).');
         }
         if (newHandle === currentHandle) {
-            return alert('that is already your active handle!');
+            return showToast('that is already your active handle!');
         }
 
         const btn = document.getElementById('saveHandleBtn');
@@ -2958,9 +3252,9 @@
             const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
             await datingProfilesRef.doc(myEmail).set({ handle: newHandle }, { merge: true }).catch(() => {});
             updateHeaderAuthBtn();
-            alert(`username updated to @${newHandle}!`);
+            showToast(`username updated to @${newHandle}!`);
         } catch (err) {
-            alert(err.message);
+            showToast(err.message);
         } finally {
             btn.innerText = 'change';
             btn.disabled = false;
@@ -2978,7 +3272,7 @@
         const activeOnSparks = document.getElementById('sparksActiveToggle').checked;
 
         if (activeOnSparks && !mainPfp) {
-            return alert('please upload a pfp (slot 1) to appear on sparks!');
+            return showToast('please upload a pfp (slot 1) to appear on sparks!');
         }
 
         const year = document.getElementById('curateYearSelect').value;
@@ -2990,7 +3284,7 @@
         const promptText = cleanProfanity(document.getElementById('datingPromptInput').value.trim());
 
         if (activeOnSparks && !promptText) {
-            return alert('write a short bio paragraph so people know your vibe!');
+            return showToast('write a short bio paragraph so people know your vibe!');
         }
 
         const btn = document.getElementById('saveCurationBtn');
@@ -3038,9 +3332,9 @@
             if (document.getElementById('datingWrapper').style.display === 'flex') {
                 await loadDatingDeck();
             }
-            alert('profile & sparks card saved!');
+            showToast('profile & sparks card saved!');
         } catch (err) {
-            alert(`failed to save profile: ${err.message}`);
+            showToast(`failed to save profile: ${err.message}`);
         } finally {
             btn.innerText = 'save profile & card';
             btn.disabled = false;
@@ -3083,7 +3377,7 @@
                 const doc = await usersRef.doc(email).get();
                 if (doc.exists) {
                     const d = doc.data();
-                    window.userPfpCache[email] = d.pfp || '';
+                    window.userPfpCache[email] = safeImgSrc(d.pfp);
                     window.userMetaCache[email] = {
                         name: d.name || email.split('@')[0],
                         handle: d.handle || email.split('@')[0],
@@ -3104,7 +3398,7 @@
         const avatarWrap = document.getElementById('chatHeaderAvatarWrap');
         const cleanEmail = (email || '').toLowerCase();
         const safeName = escapeHtml(displayName || 'chat');
-        const pfp = cleanEmail ? window.userPfpCache[cleanEmail] : '';
+        const pfp = cleanEmail ? safeImgSrc(window.userPfpCache[cleanEmail]) : '';
 
         if (cleanEmail) {
             avatarWrap.innerHTML = pfp
@@ -3131,17 +3425,17 @@
         const isMine = (senderEmail && senderEmail === myEmail) || (data.senderId && data.senderId === myUserId);
         const rawName = data.senderName || (senderEmail ? senderEmail.split('@')[0] : 'student');
         const displayHandle = data.senderHandle ? `@${escapeHtml(data.senderHandle)}` : escapeHtml(rawName);
-        const pfp = senderEmail ? window.userPfpCache[senderEmail] : '';
-        const safeFallback = escapeHtml(rawName).replace(/'/g, "\\'");
+        const pfp = senderEmail ? safeImgSrc(window.userPfpCache[senderEmail]) : '';
+        const openArgs = `${jsArg(senderEmail)}, ${jsArg(rawName)}`;
 
         const sideAvatarHtml = (!isMine && senderEmail)
             ? (pfp
-                ? `<img src="${pfp}" alt="" class="chat-side-pfp" onclick="openUserSparksCard('${senderEmail}', '${safeFallback}')">`
-                : `<div class="chat-side-pfp" onclick="openUserSparksCard('${senderEmail}', '${safeFallback}')">${escapeHtml(rawName).charAt(0).toLowerCase()}</div>`)
+                ? `<img src="${pfp}" alt="" class="chat-side-pfp" onclick="openUserSparksCard(${openArgs})">`
+                : `<div class="chat-side-pfp" onclick="openUserSparksCard(${openArgs})">${escapeHtml(rawName).charAt(0).toLowerCase()}</div>`)
             : '';
 
         const headerClickAttr = senderEmail
-            ? `onclick="openUserSparksCard('${senderEmail}', '${safeFallback}')" style="cursor:pointer; text-decoration:underline; text-underline-offset:2px;"`
+            ? `onclick="openUserSparksCard(${openArgs})" style="cursor:pointer; text-decoration:underline; text-underline-offset:2px;"`
             : '';
 
         return `
@@ -3149,7 +3443,7 @@
                 ${sideAvatarHtml}
                 <div class="chat-msg">
                     <div class="chat-sender" ${headerClickAttr}>${displayHandle}</div>
-                    ${data.photoData ? `<img src="${data.photoData}" class="chat-photo-attach" alt="photo">` : ''}
+                    ${safeImgSrc(data.photoData) ? `<img src="${safeImgSrc(data.photoData)}" class="chat-photo-attach" alt="photo">` : ''}
                     ${data.text ? `<div style="white-space: pre-wrap;">${escapeHtml(data.text)}</div>` : ''}
                 </div>
             </div>
@@ -3175,9 +3469,9 @@
             const p = sparksDoc.exists ? sparksDoc.data() : {};
             const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
 
-            previewPhotos = Array.isArray(p.photos) && p.photos.length
+            previewPhotos = (Array.isArray(p.photos) && p.photos.length
                 ? p.photos
-                : (p.photoData ? [p.photoData] : (uData.pfp ? [uData.pfp] : []));
+                : (p.photoData ? [p.photoData] : (uData.pfp ? [uData.pfp] : []))).map(safeImgSrc).filter(Boolean);
             previewPhotoIdx = 0;
 
             if (previewPhotos[0]) window.userPfpCache[email] = previewPhotos[0];
@@ -3193,18 +3487,18 @@
             ].filter(Boolean);
 
             const dmBtnHtml = (email !== myEmail)
-                ? `<button type="button" class="btn-main" style="background:var(--bg-color); color:var(--accent-color); padding:11px; font-size:0.9rem; margin-top:12px;" onclick="closeSparksPreview(); startOrOpenDM('${escapeHtml(email)}', '${escapeHtml(displayName)}', '${escapeHtml(handle)}')">send dm / request</button>`
+                ? `<button type="button" class="btn-main" style="background:var(--bg-color); color:var(--accent-color); padding:11px; font-size:0.9rem; margin-top:12px;" onclick="closeSparksPreview(); startOrOpenDM(${jsArg(email)}, ${jsArg(displayName)}, ${jsArg(handle)})">send dm / request</button>`
                 : '';
 
             content.innerHTML = `
                 ${previewPhotos.length ? `
-                    <div onclick="cycleSparksPreviewPhoto()" style="position:relative; width:100%; aspect-ratio:4/5; border:2px solid currentColor; overflow:hidden; cursor:pointer; margin-bottom:12px;">
+                    <div onclick="cycleSparksPreviewPhoto()" style="position:relative; width:100%; aspect-ratio:4/5; border:1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius:16px; overflow:hidden; cursor:pointer; margin-bottom:12px;">
                         ${previewPhotos.length > 1 ? `
                             <div style="position:absolute; top:8px; left:8px; right:8px; display:flex; gap:4px; z-index:2;">
                                 ${previewPhotos.map((_, i) => `<div id="sparksPrevBar_${i}" style="flex:1; height:3px; background:${i === 0 ? '#F0E7D5' : 'rgba(240,231,213,0.35)'};"></div>`).join('')}
                             </div>
                         ` : ''}
-                        <img id="sparksPreviewImg" src="${previewPhotos[0]}" style="width:100%; height:100%; object-fit:cover; display:block;">
+                        <img id="sparksPreviewImg" src="${previewPhotos[0]}" alt="" style="width:100%; height:100%; object-fit:cover; display:block;">
                     </div>
                 ` : ''}
 
@@ -3215,11 +3509,11 @@
                 <div style="font-size:12px; opacity:0.75; margin-bottom:10px;">@${escapeHtml(handle)}</div>
 
                 <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
-                    ${tags.map(t => `<span style="background:var(--bg-color); color:var(--accent-color); padding:4px 8px; font-size:11px; font-weight:800; border-radius:4px;">${escapeHtml(String(t).toLowerCase())}</span>`).join('')}
+                    ${tags.map(t => `<span style="background:var(--bg-color); color:var(--accent-color); padding:4px 8px; font-size:11px; font-weight:800; border-radius:999px;">${escapeHtml(String(t).toLowerCase())}</span>`).join('')}
                 </div>
 
                 ${p.prompt ? `
-                    <div style="border:2px solid currentColor; padding:10px; font-weight:800; font-size:13px; line-height:1.35; border-radius:4px;">
+                    <div style="border:1px solid color-mix(in srgb, currentColor 35%, transparent); padding:10px; font-weight:800; font-size:13px; line-height:1.35; border-radius:12px;">
                         “${escapeHtml(p.prompt)}”
                     </div>
                 ` : `<div style="font-size:12px; opacity:0.75; font-weight:800;">christ uni student on sidequest</div>`}
@@ -3349,7 +3643,7 @@
                 if (alreadySwiped.has(candidateEmail)) return;
                 if (p.activeOnSparks === false) return;
 
-                const photos = Array.isArray(p.photos) && p.photos.length ? p.photos : (p.photoData ? [p.photoData] : []);
+                const photos = (Array.isArray(p.photos) && p.photos.length ? p.photos : (p.photoData ? [p.photoData] : [])).map(safeImgSrc).filter(Boolean);
                 if (!photos.length) return;
 
                 if (myDatingProfile && myDatingProfile.interestedIn && myDatingProfile.interestedIn !== 'all' && p.gender !== myDatingProfile.interestedIn) return;
@@ -3392,6 +3686,9 @@
         const barsHtml = photos.length > 1
             ? `<div class="photo-progress-bars">${photos.map((_, idx) => `<div class="photo-bar-seg ${idx === currentCardPhotoIndex ? 'active' : ''}"></div>`).join('')}</div>`
             : '';
+        const slidesHtml = photos.map((src, idx) =>
+            `<div class="photo-slide"><img src="${src}" alt="${escapeHtml(person.name)} photo ${idx + 1}" draggable="false"></div>`
+        ).join('');
 
         const zodiacLogo = (person.zodiac && ZODIAC_SVGS[person.zodiac]) ? ZODIAC_SVGS[person.zodiac] : '';
 
@@ -3407,7 +3704,7 @@
             <div class="dating-profile-card" onclick="handleSparksCardTap(event)">
                 <div class="dating-photo-box">
                     ${barsHtml}
-                    <img id="activeSparksPhotoImg" src="${photos[currentCardPhotoIndex]}" alt="${escapeHtml(person.name)}">
+                    <div class="photo-track" id="sparksPhotoTrack" style="transform: translate3d(-${currentCardPhotoIndex * 100}%, 0, 0);">${slidesHtml}</div>
                     <div class="tap-gesture-flash" id="tapGestureFlash"></div>
                 </div>
                 <div class="dating-card-info">
@@ -3421,17 +3718,106 @@
                     </div>
                     <div class="dating-card-prompt">“${escapeHtml(person.prompt || '')}”</div>
                     <div class="gesture-legend-bar">
-                        <span>1x tap: next pic (${currentCardPhotoIndex + 1}/${photos.length})</span>
+                        <span id="sparksPicCounter">1x tap: next pic (${currentCardPhotoIndex + 1}/${photos.length})</span>
                         <span>2x tap: yay</span>
                         <span>3x tap: nay</span>
                     </div>
                 </div>
             </div>
         `;
+
+        const photoBox = deckArea.querySelector('.dating-photo-box');
+        if (photoBox) bindCarouselGestures(photoBox);
+    }
+
+    // ---- Fluid photo carousel: the track follows the finger 1:1, then springs to the nearest photo ----
+    let carouselDrag = null;
+    let suppressCardTapUntil = 0;
+
+    function syncCarouselUi(animate = true, dragPx = 0) {
+        const track = document.getElementById('sparksPhotoTrack');
+        if (!track || !datingCandidates.length) return;
+        track.classList.toggle('dragging', !animate);
+        track.style.transform = `translate3d(calc(${-currentCardPhotoIndex * 100}% + ${dragPx}px), 0, 0)`;
+        document.querySelectorAll('.photo-bar-seg').forEach((seg, i) => seg.classList.toggle('active', i === currentCardPhotoIndex));
+        const counter = document.getElementById('sparksPicCounter');
+        if (counter) counter.textContent = `1x tap: next pic (${currentCardPhotoIndex + 1}/${datingCandidates[0].photos.length})`;
+    }
+
+    function setCarouselIndex(nextIdx, wrap = false) {
+        if (!datingCandidates.length) return;
+        const n = datingCandidates[0].photos.length;
+        currentCardPhotoIndex = wrap
+            ? ((nextIdx % n) + n) % n
+            : Math.max(0, Math.min(n - 1, nextIdx));
+        syncCarouselUi(true, 0);
+    }
+
+    function bindCarouselGestures(box) {
+        box.addEventListener('pointerdown', onCarouselDown);
+        box.addEventListener('pointermove', onCarouselMove);
+        box.addEventListener('pointerup', onCarouselUp);
+        box.addEventListener('pointercancel', onCarouselUp);
+    }
+
+    function onCarouselDown(e) {
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (!datingCandidates.length || datingCandidates[0].photos.length < 2) return;
+        carouselDrag = {
+            id: e.pointerId, box: e.currentTarget,
+            x0: e.clientX, y0: e.clientY, lastX: e.clientX, lastT: performance.now(),
+            vx: 0, dx: 0, axis: null, w: e.currentTarget.clientWidth || 1
+        };
+    }
+
+    function onCarouselMove(e) {
+        const d = carouselDrag;
+        if (!d || e.pointerId !== d.id) return;
+        const rawDx = e.clientX - d.x0;
+        const rawDy = e.clientY - d.y0;
+
+        if (!d.axis) {
+            if (Math.abs(rawDx) < 6 && Math.abs(rawDy) < 6) return;
+            d.axis = Math.abs(rawDx) > Math.abs(rawDy) ? 'x' : 'y';
+            if (d.axis === 'x') { try { d.box.setPointerCapture(e.pointerId); } catch (_) {} }
+        }
+        if (d.axis !== 'x') return;
+
+        const now = performance.now();
+        const dt = now - d.lastT;
+        if (dt > 0) d.vx = d.vx * 0.7 + ((e.clientX - d.lastX) / dt) * 0.3;
+        d.lastX = e.clientX;
+        d.lastT = now;
+
+        const n = datingCandidates.length ? datingCandidates[0].photos.length : 1;
+        const atStart = currentCardPhotoIndex === 0 && rawDx > 0;
+        const atEnd = currentCardPhotoIndex === n - 1 && rawDx < 0;
+        d.dx = (atStart || atEnd) ? rawDx * 0.28 : rawDx;
+        syncCarouselUi(false, d.dx);
+    }
+
+    function onCarouselUp(e) {
+        const d = carouselDrag;
+        if (!d || e.pointerId !== d.id) return;
+        carouselDrag = null;
+        try { d.box.releasePointerCapture(e.pointerId); } catch (_) {}
+        if (d.axis !== 'x') return;
+
+        suppressCardTapUntil = performance.now() + 350;
+        let idx = currentCardPhotoIndex;
+        if (e.type !== 'pointercancel') {
+            const threshold = d.w * 0.2;
+            // a finger that paused before lifting has no flick velocity
+            const vx = (performance.now() - d.lastT) > 80 ? 0 : d.vx;
+            if (d.dx < -threshold || vx < -0.45) idx += 1;
+            else if (d.dx > threshold || vx > 0.45) idx -= 1;
+        }
+        setCarouselIndex(idx, false);
     }
 
     function handleSparksCardTap(event) {
         if (!datingCandidates.length) return;
+        if (performance.now() < suppressCardTapUntil) return;
         cardTapCount++;
 
         if (cardTapTimer) clearTimeout(cardTapTimer);
@@ -3454,8 +3840,7 @@
         if (!datingCandidates.length) return;
         const photos = datingCandidates[0].photos;
         if (photos.length <= 1) return;
-        currentCardPhotoIndex = (currentCardPhotoIndex + 1) % photos.length;
-        renderCurrentDatingCard();
+        setCarouselIndex(currentCardPhotoIndex + 1, true);
     }
 
     function triggerGestureFeedbackAndVote(decision) {
@@ -3508,7 +3893,7 @@
                     }, { merge: true });
 
                     await loadDatingMatches();
-                    alert(`it's a mutual yay with ${target.name} (@${target.handle})! your private chat is now unlocked.`);
+                    showToast(`it's a mutual yay with ${target.name} (@${target.handle})! your private chat is now unlocked.`);
                 }
             }
         } catch (err) {
@@ -3570,7 +3955,7 @@
                 }
 
                 list.innerHTML += `
-                    <div class="chat-list-item" onclick="openDatingMatchChat('${m.id}', '${escapeHtml(otherName)}', '${escapeHtml(otherHandle)}', '${escapeHtml(otherEmail)}')">
+                    <div class="chat-list-item" onclick="openDatingMatchChat(${jsArg(m.id)}, ${jsArg(otherName)}, ${jsArg(otherHandle)}, ${jsArg(otherEmail)})">
                         <div>
                             <div class="chat-list-title">${BRUTAL_ICONS.heart} ${escapeHtml(otherName)}</div>
                             <div class="chat-list-sub">@${escapeHtml(otherHandle)} • mutual yay</div>
@@ -3607,7 +3992,7 @@
 
     async function unmatchCurrentSpark() {
         if (!currentActiveDatingMatchId || !auth.currentUser) return;
-        if (!confirm('unmatch & block this person from your sparks deck?')) return;
+        if (!(await confirmSheet({ title: 'unmatch?', message: 'unmatch & block this person from your sparks deck?', confirmText: 'unmatch' }))) return;
 
         const myEmail = (localStorage.getItem('sq_user_email') || '').toLowerCase();
         try {
@@ -3623,7 +4008,7 @@
             closeChatPage();
             await openDatingChatsDrawer();
         } catch (err) {
-            alert(`failed to unmatch: ${err.message}`);
+            showToast(`failed to unmatch: ${err.message}`);
         }
     }
 
@@ -3653,12 +4038,14 @@
         if (document.getElementById('datingWrapper').style.display !== 'flex') return;
         touchStartX = e.changedTouches[0].screenX;
         touchStartY = e.changedTouches[0].screenY;
+        touchStartedInCarousel = Boolean(e.target && e.target.closest && e.target.closest('.dating-photo-box'));
     }, { passive: true });
 
     document.addEventListener('touchend', (e) => {
         if (document.getElementById('datingWrapper').style.display !== 'flex') return;
         if (document.getElementById('datingChatsOverlay').style.display === 'flex') return;
         if (document.getElementById('chatPageModal').style.display === 'flex') return;
+        if (touchStartedInCarousel) { touchStartedInCarousel = false; return; }
 
         const deltaX = e.changedTouches[0].screenX - touchStartX;
         const deltaY = Math.abs(e.changedTouches[0].screenY - touchStartY);
@@ -3694,7 +4081,7 @@
 
             joinedQuests.forEach(q => {
                 container.innerHTML += `
-                    <div class="chat-list-item" onclick="openChatPageFromTab('${q.id}')">
+                    <div class="chat-list-item" onclick="openChatPageFromTab(${jsArg(q.id)})">
                         <div>
                             <div class="chat-list-title">${escapeHtml(q.title)}</div>
                             <div class="chat-list-sub">@${escapeHtml(q.hostHandle || q.host)} • ${escapeHtml(q.time)}</div>
@@ -3722,7 +4109,7 @@
             });
             renderRecentDMs();
         } catch (err) {
-            alert(`failed to accept request: ${err.message}`);
+            showToast(`failed to accept request: ${err.message}`);
         }
     }
 
@@ -3732,7 +4119,7 @@
             await dmConversationsRef.doc(dmDocId).delete();
             renderRecentDMs();
         } catch (err) {
-            alert(`failed to decline request: ${err.message}`);
+            showToast(`failed to decline request: ${err.message}`);
         }
     }
 
@@ -3786,7 +4173,7 @@
 
                     container.innerHTML += `
                         <div class="dm-request-card">
-                            <div style="display:flex; justify-content:space-between; align-items:center;" onclick="openDMChat('${req.id}', '${escapeHtml(otherName)}', '${escapeHtml(liveHandle)}', '${escapeHtml(otherUser)}')">
+                            <div style="display:flex; justify-content:space-between; align-items:center;" onclick="openDMChat(${jsArg(req.id)}, ${jsArg(otherName)}, ${jsArg(liveHandle)}, ${jsArg(otherUser)})">
                                 <div>
                                     <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(otherName)}</div>
                                     <div class="chat-list-sub">@${escapeHtml(liveHandle)} wants to message you</div>
@@ -3794,8 +4181,8 @@
                                 <span class="card-tag">request</span>
                             </div>
                             <div class="dm-req-actions">
-                                <button type="button" class="btn-req-accept" onclick="acceptDMRequest('${req.id}')">accept</button>
-                                <button type="button" class="btn-req-decline" onclick="declineDMRequest('${req.id}')">decline</button>
+                                <button type="button" class="btn-req-accept" onclick="acceptDMRequest(${jsArg(req.id)})">accept</button>
+                                <button type="button" class="btn-req-decline" onclick="declineDMRequest(${jsArg(req.id)})">decline</button>
                             </div>
                         </div>
                     `;
@@ -3811,7 +4198,7 @@
                 const isPendingOut = data.status === 'pending';
 
                 container.innerHTML += `
-                    <div class="chat-list-item" onclick="openDMChat('${data.id}', '${escapeHtml(otherName)}', '${escapeHtml(liveHandle)}', '${escapeHtml(otherUser)}')">
+                    <div class="chat-list-item" onclick="openDMChat(${jsArg(data.id)}, ${jsArg(otherName)}, ${jsArg(liveHandle)}, ${jsArg(otherUser)})">
                         <div>
                             <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(otherName)}</div>
                             <div class="chat-list-sub">@${escapeHtml(liveHandle)}${isPendingOut ? ' • request sent (pending)' : ''}</div>
@@ -3850,7 +4237,7 @@
                 if (u.email !== myEmail) {
                     matches++;
                     container.innerHTML += `
-                        <div class="chat-list-item" onclick="startOrOpenDM('${escapeHtml(u.email)}', '${escapeHtml(u.name)}', '${escapeHtml(u.handle)}')">
+                        <div class="chat-list-item" onclick="startOrOpenDM(${jsArg(u.email)}, ${jsArg(u.name)}, ${jsArg(u.handle)})">
                             <div>
                                 <div class="chat-list-title">${BRUTAL_ICONS.user} ${escapeHtml(u.name)}</div>
                                 <div class="chat-list-sub">@${escapeHtml(u.handle)}</div>
@@ -3871,7 +4258,7 @@
 
     async function startOrOpenDM(targetEmail, targetName, targetHandle) {
         if (!auth.currentUser) {
-            alert('session expired — please log in once to send DMs.');
+            showToast('session expired — please log in once to send DMs.');
             openLoginView();
             return;
         }
@@ -3906,7 +4293,7 @@
 
             openDMChat(comboId, targetName, targetHandle, cleanTargetEmail);
         } catch(err) {
-            alert(`failed to start conversation: ${err.message}`);
+            showToast(`failed to start conversation: ${err.message}`);
         }
     }
 
@@ -3947,8 +4334,8 @@
                 lockBanner.innerHTML = `
                     <div style="margin-bottom:8px;">@${escapeHtml(fallbackHandle || 'user')} sent you a dm request</div>
                     <div class="dm-req-actions">
-                        <button type="button" class="btn-req-accept" onclick="acceptDMRequest('${dmDocId}')">accept</button>
-                        <button type="button" class="btn-req-decline" onclick="declineDMRequest('${dmDocId}'); closeChatPage();">decline</button>
+                        <button type="button" class="btn-req-accept" onclick="acceptDMRequest(${jsArg(dmDocId)})">accept</button>
+                        <button type="button" class="btn-req-decline" onclick="declineDMRequest(${jsArg(dmDocId)}); closeChatPage();">decline</button>
                     </div>
                 `;
                 footerBar.style.display = 'none';
@@ -4105,7 +4492,7 @@
                     <p><b>${escapeHtml(q.loc || 'unknown location')}</b></p>
                     <p>${escapeHtml(questDate)}</p>
                     <p>@${escapeHtml(q.hostHandle || q.host || 'unknown')}</p>
-                    <button type="button" class="map-popup-btn" onclick="openModal('${q.id}')">view quest</button>
+                    <button type="button" class="map-popup-btn" onclick="openModal(${jsArg(q.id)})">view quest</button>
                 </div>
             `);
 
@@ -4164,8 +4551,8 @@
     async function sendResetOTP() {
         const email = document.getElementById('resetEmailInput').value.trim().toLowerCase();
 
-        if (!isValidChristEmail(email)) return alert('please enter a valid christ university email!');
-        if (bannedEmails.includes(email)) return alert('this account is banned by administrators.');
+        if (!isValidChristEmail(email)) return showToast('please enter a valid christ university email!');
+        if (bannedEmails.includes(email)) return showToast('this account is banned by administrators.');
 
         const btn = document.getElementById('sendResetOtpBtn');
         btn.innerText = 'checking user...';
@@ -4177,7 +4564,7 @@
             if (!userDoc.exists) {
                 btn.innerText = 'send reset code';
                 btn.disabled = false;
-                return alert('no account found for this email! please register first.');
+                return showToast('no account found for this email! please register first.');
             }
 
             btn.innerText = 'sending code...';
@@ -4191,12 +4578,12 @@
             resetOtpToken = data.token;
             otpExpiryTime = data.expiresAt;
 
-            alert(`password reset OTP sent to ${email}! check your inbox or spam folder.`);
+            showToast(`password reset OTP sent to ${email}! check your inbox or spam folder.`);
             document.getElementById('obStepForgotPassword').style.display = 'none';
             document.getElementById('obStepResetPassword').style.display = 'block';
         } catch (error) {
             console.error('Reset OTP Error:', error);
-            alert(`failed to send reset code: ${error.message}`);
+            showToast(`failed to send reset code: ${error.message}`);
         } finally {
             btn.innerText = 'send reset code';
             btn.disabled = false;
@@ -4208,10 +4595,10 @@
         const newPassword = document.getElementById('newPasswordInput').value;
         const email = document.getElementById('resetEmailInput').value.trim().toLowerCase();
 
-        if (!userInputOTP) return alert('please enter the otp code!');
-        if (!newPassword || newPassword.length < 6) return alert('please enter a password with at least 6 characters!');
-        if (!resetOtpToken) return alert('please request a new reset code first!');
-        if (otpExpiryTime && Date.now() > otpExpiryTime) return alert('otp expired! please request a new code.');
+        if (!userInputOTP) return showToast('please enter the otp code!');
+        if (!newPassword || newPassword.length < 6) return showToast('please enter a password with at least 6 characters!');
+        if (!resetOtpToken) return showToast('please request a new reset code first!');
+        if (otpExpiryTime && Date.now() > otpExpiryTime) return showToast('otp expired! please request a new code.');
 
         try {
             const data = await backendRequest('/api/verify-otp', {
@@ -4240,13 +4627,13 @@
             resetOtpToken = null;
             otpExpiryTime = null;
 
-            alert('password updated successfully! you can now log in with your new password.');
+            showToast('password updated successfully! you can now log in with your new password.');
             document.getElementById('resetOtpInput').value = '';
             document.getElementById('newPasswordInput').value = '';
             showLoginSection();
             document.getElementById('loginEmailInput').value = email;
         } catch (err) {
-            alert(`verification failed: ${err.message}`);
+            showToast(`verification failed: ${err.message}`);
         }
     }
 
@@ -4254,9 +4641,9 @@
         const email = document.getElementById('loginEmailInput').value.trim().toLowerCase();
         const password = document.getElementById('loginPasswordInput').value;
 
-        if (!isValidChristEmail(email)) return alert('please enter a valid christ university email!');
-        if (!password) return alert('please enter your password!');
-        if (bannedEmails.includes(email)) return alert('this account is banned by administrators.');
+        if (!isValidChristEmail(email)) return showToast('please enter a valid christ university email!');
+        if (!password) return showToast('please enter your password!');
+        if (bannedEmails.includes(email)) return showToast('this account is banned by administrators.');
 
         try {
             const data = await backendRequest('/api/login', { email, password });
@@ -4279,7 +4666,7 @@
 
             addEmailToVerifiedList(email);
 
-            alert(`welcome back! logged in as @${uData.handle}`);
+            showToast(`welcome back! logged in as @${uData.handle}`);
             document.getElementById('onboardingModal').style.display = 'none';
             document.getElementById('loginPasswordInput').value = '';
             updateHeaderAuthBtn();
@@ -4291,7 +4678,7 @@
                 action();
             }
         } catch (err) {
-            alert(`login failed: ${err.message}`);
+            showToast(`login failed: ${err.message}`);
         }
     }
 
@@ -4301,11 +4688,11 @@
         const year = document.getElementById('obYear').value.trim();
         const email = document.getElementById('obEmail').value.trim().toLowerCase();
 
-        if (bannedEmails.includes(email)) return alert('this email address is banned from registration.');
-        if (!isValidName(name)) return alert('please enter a valid name!');
-        if (!isValidHandle(handle)) return alert('handle must be 3-15 characters, letters, numbers, and underscores only!');
-        if (!isValidCourseYear(year)) return alert('please select a valid year!');
-        if (!isValidChristEmail(email)) return alert('must be a valid christ university email!');
+        if (bannedEmails.includes(email)) return showToast('this email address is banned from registration.');
+        if (!isValidName(name)) return showToast('please enter a valid name!');
+        if (!isValidHandle(handle)) return showToast('handle must be 3-15 characters, letters, numbers, and underscores only!');
+        if (!isValidCourseYear(year)) return showToast('please select a valid year!');
+        if (!isValidChristEmail(email)) return showToast('must be a valid christ university email!');
 
         const btn = document.getElementById('sendOtpBtn');
         btn.innerText = 'checking availability...';
@@ -4320,7 +4707,7 @@
             if (existingUser.exists) {
                 btn.innerText = 'send otp code';
                 btn.disabled = false;
-                return alert('this email is already registered! please log in instead.');
+                return showToast('this email is already registered! please log in instead.');
             }
 
             let handleTaken = false;
@@ -4329,7 +4716,7 @@
             if (handleTaken) {
                 btn.innerText = 'send otp code';
                 btn.disabled = false;
-                return alert('this handle is already taken! please choose another.');
+                return showToast('this handle is already taken! please choose another.');
             }
 
             btn.innerText = 'sending otp...';
@@ -4343,7 +4730,7 @@
             registrationOtpToken = data.token;
             otpExpiryTime = data.expiresAt;
 
-            alert(`otp sent to ${email}! check your inbox or spam folder.`);
+            showToast(`otp sent to ${email}! check your inbox or spam folder.`);
             document.getElementById('obStep1').style.display = 'none';
             document.getElementById('obStepLogin').style.display = 'none';
             document.getElementById('obStepForgotPassword').style.display = 'none';
@@ -4351,7 +4738,7 @@
             document.getElementById('obStep2').style.display = 'block';
         } catch (error) {
             console.error('OTP Error:', error);
-            alert(`failed to send verification code: ${error.message}`);
+            showToast(`failed to send verification code: ${error.message}`);
         } finally {
             btn.innerText = 'send otp code';
             btn.disabled = false;
@@ -4362,10 +4749,10 @@
         const userInputOTP = document.getElementById('obOtpInput').value.trim();
         const password = document.getElementById('obPasswordInput').value;
 
-        if (!userInputOTP) return alert('please enter the otp code!');
-        if (!password || password.length < 6) return alert('please enter a password with at least 6 characters!');
-        if (!registrationOtpToken) return alert('please request a new OTP first!');
-        if (otpExpiryTime && Date.now() > otpExpiryTime) return alert('otp expired! please request a new code.');
+        if (!userInputOTP) return showToast('please enter the otp code!');
+        if (!password || password.length < 6) return showToast('please enter a password with at least 6 characters!');
+        if (!registrationOtpToken) return showToast('please request a new OTP first!');
+        if (otpExpiryTime && Date.now() > otpExpiryTime) return showToast('otp expired! please request a new code.');
 
         const email = document.getElementById('obEmail').value.trim().toLowerCase();
         const name = cleanProfanity(document.getElementById('obName').value.trim());
@@ -4394,7 +4781,7 @@
             otpExpiryTime = null;
             completeOnboarding(email, name, handle, campus, year);
         } catch(e) {
-            alert(`verification failed: ${e.message}`);
+            showToast(`verification failed: ${e.message}`);
         }
     }
 
@@ -4443,19 +4830,19 @@
     });
 
     async function banUserEmail(emailToBan) {
-        if (!isAdmin()) return alert('only admins can ban users!');
-        if (!emailToBan) return alert('invalid email to ban.');
+        if (!isAdmin()) return showToast('only admins can ban users!');
+        if (!emailToBan) return showToast('invalid email to ban.');
         const cleanEmail = emailToBan.toLowerCase().trim();
-        if (ADMIN_EMAILS.includes(cleanEmail)) return alert('cannot ban an admin email!');
+        if (ADMIN_EMAILS.includes(cleanEmail)) return showToast('cannot ban an admin email!');
         
-        if (confirm(`are you sure you want to ban ${cleanEmail}?`)) {
+        if (await confirmSheet({ title: 'ban user?', message: `are you sure you want to ban ${cleanEmail}?`, confirmText: 'ban' })) {
             try {
                 await bannedUsersRef.doc(cleanEmail).set({
                     bannedAt: firebase.firestore.FieldValue.serverTimestamp(),
                     bannedBy: localStorage.getItem('sq_user_email')
                 });
-                alert(`user ${cleanEmail} has been banned.`);
-            } catch (err) { alert(`failed to ban user: ${err.message}`); }
+                showToast(`user ${cleanEmail} has been banned.`);
+            } catch (err) { showToast(`failed to ban user: ${err.message}`); }
         }
     }
 
@@ -4577,13 +4964,13 @@
 
         filtered.forEach(q => {
             feed.innerHTML += `
-                <div class="card" onclick="openModal('${q.id}')">
+                <div class="card" onclick="openModal(${jsArg(q.id)})">
                     <div class="card-header">
                         <div class="card-title">${escapeHtml(q.title)}</div>
                         <div class="card-badges">
                             <span class="card-tag">${escapeHtml(q.cat)}</span>
-                            ${(q.isMyQuest || userIsAdmin) ? `<button class="btn-delete-card" onclick="event.stopPropagation(); deleteQuest('${q.id}')">${BRUTAL_ICONS.trash} delete</button>` : ''}
-                            ${(userIsAdmin && q.userEmail) ? `<button class="btn-ban-card" onclick="event.stopPropagation(); banUserEmail('${escapeHtml(q.userEmail)}')">${BRUTAL_ICONS.shield} ban host</button>` : ''}
+                            ${(q.isMyQuest || userIsAdmin) ? `<button class="btn-delete-card" onclick="event.stopPropagation(); deleteQuest(${jsArg(q.id)})">${BRUTAL_ICONS.trash} delete</button>` : ''}
+                            ${(userIsAdmin && q.userEmail) ? `<button class="btn-ban-card" onclick="event.stopPropagation(); banUserEmail(${jsArg(q.userEmail)})">${BRUTAL_ICONS.shield} ban host</button>` : ''}
                         </div>
                     </div>
                     <div class="card-meta">
@@ -4598,7 +4985,7 @@
                     ${!verified ? `<div class="lock-badge">${BRUTAL_ICONS.lock} verify email / login to unlock time, location & join</div>` : ''}
                     <div class="card-footer">
                         <span class="slots">${q.joinedCount || 1} down</span>
-                        <button class="btn-join ${q.joinedByMe ? 'joined' : ''}" onclick="event.stopPropagation(); toggleJoinQuest('${q.id}')">
+                        <button class="btn-join ${q.joinedByMe ? 'joined' : ''}" onclick="event.stopPropagation(); toggleJoinQuest(${jsArg(q.id)})">
                             ${q.joinedByMe ? 'you\'re down ✓' : 'i\'m down'}
                         </button>
                     </div>
@@ -4689,7 +5076,7 @@
                 latestPing: `@${handle}: "${cleanMsg}"`,
                 lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
             });
-        } catch (err) { alert('failed to send status update.'); }
+        } catch (err) { showToast('failed to send status update.'); }
     }
 
     function sendCustomPing() {
@@ -4772,6 +5159,10 @@
         if (checkUserBanned()) return;
         const file = event.target.files[0];
         if (!file) return;
+        if (!ALLOWED_IMAGE_TYPES.includes(file.type) || file.size > MAX_UPLOAD_BYTES) {
+            event.target.value = '';
+            return showToast('only jpeg, png or webp photos under 15mb are allowed.', 'error');
+        }
 
         const reader = new FileReader();
         reader.onload = function(e) {
@@ -4893,7 +5284,7 @@
                 await datingMatchesRef.doc(currentActiveDatingMatchId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications('sent a photo');
             }
-        } catch (err) { alert('failed to send photo.'); }
+        } catch (err) { showToast('failed to send photo.'); }
     }
 
     function listenToChat(questId) {
@@ -4946,7 +5337,7 @@
                 await datingMatchesRef.doc(currentActiveDatingMatchId).update({ lastUpdated: firebase.firestore.FieldValue.serverTimestamp() });
                 triggerChatPushNotifications(cleanText);
             }
-        } catch(err) { alert(`failed to send message: ${err.message}`); }
+        } catch(err) { showToast(`failed to send message: ${err.message}`); }
     }
 
     async function sendChatMessage() {
@@ -4985,11 +5376,11 @@
         const deets = cleanProfanity(document.getElementById('questDeets').value.trim());
         const cat = document.getElementById('questCat').value;
 
-        if (!hostInput || !title || !loc || !dateInput || !timeInput) return alert('please fill out all required fields!');
+        if (!hostInput || !title || !loc || !dateInput || !timeInput) return showToast('please fill out all required fields!');
 
         const targetDate = new Date(`${dateInput}T${timeInput}`);
         const now = new Date();
-        if (isNaN(targetDate.getTime())) return alert('invalid date or time selected!');
+        if (isNaN(targetDate.getTime())) return showToast('invalid date or time selected!');
 
         const isSameDay = (d1, d2) => d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
         const tomorrow = new Date(now); tomorrow.setDate(now.getDate() + 1);
@@ -5025,7 +5416,7 @@
                 createdAt: firebase.firestore.FieldValue.serverTimestamp(),
                 lastUpdated: firebase.firestore.FieldValue.serverTimestamp()
             });
-        } catch (err) { alert(`Failed to sync to database: ${err.message}`); }
+        } catch (err) { showToast(`Failed to sync to database: ${err.message}`); }
     }
 
     async function toggleJoinQuest(id) {
@@ -5076,18 +5467,18 @@
                 }
             }
         } catch (err) {
-            alert(`failed to update RSVP: ${err.message}`);
+            showToast(`failed to update RSVP: ${err.message}`);
         }
     }
 
     async function deleteQuest(id) {
-        if (!confirm('are you sure you want to delete this sidequest?')) return;
+        if (!(await confirmSheet({ title: 'delete quest?', message: 'are you sure you want to delete this sidequest?', confirmText: 'delete' }))) return;
         try {
             await questsRef.doc(id).delete();
             closeModal();
-            alert('quest deleted successfully.');
+            showToast('quest deleted successfully.');
         } catch (err) {
-            alert(`failed to delete quest: ${err.message}`);
+            showToast(`failed to delete quest: ${err.message}`);
         }
     }
 
@@ -5132,7 +5523,7 @@
     <div class="modal" style="width:92%; max-width:390px; padding:18px; position:relative; max-height:90vh; overflow-y:auto;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
             <span style="font-weight:900; font-size:13px; letter-spacing:0.5px; opacity:0.75;">profile card</span>
-            <button onclick="closeSparksPreview()" style="background:none; border:2px solid currentColor; font-weight:900; padding:2px 8px; cursor:pointer; font-family:inherit;">✕</button>
+            <button onclick="closeSparksPreview()" aria-label="close" style="background:none; border:1px solid color-mix(in srgb, currentColor 35%, transparent); border-radius:10px; color:inherit; font-weight:900; padding:2px 8px; cursor:pointer; font-family:inherit;">✕</button>
         </div>
         <div id="sparksPreviewContent"></div>
     </div>
